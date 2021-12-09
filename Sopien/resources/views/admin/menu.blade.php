@@ -38,12 +38,9 @@
      <tbody>
      @foreach($menus as $menu)
         <tr>
-            <td class="text-center"><div class="col-sm-12 col-md-3 col-lg-3">
-                            <a class="lightbox">
-                                <img class="img-fluid" src="{{asset('images/'.$menu->image)}}" alt="Gallery Images">
-                            </a>
-        
-        </div></td>
+            <td class="w-25">  
+                <img class="img-fluid w-100 h-100" src="{{asset('images/'.$menu->image)}}" alt="Gallery Images">
+            </td>
             <td class="text-center">{{$menu->food_name}}</td>
             <td class="text-center">{{$menu->menu_category}}</td>
             <td class="text-center">{{$menu->description}}</td>

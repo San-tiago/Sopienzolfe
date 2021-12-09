@@ -12,15 +12,22 @@
 */
 use App\Menu;
 use App\Category;
+use App\Content;
+use App\OpeningHour;
 use App\CustomerReview;
 use App\Events\Notif;
+
 Route::get('/', function (Request $request) {
-   echo $uri = request()->segment(2);
+    $uri = request()->segment(2);
 
     $categories = Category::orderBy('category')->get();
+    $contents = Content::orderBy('email')->get();
+    $oh = OpeningHour::orderBy('id')->get();
     $menus = Menu::orderBy('food_name')->get();
     $reviews = CustomerReview::orderBy('customer_name')->get();
-    return view('welcome',compact('menus','categories','reviews','uri'));
+
+
+    return view('welcome',compact('menus','categories','reviews','uri','contents','oh'));
 });
 
 Auth::routes(['verify' => true]);
@@ -33,6 +40,7 @@ Route::get('/view/history-orders/{id}/{email}', 'HomeController@view_orderHistor
 Route::get('/messages', 'HomeController@messages');
 Route::get('/mark-asread/{id}', 'HomeController@mark_asread');
 Route::get('/terms&conditions', 'HomeController@termsnconditions');
+Route::get('/search', 'HomeController@search');
 
 
 Route::get('login/google', 'Auth\LoginController@redirectToProvider');
@@ -57,6 +65,30 @@ Route::post('/decline-order/{order_id}/{email}', 'AdminController@decline_order'
 Route::get('/admin/gcash', 'AdminController@gcash_config');
 Route::post('/gcash-upload', 'AdminController@gcash_store');
 Route::post('/gcash-update/{id}', 'AdminController@gcash_update');
+
+//CONTENT
+Route::get('/admin/content', 'AdminController@content');
+Route::get('/admin/add-content', 'ContentController@add_content');
+Route::get('/admin/edit-content', 'ContentController@edit_content');
+Route::post('/admin/insert-content', 'ContentController@insert_content');
+Route::get('/admin/opening-hours', 'AdminController@opening_hours');
+Route::get('/admin/edit-opening-hours', 'AdminController@edit_opening_hours');
+Route::post('/admin/insert-oh', 'OpeningHoursController@insert_oh');
+Route::post('/admin/update-oh', 'OpeningHoursController@update');
+Route::post('/admin/update-content', 'ContentController@update_content');
+
+Route::get('/add-title', 'ContentTitleController@addTitle');
+Route::post('/admin/insert-contentTitle', 'ContentTitleController@insert_contentTitle');
+Route::get('/admin/edit-title/{id}', 'ContentTitleController@edit_contentTitle');
+Route::post('/admin/update-contentTitle/{id}', 'ContentTitleController@update_contentTitle');
+Route::get('/admin/view-contents/{id}', 'TncContentsController@viewContent');
+Route::get('/admin/add-titlecontent/{id}', 'TncContentsController@add_titleContent');
+Route::post('/admin/insert-tnc_content', 'TncContentsController@insert_tnccontent');
+Route::get('/admin/edit-titlecontent/{id}', 'TncContentsController@edit_titlecontent');
+Route::post('/admin/update-titlecontent/{id}', 'TncContentsController@update_titlecontent');
+Route::get('/admin/delete-titlecontent/{id}', 'TncContentsController@delete_titlecontent');
+
+
 
 
 

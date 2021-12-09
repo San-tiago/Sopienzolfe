@@ -8,7 +8,7 @@
         Category Name: <input type="text" name="category" value="{{$category->category}}"><br>
         <span style="color: red">@error('category'){{$message}}@enderror</span><br>
 
-        <input type="submit" name="" value="Submit"><br>
+        <input type="submit" name="" value="Submit" class="btn btn-outline-primary"><br>
     </form>
 
 

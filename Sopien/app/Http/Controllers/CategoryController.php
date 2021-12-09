@@ -115,6 +115,7 @@ class CategoryController extends Controller
     }
     public function edit(Request $request,$id){
         $uri = $request->path();
+        
         $approved_count = DB::table('notifications')
         ->where([
             'data->data' => 'Order Approved',
@@ -151,7 +152,11 @@ class CategoryController extends Controller
             'seen' => 0
         ])->count();
         $category = Category::find($id);
-        return view('Category.editcategory',compact('category','uri'));
+        $adminmessage_count = DB::table('messages')->where([
+            'to_id' => $admin_id,
+            'seen' => 0
+        ])->count();
+        return view('Category.editcategory',compact('category','uri','pending_count','adminmessage_count','approved_count','inprocess_count','Ondelivery_count','received_count'));
     }
 
     public function update(Request $request, $id){
@@ -163,7 +168,7 @@ class CategoryController extends Controller
     public function delete($id){
         $category = Category::find($id);
         $category -> delete();
-        return back()->with('delete','Deleted Successfuly!');;
+        return back()->with('delete','Deleted Successfuly!');
     }
 
 }

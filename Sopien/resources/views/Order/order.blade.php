@@ -8,8 +8,21 @@
             </div>
         </div>
 @else
-        <!-- Start Gallery -->
-        <div class="gallery-box">
+    @if($orders->isEmpty())
+    <div class="w-100 d-flex justify-content-center pt-5 h-100">
+        <div class="w-100 d-flex justify-content-center pt-5">
+            <div class=>
+                <img class="w-100 h-25" src="{{asset('images/sopien.jpg')}}"/>
+                <p class="text-center font-weight-bold ">Your food cart is empty.</p>
+                <div class="w-100 d-flex justify-content-center">
+                <a href="/home" class="btn btn-common">Click here to order</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    @else
+          <!-- Start Gallery -->  
+          <div class="gallery-box">
                 <div class="container">
                     <div class="row">
                         <div class="col-lg-12">
@@ -87,7 +100,7 @@
                 </div>
             </div>
             <!-- End Gallery -->
-@endif
+
 
 
                                       
@@ -145,7 +158,7 @@
                     function remove(){
                         alert("Order Removed Successfully!")
                     }
-                </script>
-
-           
+                </script>      
+    @endif
+@endif
 @endsection

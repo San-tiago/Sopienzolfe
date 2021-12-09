@@ -21,6 +21,9 @@
         </thead>
         <tbody>
         @foreach($users as $user)
+            @if ($user->id == 1)
+              @continue
+            @endif
      <tr>
         <td class="text-center">
              @if($user->isOnline())

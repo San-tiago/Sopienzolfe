@@ -8,6 +8,8 @@ use App\User;
 use App\PlacedOrder;
 use App\Message;
 use App\Gcash;
+use App\OpeningHour;
+use App\Content;
 use Carbon\Carbon;
 use App\ReceiverDetails;
 use Illuminate\Support\Facades\Auth;
@@ -48,6 +50,8 @@ class OrdersController extends Controller
 
     public function view(Request $request){
         $uri = request()->segment(1);
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         date_default_timezone_set('Asia/Manila');
         auth()->user()->unreadNotifications->markAsRead();
         $user = Auth::user()->email;
@@ -75,7 +79,7 @@ class OrdersController extends Controller
                ])->orderBy('created_at', 'desc')
                ->limit(1)->get();
         
-        return view('Order.order',compact('orders','total','message_count','decline_messages_count','decline_messages','user_form','uri')); 
+        return view('Order.order',compact('orders','total','message_count','decline_messages_count','decline_messages','user_form','uri','oh','contents')); 
        
     }
     public function delete($id){
@@ -101,7 +105,8 @@ class OrdersController extends Controller
     }
     public function receiver_page(Request $request){
         $uri = request()->segment(1);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $user = Auth::user()->email;
         $message_count = db::table('messages')->where([
             'seen'=> 0,
@@ -112,7 +117,7 @@ class OrdersController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$user)->get();
-        return view('Receiver.receiver',compact('message_count','decline_messages_count','decline_messages','uri'));
+        return view('Receiver.receiver',compact('message_count','decline_messages_count','decline_messages','uri','oh','contents'));
     }
     public function receiver(Request $request){
           $data = request()->validate([
@@ -143,6 +148,8 @@ class OrdersController extends Controller
     }
     public function myorder(Request $request){
         $uri = request()->segment(1);
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $gcash = Gcash::where('id',1)->get();
         $user = Auth::user()->email;
        /* echo $orders = DB::table('orders')->where([
@@ -186,13 +193,13 @@ class OrdersController extends Controller
                 ['fromemail','=', $user]
                ])->orderBy('created_at', 'desc')
                ->limit(1)->get();
-                             return view('Order.myorder',compact('orders','paymenttype','orders_sum','message_count','decline_messages_count','decline_messages','user_form','uri','gcash')); 
+                             return view('Order.myorder',compact('orders','paymenttype','orders_sum','message_count','decline_messages_count','decline_messages','user_form','uri','gcash','oh','contents')); 
         }
         
      public function cancelOrder($email,$id){
           User::where('email',$email)->update(['Order_Status' => 'None']); 
      
-         echo DB::table('orders')->where([
+          DB::table('orders')->where([
              'email' => $email,
              'status' => 'Pending',
          ])->update(['status' => 'Cancelled']);
@@ -210,7 +217,8 @@ class OrdersController extends Controller
 
     public function mycancelledOrders(Request $reques,$email){
         $uri = request()->segment(1);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $email = auth::user()->email;
         $message_count = db::table('messages')->where([
             'seen'=> 0,
@@ -231,16 +239,17 @@ class OrdersController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$email)->get();
-        return view('Order.mycancelledorders',compact('cancelled_order_history','message_count','decline_messages_count','decline_messages','uri')); 
+        return view('Order.mycancelledorders',compact('cancelled_order_history','message_count','decline_messages_count','decline_messages','uri','oh','contents')); 
     }
     public function cancelled_orderHistory(Request $request,$id,$email){
         $uri = request()->segment(2);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $message_count = db::table('messages')->where([
             'seen'=> 0,
             'from_id' => 1
             ])->count();
-       $orders= Order::where([
+        $orders= Order::where([
             'order_id' => $id,
             'email' => $email,
             'status' => 'Cancelled'
@@ -255,7 +264,7 @@ class OrdersController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$email)->get();
-       return view('Order.view_cancelledorders',compact('orders','total','message_count','decline_messages_count','decline_messages','uri'));
+       return view('Order.view_cancelledorders',compact('orders','total','message_count','decline_messages_count','decline_messages','uri','contents','oh'));
     }
 
     /* public function customerMessage(Request $request){

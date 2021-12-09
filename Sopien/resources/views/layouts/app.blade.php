@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Sopienzolfe') }}</title>
     <script src="https://kit.fontawesome.com/114bfafc96.js" crossorigin="anonymous"></script>
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -105,6 +105,8 @@
 					<p><span class="text-color">Monday: </span>Closed</p>
 					<p><span class="text-color">Tue-Wed :</span> 9:Am - 10PM</p>
 					<p><span class="text-color">Thu-Fri :</span> 9:Am - 10PM</p>
+					<p><span class="text-color">Sat-Sun :</span> 5:PM - 10PM</p>
+					<p><span class="text-color">Sat-Sun :</span> 5:PM - 10PM</p>
 					<p><span class="text-color">Sat-Sun :</span> 5:PM - 10PM</p>
 				</div>
                 <div class="col-lg-3 col-md-6">

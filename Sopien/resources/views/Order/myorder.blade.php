@@ -16,34 +16,125 @@
 				</div>
 			</div>
 			<div class="container">
-        <div class="d-flex p-2 d-flex justify-content-center table-bordered d-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap">
-         <div >
-         @if(Auth::user()->Order_Status == 'Pending' || Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
-            <button type="button" class="btn btn-success">Pending</button>
-        @else
-            <button type="button" class="btn btn-secondary">Pending</button>
-        @endif
+        <div class="d-flex p-2 d-flex justify-content-center table-bordered d-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap w-100">
+         <div class="w-25">
+            @if(Auth::user()->Order_Status == 'Pending' || Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
+            <div class="d-flex justify-content-center">
+                    <div>
+                        <div class="d-flex justify-content-center py-2 ">
+                            <i class="fas fa-check-circle text-success fa-2x" style="width: 500px height: 500px" ></i>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <button type="button" class="btn btn-common ">Pending</button>
+                        </div>
+                        <div class="py-2">
+                            <p>Your order is placed successfully</p>
+                        </div>
+                    
+                    </div>
+            </div>
+            @else
+                <button type="button" class="btn btn-secondary">Pending</button>
+            @endif
         </div>
-        <div>
-        @if(Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
-            <button type="button" class="btn btn-success">Approved</button>
-        @else
-        <button type="button" class="btn btn-secondary">Approved</button>
-        @endif
+        <div class="w-25">
+            @if(Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
+            <div class="d-flex justify-content-center">
+                    <div>
+                        <div class="d-flex justify-content-center py-2 ">
+                            <i class="fas fa-check-circle text-success fa-2x"></i>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <button type="button" class="btn btn-common ">Approved</button>
+                        </div>
+                        <div class="py-2 text-center">
+                            <p>Your order has been approved by the admin</p>
+                        </div>
+                    
+                    </div>
+            </div>
+            @else
+                <div class="d-flex justify-content-center">
+                        <div>
+                            <div class="d-flex justify-content-center py-2 ">
+                            <i class="fas fa-times-circle fa-2x"></i>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button type="button" class="btn btn-secondary ">Approved</button>
+                            </div>
+                            <div class="py-2 text-center">
+                                <p>Your order has been approved by the admin</p>
+                            </div>
+                        
+                        </div>
+                </div>
+            @endif
          </div>
-        <div>
-        @if(Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
-            <button type="button" class="btn btn-success">In-Process</button>
-        @else
-            <button type="button" class="btn btn-secondary">In-Process</button>
-        @endif
+        <div class="w-25">
+            @if(Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
+                <div class="d-flex justify-content-center">
+                        <div>
+                            <div class="d-flex justify-content-center py-2 ">
+                                <i class="fas fa-check-circle text-success fa-2x"></i>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button type="button" class="btn btn-common ">In-Process</button>
+                            </div>
+                            <div class="py-2 text-center">
+                                <p>Your order is being processed</p>
+                            </div>
+                        
+                        </div>
+                </div>
+            @else
+                <div class="d-flex justify-content-center">
+                            <div>
+                                <div class="d-flex justify-content-center py-2 ">
+                                <i class="fas fa-times-circle fa-2x"></i>
+                                </div>
+                                <div class="d-flex justify-content-center">
+                                    <button type="button" class="btn btn-secondary ">In-Process</button>
+                                </div>
+                                <div class="py-2 text-center">
+                                    <p>Your order is being processed</p>
+                                </div>
+                            
+                            </div>
+                    </div>
+            @endif
         </div>
-        <div>
-        @if(Auth::user()->Order_Status == 'On Delivery' )
-            <button type="button" class="btn btn-success">On Delivery</button>
-        @else
-            <button type="button" class="btn btn-secondary">On Delivery</button>
-        @endif
+        <div class="w-25">
+            @if(Auth::user()->Order_Status == 'On Delivery' )
+            <div class="d-flex justify-content-center">
+                        <div>
+                            <div class="d-flex justify-content-center py-2 ">
+                                <i class="fas fa-check-circle text-success fa-2x"></i>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                                <button type="button" class="btn btn-common ">On-Delivery</button>
+                            </div>
+                            <div class="py-2 text-center">
+                                <p>Your order is on the way</p>
+                            </div>
+                        
+                        </div>
+                </div>
+            @else
+            <div class="d-flex justify-content-center">
+                            <div>
+                                <div class="d-flex justify-content-center py-2 ">
+                                <i class="fas fa-times-circle fa-2x"></i>
+                                </div>
+                                <div class="d-flex justify-content-center">
+                                    <button type="button" class="btn btn-secondary ">On-Delivery</button>
+                                </div>
+                                <div class="py-2 text-center">
+                                <p>Your order is on the way</p>
+                                </div>
+                            
+                            </div>
+                    </div>
+            @endif
              
         </div>
     </div>
@@ -68,7 +159,6 @@
                             <p class="card-text">Qty: {{$order->quantity}}</p>
                             <p class="card-text"> <strong>Sub Total: P {{$order->menu_price}}</strong></p>
                         </div>
-                        
                     @endforeach
                
 				</div>
@@ -114,12 +204,15 @@
     
 
     @else
-    <div class="card text-center m-auto mb-5 h-100vh">
-        <div class="card-body ">
-            <h5 class="card-title"></h5>
-            <img class="img-thumbnail" src="{{asset('images/sopien.jpg')}}" height="250px"/>
-            <p class="h2 mt-5 mb-5">You have no order</p>
-            <a href="/home" class="btn btn-primary">Click here to order</a>
+    <div class="w-100 ">
+        <div class="w-100 d-flex justify-content-center align-item-center">
+            <img class="w-25" src="{{asset('images/sopien.jpg')}}"/>
+         
+        </div>
+        <div class="d-flex justify-content-center align-item-center py-5">
+            <div>
+                <a href="/home" class="btn btn-common">Click here to order</a>
+            </div>
         </div>
     </div>
     @endif
@@ -129,7 +222,7 @@
     <div class="d-flex p-2 d-flex justify-content-center" >
                     @if(Auth::user()->Order_Status == 'Pending')   
                         <!-- Button payment modal -->
-                            <button type="button" class="btn btn-primary mr-3" data-toggle="modal" data-target="#exampleModal">
+                            <button type="button" class="btn btn-common mr-3" data-toggle="modal" data-target="#exampleModal">
                             Pay Here
                             </button> 
                         <!-- Button trigger modal -->
@@ -156,8 +249,7 @@
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                
-                                <a href="{{url('/cancel-order/'.Auth::user()->email.'/'.$order->id)}}"><button type="button" class="btn btn-primary">Confirm</button> </a>
+                                <a href="{{url('/cancel-order/'.Auth::user()->email.'/'.$order->order_id)}}"><button type="button" class="btn btn-primary">Confirm</button> </a>
                             </div>
                             </div>
                         </div>

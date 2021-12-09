@@ -282,6 +282,8 @@
 
 <!-- Start Contact info -->
 <div class="contact-imfo-box">
+	@if(count($contents) != 0)
+	@foreach($contents as $content)
 		<div class="container">
 			<div class="row">
 				<div class="col-md-4 arrow-right">
@@ -289,8 +291,7 @@
 					<div class="overflow-hidden">
 						<h4>Phone</h4>
 						<p class="lead">
-						0966 591 3386
-
+						{{$content->phone_no}}
 						</p>
 					</div>
 				</div>
@@ -299,7 +300,7 @@
 					<div class="overflow-hidden">
 						<h4>Email</h4>
 						<p class="lead">
-							sopienzfole@gmail.com
+						{{$content->email}}
 						</p>
 					</div>
 				</div>
@@ -308,12 +309,14 @@
 					<div class="overflow-hidden">
 						<h4>Location</h4>
 						<p class="lead">
-						Sabutan, Silang, Cavite
+						{{$content->location}}
 						</p>
 					</div>
 				</div>
 			</div>
 		</div>
+	@endforeach
+	@endif
 	</div>
 	<!-- End Contact info -->
 	
@@ -341,12 +344,28 @@
 					<h3>Contact information</h3>
 					<p><span class="text-color">0966 591 3386</span></p>
 				</div>
+				
 				<div class="col-lg-3 col-md-6">
 					<h3>Opening hours</h3>
-					<p><span class="text-color">Monday: </span>Closed</p>
-					<p><span class="text-color">Tue-Wed :</span> 9:Am - 10PM</p>
-					<p><span class="text-color">Thu-Fri :</span> 9:Am - 10PM</p>
-					<p><span class="text-color">Sat-Sun :</span> 5:PM - 10PM</p>
+				@if(count($oh) != 0)
+					@foreach($oh as $opening)
+						<p><span class="text-color">Monday : </span>{{date('h:i A', strtotime($opening->oh_mon_start))}} - {{date('h:i A', strtotime($opening->oh_mon_end))}}</p>
+						<p><span class="text-color">Tue :</span>{{date('h:i A', strtotime($opening->oh_tue_start))}} - {{date('h:i A', strtotime($opening->oh_tue_end))}}</p>
+						<p><span class="text-color">Wed :</span> {{date('h:i A', strtotime($opening->oh_wed_start))}} - {{date('h:i A', strtotime($opening->oh_wed_end))}}</p>
+						<p><span class="text-color">Thur :</span> {{date('h:i A', strtotime($opening->oh_thur_start))}} - {{date('h:i A', strtotime($opening->oh_thur_end))}}</p>
+						<p><span class="text-color">Fri :</span> {{date('h:i A', strtotime($opening->oh_fri_start))}} - {{date('h:i A', strtotime($opening->oh_fri_end))}}</p>
+						<p><span class="text-color">Sat :</span> {{date('h:i A', strtotime($opening->oh_sat_start))}} - {{date('h:i A', strtotime($opening->oh_sat_end))}}</p>
+						<p><span class="text-color">Sun :</span> {{date('h:i A', strtotime($opening->oh_sun_start))}} - {{date('h:i A', strtotime($opening->oh_sun_end))}}</p>
+					@endforeach
+				@else
+						<p><span class="text-color">Monday : </span>Close</p>
+						<p><span class="text-color">Tue :</span>Close</p>
+						<p><span class="text-color">Wed :</span>Close</p>
+						<p><span class="text-color">Thur :</span> Close</p>
+						<p><span class="text-color">Fri :</span>Close</p>
+						<p><span class="text-color">Sat :</span> Close</p>
+						<p><span class="text-color">Sun :</span> Close</p>
+				@endif
 				</div>
 			</div>
 		</div>

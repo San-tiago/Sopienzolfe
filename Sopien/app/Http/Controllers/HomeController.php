@@ -9,6 +9,10 @@ use App\Category;
 use App\Message;
 use App\CustomerReview;
 use App\ReceiverDetails;
+use App\Content;
+use App\ContentTitle;
+use App\TncContents;
+use App\OpeningHour;
 use Auth;
 use DB;
 use Carbon\Carbon;
@@ -34,8 +38,12 @@ class HomeController extends Controller
      */
 
     public function termsnconditions(Request $request){
-        $uri = request()->segment(1);
+        $titles = ContentTitle::all();
+        $tnccontents = TncContents::all();
 
+        $uri = request()->segment(1);
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $email = auth::user()->email;
         $message_count = db::table('messages')->where([
             'seen'=> 0,
@@ -46,11 +54,12 @@ class HomeController extends Controller
                 'read_at'=> 0
                 ])->count();
             $decline_messages = Message::where('to_useremail',$email)->orderBy('created_at','desc')->get();
-        return view('terms&conditions',compact('message_count','decline_messages_count','decline_messages','uri'));
+        return view('terms&conditions',compact('message_count','decline_messages_count','decline_messages','uri','oh','contents','titles','tnccontents'));
     }
     public function index(Request $request){   
         $uri = request()->segment(1);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $email = auth::user()->email;
         $users = User::all();
         $message_count = db::table('messages')->where([
@@ -81,12 +90,27 @@ class HomeController extends Controller
             'seen'=> 0,
             'from_id' => 1
             ])->count();
-        return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri'));
+            $user = Auth::user()->email;
+        $orders = Order::where([
+            'email'=>$user,
+            'status'=> ' ',
+            ])->get(); 
+
+         $cart = [];
+
+         foreach($orders as $order){
+            
+           array_push($cart, $order->menu_name);
+         }
+       
+        return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri','contents','oh','cart'));
     
     }
 
     public function menu_nav(Request $request,$category){
         $uri = request()->segment(2);
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $email = auth::user()->email;
         $message_count = db::table('messages')->where([
             'seen'=> 0,
@@ -111,12 +135,23 @@ class HomeController extends Controller
             ])
         ->latest()
         ->get(); 
-        return view('home',compact('menus','categories','users','check','menus_count','new_transac','message_count','decline_messages_count','decline_messages','uri'));
+        $orders = Order::where([
+            'email'=>$email,
+            'status'=> ' ',
+            ])->get(); 
+        $cart = [];
+
+        foreach($orders as $order){
+           
+          array_push($cart, $order->menu_name);
+        }
+        return view('home',compact('menus','categories','users','check','menus_count','new_transac','message_count','decline_messages_count','decline_messages','uri','cart','oh','contents'));
     }
 
     public function orderHistory(Request $request,$email){
         $uri = request()->segment(1);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $message_count = db::table('messages')->where([
             'seen'=> 0,
             'from_id' => 1
@@ -130,11 +165,12 @@ class HomeController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$email)->get();
-        return view('Order.orderhistory',compact('order_history','message_count','decline_messages_count','decline_messages','uri'));
+        return view('Order.orderhistory',compact('order_history','message_count','decline_messages_count','decline_messages','uri','oh','contents'));
     }
     public function view_orderHistory(Request $request,$id,$email){
         $uri = request()->segment(2);
-
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
         $message_count = db::table('messages')->where([
             'seen'=> 0,
             'from_id' => 1
@@ -153,7 +189,7 @@ class HomeController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$email)->get();
-        return view('Order.view_historyorder',compact('orders','total','message_count','decline_messages_count','decline_messages','uri'));
+        return view('Order.view_historyorder',compact('orders','total','message_count','decline_messages_count','decline_messages','uri','oh','contents'));
     }
 
     /* public function unread_message(){
@@ -220,6 +256,49 @@ class HomeController extends Controller
             ])->update(['read_at' => '1']);  
         
         return back();
+
+    }
+
+    public function search (Request $request){
+        $uri = request()->segment(1);
+        $contents = Content::orderBy('email')->get();
+        $oh = OpeningHour::orderBy('id')->get();
+        $email = auth::user()->email;
+        
+        $users = User::all();
+        $message_count = db::table('messages')->where([
+            'seen'=> 0,
+            'from_id' => 1
+            ])->count();
+        $search = $request->get('search');
+        $menus = DB::table('menus')->where('food_name','like','%'.$search.'%')->orWhere('description','like','%'.$search.'%')->paginate(5);
+        $menus_count = count($menus);
+        $categories = Category::orderBy('category')->get();
+   
+        $new_transac = ReceiverDetails::where('fromemail',Auth::user()->email)->max('id');
+  
+         $decline_messages_count = Message::where([
+             'to_useremail'=> $email,
+             'read_at'=> 0
+             ])->count();
+         $decline_messages = Message::where('to_useremail',$email)->orderBy('created_at','desc')->get();
+         $message_count = db::table('messages')->where([
+            'seen'=> 0,
+            'from_id' => 1
+            ])->count();
+
+            $orders = Order::where([
+                'email'=>$email,
+                'status'=> ' ',
+                ])->get(); 
+    
+             $cart = [];
+    
+             foreach($orders as $order){
+                
+               array_push($cart, $order->menu_name);
+             }    
+        return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri','contents','oh','orders','cart'));
 
     }
 

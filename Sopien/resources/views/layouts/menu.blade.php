@@ -180,30 +180,14 @@
 	
 	<!-- Start Footer -->
 	<footer class="footer-area bg-f">
-		<div class="container">
+		<div class="container">	
 			<div class="row">
-				<div class="col-lg-3 col-md-6">
+				<div class="col-lg-4 col-md-6">
 					<h3>About Us</h3>
-                    <a href="/terms&conditions"><p>Terms and Conditions</p></a>
+					<a href="{{ url('/terms&conditions') }}"><p>Terms and Conditions</p></a>
                     <a href=""><p>Privacy Policy</p></a>
 				</div>
-               
-			
-				<div class="col-lg-3 col-md-6">
-					<h3>Contact information</h3>
-                    <p><span class="text-color">0966 591 3386</span></p>
-                    <p><span class="text-color">sopienzolfe@gmail.com</span></p>
-
-				
-				</div>
-				<div class="col-lg-3 col-md-6">
-					<h3>Opening hours</h3>
-					<p><span class="text-color">Monday: </span>Closed</p>
-					<p><span class="text-color">Tue-Wed :</span> 9:Am - 10PM</p>
-					<p><span class="text-color">Thu-Fri :</span> 9:Am - 10PM</p>
-					<p><span class="text-color">Sat-Sun :</span> 5:PM - 10PM</p>
-				</div>
-                <div class="col-lg-3 col-md-6">
+				<div class="col-lg-4 col-md-6">
 					<h3>Follow us on</h3>
 					
 					<ul class="list-inline f-social">
@@ -213,6 +197,33 @@
 						<li class="list-inline-item"><a href="#"><i class="fa fa-google-plus" aria-hidden="true"></i></a></li>
 						<li class="list-inline-item"><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
 					</ul>
+				</div>
+				<!-- <div class="col-lg-3 col-md-6">
+					<h3>Contact information</h3>
+					<p><span class="text-color">0966 591 3386</span></p>
+				</div> -->
+				
+				<div class="col-lg-4 col-md-6">
+					<h3>Opening hours</h3>
+				@if(count($oh) != 0)
+					@foreach($oh as $opening)
+						<p><span class="text-color">Monday : </span>{{date('h:i A', strtotime($opening->oh_mon_start))}} - {{date('h:i A', strtotime($opening->oh_mon_end))}}</p>
+						<p><span class="text-color">Tue :</span>{{date('h:i A', strtotime($opening->oh_tue_start))}} - {{date('h:i A', strtotime($opening->oh_tue_end))}}</p>
+						<p><span class="text-color">Wed :</span> {{date('h:i A', strtotime($opening->oh_wed_start))}} - {{date('h:i A', strtotime($opening->oh_wed_end))}}</p>
+						<p><span class="text-color">Thur :</span> {{date('h:i A', strtotime($opening->oh_thur_start))}} - {{date('h:i A', strtotime($opening->oh_thur_end))}}</p>
+						<p><span class="text-color">Fri :</span> {{date('h:i A', strtotime($opening->oh_fri_start))}} - {{date('h:i A', strtotime($opening->oh_fri_end))}}</p>
+						<p><span class="text-color">Sat :</span> {{date('h:i A', strtotime($opening->oh_sat_start))}} - {{date('h:i A', strtotime($opening->oh_sat_end))}}</p>
+						<p><span class="text-color">Sun :</span> {{date('h:i A', strtotime($opening->oh_sun_start))}} - {{date('h:i A', strtotime($opening->oh_sun_end))}}</p>
+					@endforeach
+				@else
+						<p><span class="text-color">Monday : </span>Close</p>
+						<p><span class="text-color">Tue :</span>Close</p>
+						<p><span class="text-color">Wed :</span>Close</p>
+						<p><span class="text-color">Thur :</span> Close</p>
+						<p><span class="text-color">Fri :</span>Close/p>
+						<p><span class="text-color">Sat :</span> Close</p>
+						<p><span class="text-color">Sun :</span> Close</p>
+				@endif
 				</div>
 			</div>
 		</div>

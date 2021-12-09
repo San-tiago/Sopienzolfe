@@ -4,7 +4,7 @@
 <div>
 
 
-<h1>Received Orders</h1>
+<h1>Cancelled Orders</h1>
         <a href="/admin/cancelledorders"><button class="btn btn-outline-secondary">Back</button></a>
 
 <table class="table table-bordered">

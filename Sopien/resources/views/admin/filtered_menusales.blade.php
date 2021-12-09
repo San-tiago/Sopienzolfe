@@ -1,9 +1,11 @@
 @extends('layouts.admin_layout')
 @section('dashboard')
+
 <div class="col-md-12">
+@foreach($menusales as $menusale)
               <div class="card">
               <div class="card-header card-header-primary">
-                  <h4 class="card-title ">{{$menu_name}}</h4>
+                  <h4 class="card-title ">{{$menusale->menu_name}}</h4>
                 </div>
                 <div class="card-body">
                   <div class="table-responsive">
@@ -16,13 +18,13 @@
                         <th >Date</th>
                       </thead>
                       <tbody>
-                      @foreach($menu_details as $menu_detail)
+                   
                         <tr>
-                        <td >{{$menu_detail->id}}</td>
-                        <td >{{$menu_detail->menu_name}}</td>
-                        <td >{{$menu_detail->menu_price}}</td>
-                        <td >{{$menu_detail->quantity}}</td>
-                        <td >{{$menu_detail->created_at}}</td>   
+                        <td >{{$menusale->id}}</td>
+                        <td >{{$menusale->menu_name}}</td>
+                        <td >{{$menusale->menu_price}}</td>
+                        <td >{{$menusale->quantity}}</td>
+                        <td >{{$menusale->created_at}}</td>   
                         </tr>
                         @endforeach
                         

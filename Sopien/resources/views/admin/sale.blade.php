@@ -102,17 +102,19 @@
                         
                       </thead>
                       <tbody>
-                      @foreach($orders_today as $order_today)
-                        <tr>
-                            <td>{{$order_today->menu_name}}</td>       
-                            <td>{{$order_today->menu_category}}</td>       
-                            <td>{{$order_today->quantity}}</td>       
-                            <td>{{$order_today->menu_price}}</td>   
-                            <td>{{$order_today->created_at}}</td>      
-                        </tr>
-                        @endforeach
-                        
-                       
+                        @if(count($orders_today) != 0)
+                          @foreach($orders_today as $order_today)
+                          <tr>
+                              <td>{{$order_today->menu_name}}</td>       
+                              <td>{{$order_today->menu_category}}</td>       
+                              <td>{{$order_today->quantity}}</td>       
+                              <td>{{$order_today->menu_price}}</td>   
+                              <td>{{$order_today->created_at}}</td>      
+                          </tr>
+                          @endforeach
+                        @else
+                          {{$orders_today[0]}}
+                        @endif    
                       </tbody>
                     </table>
                   </div>

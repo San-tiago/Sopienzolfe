@@ -124,10 +124,10 @@
                                         </div>
                                     </div>
                                     </div>
-                                </div>
-                                    <div class="submit-button text-center" >
-                                        <div class="col-md-6 offset-md-4">
-                                            <button  class="btn btn-common" id="submit" type="submit">
+                                </div class="w-100">
+                                    <div class="w-100" >
+                                        <div class="w-100 d-flex justify-content-center py-5">
+                                            <button  class="btn btn-common w-25 mx-auto" id="submit" type="submit">
                                                         {{ __('Register') }}
                                             </button>
                                         </div>

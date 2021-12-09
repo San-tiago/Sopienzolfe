@@ -334,6 +334,21 @@ The above copyright notice and this permission notice shall be included in all c
               </a>
             </li>
         @endif
+        @if($uri == 'content')
+          <li class="nav-item active">
+            <a class="nav-link"href="/admin/content">
+              <i class="material-icons">manage_accounts</i>
+              <p>Content</p>
+            </a>
+          </li>
+        @else
+          <li class="nav-item ">
+              <a class="nav-link"href="/admin/content">
+                <i class="material-icons">settings</i>
+                <p>Content</p>
+              </a>
+            </li>
+        @endif
         </ul>
       </div>
     </div>

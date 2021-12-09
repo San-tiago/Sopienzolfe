@@ -10,10 +10,13 @@ use App\Receipt;
 use App\Category;
 use App\Message;
 use App\Gcash;
+use App\Content;
+use App\ContentTitle;
 use App\ReceiverDetails;
 use DB;
 use PDF;
 use Auth;
+use App\OpeningHour;
 use Storage;
 use Carbon\Carbon;
 use App\Notifications\UserNotification;
@@ -460,15 +463,23 @@ class AdminController extends Controller
             'to_id' => $admin_id,
             'seen' => 0
         ])->count();
-             $order_history = ReceiverDetails::where([
+        $order_history = ReceiverDetails::where([
             'fromemail' => $email,
             'transac_status' => 1
             ])->get();
         
+        
+        $filtered_receivedorders = Order::where([
+                'email'=> $email,
+                'status'=> 'Received'
+            ])->get();
+
+           
+        
          /*  $filtered_receivedorders = User::find($id)->orders()->where('status','Received')->get();
           $total_filtered_receivedorders = User::find($id)->orders()->where('status','Received')->sum('menu_price'); */
      
-        return view('admin.filtered_receivedorders',compact('pending_count','adminmessage_count','approved_count','inprocess_count','Ondelivery_count','received_count','order_history','uri')); 
+        return view('admin.filtered_receivedorders',compact('pending_count','adminmessage_count','approved_count','inprocess_count','Ondelivery_count','received_count','order_history','uri','filtered_receivedorders')); 
        
     }
 
@@ -910,13 +921,19 @@ class AdminController extends Controller
         //MONTHLY
         $orders_month = Order::whereYear('created_at',now()->year)->whereMonth('created_at',now()->month)->where('status','Received')->get(); // orders in month
         $totalsales_monthly = Order::whereYear('created_at',now()->year)->whereMonth('created_at',now()->month)->where('status','Received')->sum('menu_price'); // total monthly sales
-
+            
         //MENU
        $menus = Menu::orderBy('food_name')->get();
        /*  foreach($menus as $menu){
            $menu_id = $menu->id;
             $menu = Menu::find($menu_id)->menu()->where('status','Received')->sum('menu_price');
         } */
+
+        if(count($orders_today) == 0){
+            $orders_today = [
+                'result' => 'No Order',
+            ];
+        }
        return view ('admin.sale',compact(
                                         'orders_today',
                                         'adminmessage_count',
@@ -968,12 +985,21 @@ class AdminController extends Controller
            'seen' => 0
        ])->count();
 
-       $menusales_sum = Menu::find($id)->menu()->where('status','Received')->sum('menu_price');
+        $menu = Menu::find($id);
+        $menu_name = $menu['food_name'];
+        $menusales_sum = Order::where([
+            'menu_name' => $menu_name,
+            'status' => 'Received'
+            ])->sum('menu_price');
+        $menusales = Order::where([
+            'menu_name' => $menu_name,
+            'status' => 'Received'
+            ])->get();
        //  $menu_name = Menu::where('id',$id)->get('food_name');
-       $menu_details = Menu::find($id)->menu()->where('status','Received')->get();
-        $menu = Order::find($id);
-        $menu_name = $menu->menu_name;
-      return view('admin.filtered_menusales',compact('menusales_sum','adminmessage_count','menu_details','menu_name','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri')); 
+       /*  $menu_details = Menu::where('id',$id)->get(); */
+      
+   
+      return view('admin.filtered_menusales',compact('menusales_sum','menusales','adminmessage_count','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri')); 
     }
 
     // USER MANAGEMENT! 
@@ -1087,26 +1113,53 @@ class AdminController extends Controller
 
 
    public function decline_order(Request $request,$order_id,$email){
+
+    DB::table('orders')
+    ->where([
+        'order_id' => $order_id,
+        'email' => $email
+    ])->update(['status' => 'Declined']);
+    
+    DB::table('users')
+    ->where([
+        'email' => $email
+    ])
+    ->update(['Order_Status' => 'None']);
+
+
+    $message = $request->input('message');
+    date_default_timezone_set('Asia/Manila');
+    $date = Carbon::now()->toDateTimeString();
+
+    DB::table('message')->insert(
+        [
+        'to_useremail' => $email, 
+        'message' => $message,
+        'created_at' => $date]
+    );
+    $request->session()->flash('adminmessage_sent','Message Sent!');
        //User::find($id)->notify(new UserNotification($message));
 
-    //##########################################################################
-    // ITEXMO SEND SMS API - PHP - CURL-LESS METHOD
-    // Visit www.itexmo.com/developers.php for more info about this API
-    //##########################################################################
-    function itexmo($number,$message,$apicode,$passwd){
-        $url = 'https://www.itexmo.com/php_api/api.php';
-        $itexmo = array('1' => $number, '2' => $message, '3' => $apicode, 'passwd' => $passwd);
-        $param = array(
-            'http' => array(
-                'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
-                'method'  => 'POST',
-                'content' => http_build_query($itexmo),
-            ),
-        );
-        $context  = stream_context_create($param);
-        return file_get_contents($url, false, $context);
-    }
-    //##########################################################################
+   //##########################################################################
+// ITEXMO SEND SMS API - PHP - CURL-LESS METHOD
+// Visit www.itexmo.com/developers.php for more info about this API
+//##########################################################################
+function itexmo($number,$message,$apicode,$passwd){
+
+   
+    $url = 'https://www.itexmo.com/php_api/api.php';
+    $itexmo = array('1' => $number, '2' => $message, '3' => $apicode, 'passwd' => $passwd);
+    $param = array(
+        'http' => array(
+            'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
+            'method'  => 'POST',
+            'content' => http_build_query($itexmo),
+        ),
+    );
+    $context  = stream_context_create($param);
+    return file_get_contents($url, false, $context);
+}
+//##########################################################################
 
     $this->validate($request, [
         'message' => 'required',
@@ -1114,51 +1167,31 @@ class AdminController extends Controller
     ]);
 
     $contact_number = $request->input('contactnumber');
-    $txtmessage = $request->input('message');
-    
+    $txtmessage = $request->input('message');   
+    $api = "TR-ATANA055256_LK62W";
+    $password = "j!ypaibre[";
 
-    $result = itexmo($contact_number,$txtmessage,"TR-TESTI679121_G9XPQ", "igygk6y1)c");
+   /*   $result = itexmo($contact_number,$txtmessage,$api,$password);
             if ($result == ""){
               "iTexMo: No response from server!!!
             Please check the METHOD used (CURL or CURL-LESS). If you are using CURL then try CURL-LESS and vice versa.	
             Please CONTACT US for help. ";	
-            }else if ($result == 0){
+            }
+            else if ($result == 0){
             
-                                DB::table('orders')
-                        ->where([
-                            'order_id' => $order_id,
-                            'email' => $email
-                        ])->update(['status' => 'Declined']);
-                        
-                        DB::table('users')
-                        ->where([
-                            'email' => $email
-                        ])
-                        ->update(['Order_Status' => 'None']);
-
-                    
-                        $message = $request->input('message');
-                        date_default_timezone_set('Asia/Manila');
-                        $date = Carbon::now()->toDateTimeString();
-                    
-                        DB::table('message')->insert(
-                            [
-                            'to_useremail' => $email, 
-                            'message' => $message,
-                            'created_at' => $date]
-                        );
-                        $request->session()->flash('adminmessage_sent','Message Sent!');
+                                
 
                         
-                        return redirect('/admin/pendingorders');
-            }
-            else{	
+                    
+            } */
+          /*   else{	
               "Error Num ". $result . " was encountered!";
-            }
+            } */
        
     
     
     /* Message::create($request->all()); */
+    return redirect('/admin/pendingorders');
    }
    public function receipts(Request $request){
       $uri = request()->segment(2);
@@ -1486,5 +1519,217 @@ class AdminController extends Controller
     return redirect('/admin/gcash');
 
 }
+
+
+public function content(Request $request){
+    $uri = request()->segment(2);
+    $informations =  DB::table('contents')->get();
+    $openinghours = DB::table('opening_hours')->get();
+
+    $contentTitles = ContentTitle::all();
+
+   $approved_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Approved',
+       'read_at' => null
+       ])
+   ->count();
+    $pending_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Pending Order',
+       'read_at' => null
+       ])
+   ->count();
+    $inprocess_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order In-process',
+       'read_at' => null
+       ])
+   ->count();
+    $Ondelivery_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order On-delivery',
+       'read_at' => null
+       ])
+   ->count();
+    $received_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Received',
+       'read_at' => null
+       ])
+   ->count();
+    $receivedorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 1
+       ])
+   ->count();
+    $cancelledorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Cancelled'
+       ])
+   ->count();
+    $pendingorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Pending'
+       ])
+   ->count();
+    $user_count = DB::table('users')
+   ->count();
+   
+   
+   $admin_id = auth::user()->id;
+   $adminmessage_count = DB::table('messages')->where([
+       'to_id' => $admin_id,
+       'seen' => 0
+   ])->count();
+
+
+
+   return view('admin.content',compact(
+    'user_count','pending_count',
+    'approved_count','inprocess_count',
+    'Ondelivery_count','received_count',
+    'receivedorder_count','cancelledorder_count',
+    'pendingorder_count','adminmessage_count','uri','informations','openinghours','contentTitles'));
+
+}
+
+
+
+public function opening_hours(Request $request){
+    $uri = request()->segment(2);
+    $openinghours = DB::table('opening_hours')->get();    
+
+   $approved_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Approved',
+       'read_at' => null
+       ])
+   ->count();
+    $pending_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Pending Order',
+       'read_at' => null
+       ])
+   ->count();
+    $inprocess_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order In-process',
+       'read_at' => null
+       ])
+   ->count();
+    $Ondelivery_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order On-delivery',
+       'read_at' => null
+       ])
+   ->count();
+    $received_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Received',
+       'read_at' => null
+       ])
+   ->count();
+    $receivedorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 1
+       ])
+   ->count();
+    $cancelledorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Cancelled'
+       ])
+   ->count();
+    $pendingorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Pending'
+       ])
+   ->count();
+    $user_count = DB::table('users')
+   ->count();
+   
+   
+   $admin_id = auth::user()->id;
+   $adminmessage_count = DB::table('messages')->where([
+       'to_id' => $admin_id,
+       'seen' => 0
+   ])->count();
+
+   return view('admin.opening_hours',compact(
+    'user_count','pending_count',
+    'approved_count','inprocess_count',
+    'Ondelivery_count','received_count',
+    'receivedorder_count','cancelledorder_count',
+    'pendingorder_count','adminmessage_count','uri','openinghours'));
+
+}
+
+public function edit_opening_hours (){
+    $uri = request()->segment(2);
+    $openinghours = DB::table('opening_hours')->where('id',1)->get();    
+
+   $approved_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Approved',
+       'read_at' => null
+       ])
+   ->count();
+    $pending_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Pending Order',
+       'read_at' => null
+       ])
+   ->count();
+    $inprocess_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order In-process',
+       'read_at' => null
+       ])
+   ->count();
+    $Ondelivery_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order On-delivery',
+       'read_at' => null
+       ])
+   ->count();
+    $received_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Received',
+       'read_at' => null
+       ])
+   ->count();
+    $receivedorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 1
+       ])
+   ->count();
+    $cancelledorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Cancelled'
+       ])
+   ->count();
+    $pendingorder_count = DB::table('receiver_details')
+   ->where([
+       'transac_status' => 'Pending'
+       ])
+   ->count();
+    $user_count = DB::table('users')
+   ->count();
+
+   $admin_id = auth::user()->id;
+   $adminmessage_count = DB::table('messages')->where([
+       'to_id' => $admin_id,
+       'seen' => 0
+   ])->count();
+
+   return view('admin.edit_openinghours',compact(
+    'user_count','pending_count',
+    'approved_count','inprocess_count',
+    'Ondelivery_count','received_count',
+    'receivedorder_count','cancelledorder_count',
+    'pendingorder_count','adminmessage_count','uri','openinghours'));
+}
+
+
 
 }
