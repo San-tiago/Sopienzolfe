@@ -127,13 +127,22 @@
               
               <div class="form-group" id="payment">
                   Amount Paid: 
-                  <select class="form-control" id="exampleFormControlSelect1" name="amount_paid">
+                  <select class="form-control" id="purpose" name="amount_paid">
               
-                    <option class="dropdown-item" value="Partial">Partial</option>
                     <option class="dropdown-item" value="Full">Full</option>
+                    <option class="dropdown-item" value="Partial">Partial</option>
                 </select>
                 </div>
-      
+                            
+                <div style='display:none;' id='partial'>
+                   <div >
+                      <p>Note</p>
+                      <input type='text' class='text' name='business' value size='20' id="num1"/>
+                   </div>
+                   
+                </div>
+              
+
                 <p id="text">Receipt generated, click Approve Button</p>
 
         </div>
@@ -200,6 +209,8 @@
           </span>
         @enderror
       </div>
+
+      
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
         <a href="">

@@ -474,12 +474,12 @@ class AdminController extends Controller
                 'status'=> 'Received'
             ])->get();
 
-           
+        $email = $email;
         
          /*  $filtered_receivedorders = User::find($id)->orders()->where('status','Received')->get();
           $total_filtered_receivedorders = User::find($id)->orders()->where('status','Received')->sum('menu_price'); */
      
-        return view('admin.filtered_receivedorders',compact('pending_count','adminmessage_count','approved_count','inprocess_count','Ondelivery_count','received_count','order_history','uri','filtered_receivedorders')); 
+        return view('admin.filtered_receivedorders',compact('pending_count','adminmessage_count','approved_count','inprocess_count','Ondelivery_count','received_count','order_history','uri','filtered_receivedorders','email')); 
        
     }
 
@@ -1317,8 +1317,6 @@ function itexmo($number,$message,$apicode,$passwd){
         'date' => $date
         ]);
    
-
-    
     $path = public_path('receipts');
     $receipt_name = $date.'_'.$user.'receipt.pdf'; 
 
@@ -1346,6 +1344,120 @@ function itexmo($number,$message,$apicode,$passwd){
      
        //return view('receipt',compact('filtered_pendingorders','total_filtered_pendingorders','user'));
 
+   }
+
+   public function generateOrderHistory($email){
+     $order_history = ReceiverDetails::where([
+        'fromemail' => $email,
+        'transac_status' => 1
+        ])->get();
+    
+    
+     $filtered_receivedorders = Order::where([
+            'email'=> $email,
+            'status'=> 'Received'
+        ])->get();
+    $ho = null;
+    $total;
+    foreach($order_history as $order){
+        $ho = Order::where([
+            'order_id' => $order->id,
+            'status'=> 'Received'
+            ])->get();
+        $total = Order::where([
+                'order_id' => $order->id,
+                'status'=> 'Received'
+                ])->sum('menu_price');
+    }
+
+        $pdf = PDF::loadview('pdfOrderHistory',[
+            'order_history' => $order_history,
+            'filtered_receivedorders' => $filtered_receivedorders,
+            'email' => $email,
+            'ho' => $ho,
+            'total' => $total
+            ]);
+        $path = public_path('orderhistories');
+        $orderhistory_name = $email.'_OH.pdf'; 
+
+/*         $pdf->save($path.'/'.$orderhistory_name); */
+        return $pdf->download($email.'_OH.pdf');
+   }
+   public function generateUserList(){
+      $users = User::where([
+        'is_admin' => 0,
+        ])->get();
+    
+        $pdf = PDF::loadview('pdfUserList',[
+            'users' => $users,
+        
+            ]);
+
+        $path = public_path('userlist');
+        $list = 'userlist.pdf'; 
+  
+/*         $pdf->save($path.'/'.$orderhistory_name); */
+        return $pdf->download($list.'.pdf');
+   }
+   public function generateUserDetails($id){
+      
+      $user = User::where([
+        'id' => $id,
+        ])->get();
+    
+        $pdf = PDF::loadview('pdfUserDetails',[
+            'user' => $user,
+        
+            ]);
+
+        $path = public_path('userlist');
+        $list = 'userdetail.pdf'; 
+
+        return $pdf->download($list.'.pdf');
+   }
+   public function userDetails(Request $request, $id){
+    $uri = request()->segment(2);
+
+    $approved_count = DB::table('notifications')
+    ->where([
+        'data->data' => 'Order Approved',
+        'read_at' => null
+        ])
+    ->count();
+     $pending_count = DB::table('notifications')
+    ->where([
+        'data->data' => 'Pending Order',
+        'read_at' => null
+        ])
+    ->count();
+     $inprocess_count = DB::table('notifications')
+    ->where([
+        'data->data' => 'Order In-process',
+        'read_at' => null
+        ])
+    ->count();
+     $Ondelivery_count = DB::table('notifications')
+    ->where([
+        'data->data' => 'Order On-delivery',
+        'read_at' => null
+        ])
+    ->count();
+     $received_count = DB::table('notifications')
+    ->where([
+        'data->data' => 'Order Received',
+        'read_at' => null
+        ])
+    ->count();
+
+    $admin_id = auth::user()->id;
+    $adminmessage_count = DB::table('messages')->where([
+       'to_id' => $admin_id,
+       'seen' => 0
+   ])->count();
+    
+   $user = User::where('id',$id)->get();
+
+       return view('admin.userdetails',compact('user','adminmessage_count','approved_count','pending_count','inprocess_count','Ondelivery_count','received_count','uri'));
    }
 
    public function messages(){

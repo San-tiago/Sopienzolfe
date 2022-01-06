@@ -9,8 +9,17 @@
         
         <div>
         <a href="/admin/receivedorders"><button class="btn btn-outline-secondary">Back</button></a>
-            <button  class="btn btn-outline-primary">Print</button>
+           @if(count($order_history) > 0)
+           <div>
+            <form action="{{url('/order-history/pdf/'.$email)}}" method="post">
+                @csrf
+                
+                <button  class="btn btn-outline-primary" type="submit">Generate Order History</button>
+            </form>
+            </div>
+           @endif
         </div>
+        @if(count($order_history) > 0)
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -38,7 +47,7 @@
                 <td>
                 @foreach($filtered_receivedorders as $menu) 
                     @if($orderhistory->id === $menu->order_id)
-                        {{ $menu->menu_name}},
+                        {{ $menu->menu_name}} ({{$menu->quantity}}),
                        
                     @endif
                     
@@ -53,7 +62,7 @@
                     'status'=> 'Received'
                     ])->sum('menu_price');
                 @endphp
-                {{$total + 150}}
+                P{{$total + 150}}
                 </td>
                <!--  <td class="text-center">
                     <a href="{{url('/view/summary-orders/'.$orderhistory->id.'/'.$orderhistory->fromemail)}}">
@@ -65,6 +74,11 @@
 
                 </tbody>
             </table>
+        @else
+           <div class="w-100 text-center">
+              <h3>No Record</h3>
+           </div>
+        @endif
         
     </div>
 

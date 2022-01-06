@@ -11,7 +11,20 @@
 				<div class="col-lg-12">
 					<div class="heading-title text-center">
 						<h2>Order Status</h2>
-						
+						<div class="rating-css">
+    <div class="star-icon">
+        <input type="radio" value="1" name="product_rating" checked id="rating1">
+        <label for="rating1" class="fa fa-star"></label>
+        <input type="radio" value="2" name="product_rating" id="rating2">
+        <label for="rating2" class="fa fa-star"></label>
+        <input type="radio" value="3" name="product_rating" id="rating3">
+        <label for="rating3" class="fa fa-star"></label>
+        <input type="radio" value="4" name="product_rating" id="rating4">
+        <label for="rating4" class="fa fa-star"></label>
+        <input type="radio" value="5" name="product_rating" id="rating5">
+        <label for="rating5" class="fa fa-star"></label>
+    </div>
+</div>
 					</div>
 				</div>
 			</div>
@@ -25,7 +38,7 @@
                             <i class="fas fa-check-circle text-success fa-2x" style="width: 500px height: 500px" ></i>
                         </div>
                         <div class="d-flex justify-content-center">
-                            <button type="button" class="btn btn-common ">Pending</button>
+                            <button style="cursor:context-menu;" class="btn btn-common ">Pending</button>
                         </div>
                         <div class="py-2">
                             <p>Your order is placed successfully</p>
@@ -34,7 +47,7 @@
                     </div>
             </div>
             @else
-                <button type="button" class="btn btn-secondary">Pending</button>
+                <button style="cursor:none;" class="btn btn-secondary">Pending</button>
             @endif
         </div>
         <div class="w-25">
@@ -45,7 +58,7 @@
                             <i class="fas fa-check-circle text-success fa-2x"></i>
                         </div>
                         <div class="d-flex justify-content-center">
-                            <button type="button" class="btn btn-common ">Approved</button>
+                            <button  style="cursor:context-menu;" class="btn btn-common ">Approved</button>
                         </div>
                         <div class="py-2 text-center">
                             <p>Your order has been approved by the admin</p>
@@ -60,7 +73,7 @@
                             <i class="fas fa-times-circle fa-2x"></i>
                             </div>
                             <div class="d-flex justify-content-center">
-                                <button type="button" class="btn btn-secondary ">Approved</button>
+                                <button  style="cursor:context-menu;"class="btn btn-secondary ">Approved</button>
                             </div>
                             <div class="py-2 text-center">
                                 <p>Your order has been approved by the admin</p>
@@ -78,7 +91,7 @@
                                 <i class="fas fa-check-circle text-success fa-2x"></i>
                             </div>
                             <div class="d-flex justify-content-center">
-                                <button type="button" class="btn btn-common ">In-Process</button>
+                                <button  style="cursor:context-menu;"class="btn btn-common ">In-Process</button>
                             </div>
                             <div class="py-2 text-center">
                                 <p>Your order is being processed</p>
@@ -93,7 +106,7 @@
                                 <i class="fas fa-times-circle fa-2x"></i>
                                 </div>
                                 <div class="d-flex justify-content-center">
-                                    <button type="button" class="btn btn-secondary ">In-Process</button>
+                                    <button  style="cursor:context-menu;"class="btn btn-secondary ">In-Process</button>
                                 </div>
                                 <div class="py-2 text-center">
                                     <p>Your order is being processed</p>
@@ -111,7 +124,7 @@
                                 <i class="fas fa-check-circle text-success fa-2x"></i>
                             </div>
                             <div class="d-flex justify-content-center">
-                                <button type="button" class="btn btn-common ">On-Delivery</button>
+                                <button style="cursor:context-menu;"class="btn btn-common ">On-Delivery</button>
                             </div>
                             <div class="py-2 text-center">
                                 <p>Your order is on the way</p>
@@ -126,7 +139,7 @@
                                 <i class="fas fa-times-circle fa-2x"></i>
                                 </div>
                                 <div class="d-flex justify-content-center">
-                                    <button type="button" class="btn btn-secondary ">On-Delivery</button>
+                                    <button  style="cursor:context-menu;" class="btn btn-secondary ">On-Delivery</button>
                                 </div>
                                 <div class="py-2 text-center">
                                 <p>Your order is on the way</p>

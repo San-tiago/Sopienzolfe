@@ -60,6 +60,9 @@ Route::get('/admin/customer-cancelled-order/{id}', 'AdminController@filtered_can
 Route::get('/admin/received-order/{id}/{email}', 'AdminController@filtered_receivedorders');
 Route::get('/view/summary-orders/{id}/{email}', 'AdminController@view_summary');
 Route::post('/receipt/pdf/{email}/{id}', 'AdminController@generateReceipt');
+Route::post('/order-history/pdf/{email}', 'AdminController@generateOrderHistory');
+Route::post('/user-list/pdf', 'AdminController@generateUserList');
+Route::post('/user-details/pdf/{id}', 'AdminController@generateUserDetails');
 Route::get('/print', 'AdminController@print');
 Route::post('/decline-order/{order_id}/{email}', 'AdminController@decline_order');
 Route::get('/admin/gcash', 'AdminController@gcash_config');
@@ -132,6 +135,10 @@ Route::get('/my-cancelled-orders/{email}', 'OrdersController@mycancelledOrders')
 Route::get('/view/cancelled-orders/{id}/{email}', 'OrdersController@cancelled_orderHistory');
 
 
+Route::get('/customer-review', 'ServiceEvaluationController@index');
+Route::post('/add-rating', 'ServiceEvaluationController@add');
+
+
 
 
 
@@ -147,6 +154,7 @@ Route::get('/category/delete/{id}', 'CategoryController@delete');
 //User Controller
 Route::get('/admin/deactivate_account/{id}', 'AdminController@deactivate_account');
 Route::get('/admin/activate_account/{id}', 'AdminController@activate_account');
+Route::get('/user-details/{id}', 'AdminController@userDetails');
 
 //Customer Review Form
 Route::get('/review-form', 'HomeController@customer_review');

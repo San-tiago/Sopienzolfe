@@ -4,19 +4,25 @@
 <div>
 <h1>Users</h1>
 
-
+<div>
+    <form action="{{url('/user-list/pdf')}}" method="post">
+    @csrf
+        <button type="submit" class="btn btn-primary"> Generate List</button>
+    </form>
+</div>
 <table class="table table-bordered">
         <thead>
          <tr>
 
             <th scope="col" class="text-center"> Status</th>
-            <th scope="col" class="text-center"> Email</th>
-            <th scope="col" class="text-center"> Address</th>
-            <th scope="col" class="text-center">Contact Number</th>
-            <th scope="col" class="text-center">Count of Completed Orders</th>
-            <th scope="col" class="text-center">Count of Cancelled Orders</th>
+            <th scope="col" class="text-center"> First Name</th>
+            <th scope="col" class="text-center"> Middle Name</th>
+            <th scope="col" class="text-center">Last Name</th>
+            <!-- <th scope="col" class="text-center">Count of Completed Orders</th>
+            <th scope="col" class="text-center">Count of Cancelled Orders</th> -->
             <th scope="col" class="text-center">Account Status</th>
             <th scope="col" class="text-center">Action</th>
+            <th scope="col" class="text-center">Details</th>
             </tr>
         </thead>
         <tbody>
@@ -33,12 +39,12 @@
             @endif
         </td>
         <td class="text-center">
-            {{$user->email}}
+            {{$user->name}}
         </td>
-        <td class="text-center">{{$user->address}}</td>
-        <td class="text-center">{{$user->contactnumber}}</td>
-        <td class="text-center">{{$user->completed_orders_count}}</td>
-        <td class="text-center">{{$user->cancelled_orders_count}}</td>
+        <td class="text-center">{{$user->middlename}}</td>
+        <td class="text-center">{{$user->lastname}}</td>
+     <!--    <td class="text-center">{{$user->completed_orders_count}}</td>
+        <td class="text-center">{{$user->cancelled_orders_count}}</td> -->
 
         @if($user->Account_Status === 'Active')
             <td class="text-center"><p class="btn btn-success">{{$user->Account_Status}}</p></td>
@@ -54,6 +60,9 @@
         @else
             <td class="text-center"><a href="{{url('/admin/activate_account/'.$user->id)}}"><button class="btn btn-success ">Activate</button></a></td>
         @endif
+        <td>
+            <a href="{{url('/user-details/'.$user->id)}}"><button class="btn btn-primary">View Details</button></a>
+        </td>
         </tr>
         @endforeach
         </tbody>

@@ -18,9 +18,11 @@ class CreateUsersTable extends Migration
             $table->string('name');
             $table->string('middlename');
             $table->string('lastname');
-            $table->string('email');
+            $table->string('email')->unique();
             $table->boolean('is_admin')->default(false);
-            $table->string('address')->nullable();
+            $table->string('street')->nullable();
+            $table->string('barangay');
+            $table->string('city');
             $table->string('contactnumber');
             $table->string('Order_Status')->default('None');
             $table->integer('completed_orders_count')->default(0);

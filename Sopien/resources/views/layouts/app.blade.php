@@ -190,6 +190,17 @@
             }
         });
     })
+    $(document).ready(function () {
+        $('#contactnumber').keyup(function (event) {
+            addHyphen (this);
+        });
+    });
 
+    function addHyphen (element) {
+        let val = $(element).val().split('-').join('');   // Remove dash (-) if mistakenly entered.
+
+        let finalVal = val.match(/.{1,4}/g).join('-');    // Add (-) after 3rd every char.
+        $(element).val(finalVal);		// Update the input box.
+    }
 </script>
 </html>

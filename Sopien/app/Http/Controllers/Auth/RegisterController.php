@@ -53,12 +53,14 @@ class RegisterController extends Controller
      * @return \Illuminate\Contracts\Validation\Validator
      */
     protected function validator(array $data)
-    {
+    {   
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'lastname' => ['required', 'string', 'max:255'],
-            'address' => ['required', 'string', 'max:255'],
-            'contactnumber' => ['required', 'string','min:11'],
+            'street' => ['required', 'string', 'max:255'],
+            'barangay' => ['required', 'string', 'max:255'],
+            'city' => ['required', 'string', 'max:255'],
+            'contactnumber' => ['required', 'string','min:13','max:13'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:10','max:12', 'confirmed'],
         ]);
@@ -78,7 +80,9 @@ class RegisterController extends Controller
             'middlename' => $data['middlename'],
             'lastname' => $data['lastname'],
             'email' => $data['email'],
-            'address' => $data['address'],
+            'street' => $data['street'],
+            'barangay' => $data['barangay'],
+            'city' => $data['city'],
             'contactnumber' => $data['contactnumber'],
             'password' => Hash::make($data['password']),
         ]);

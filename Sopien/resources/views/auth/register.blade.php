@@ -37,7 +37,8 @@
 								<div class="col-md-6">
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <input id="name" placeholder="First Name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+                                                <p class="font-weight-bold">First Name </p>
+                                                <input id="name" placeholder="" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
                                                 @error('name')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
@@ -46,8 +47,9 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12">
+                                            <p class="font-weight-bold">Middle Name </p>
                                             <div class="form-group">
-                                                <input id="name" placeholder="Middle Name" type="text" class="form-control @error('middlename') is-invalid @enderror" name="middlename" value="{{ old('middlename') }}" required autocomplete="name" autofocus>
+                                                <input id="name" placeholder="" type="text" class="form-control @error('middlename') is-invalid @enderror" name="middlename" value="{{ old('middlename') }}" required autocomplete="name" autofocus>
                                                 @error('middlename')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
@@ -56,8 +58,9 @@
                                             </div>
                                         </div>
                                         <div class="col-md-12">
+                                        <p class="font-weight-bold">Last Name </p>
                                             <div class="form-group">
-                                                <input id="name" type="text"  placeholder="Last Name" class="form-control @error('lastname') is-invalid @enderror" name="lastname" value="{{ old('lastname') }}" required autocomplete="name" autofocus>
+                                                <input id="name" type="text"  placeholder="" class="form-control @error('lastname') is-invalid @enderror" name="lastname" value="{{ old('lastname') }}" required autocomplete="name" autofocus>
                                                 @error('lastname')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
@@ -67,8 +70,9 @@
                                         </div>
 
                                         <div class="col-md-12">
+                                        <p class="font-weight-bold">Email </p>
                                             <div class="form-group">
-                                                <input id="name" type="text"  placeholder="Email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="name" autofocus>
+                                                <input id="name" type="text"  placeholder="" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="name" autofocus>
                                                 @error('email')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
@@ -76,13 +80,10 @@
                                                 @enderror
                                             </div>
                                         </div>
-                                    </div>
-
-                                    
-                                    <div class="col-md-6">
                                         <div class="col-md-12">
+                                        <p class="font-weight-bold">Password </p>
                                             <div class="form-group">
-                                                <input id="name" type="password"  placeholder="Password" class="form-control @error('password') is-invalid @enderror" name="password" value="{{ old('password') }}" required autocomplete="name" autofocus>
+                                                <input id="name" type="password"  placeholder="" class="form-control @error('password') is-invalid @enderror" name="password" value="{{ old('password') }}" required autocomplete="name" autofocus>
                                                 @error('password')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
@@ -90,8 +91,13 @@
                                                 @enderror
                                             </div>
                                         </div>
+                                       
+                                    </div>
 
-                                        <div class="col-md-12">
+                                    
+                                    <div class="col-md-6">
+                                    <div class="col-md-12">
+                                    <p class="font-weight-bold">Confirm Password </p>
                                             <div class="form-group">
                                                 <input id="name" type="password"  placeholder="Confirm Password" class="form-control @error('password_confirmation') is-invalid @enderror" name="password_confirmation" required autocomplete="name" autofocus>
                                                 @error('password_confirmation')
@@ -101,11 +107,12 @@
                                                 @enderror
                                             </div>
                                         </div>
-
+                                 
                                         <div class="col-md-12">
+                                        <p class="font-weight-bold">Address </p>
                                             <div class="form-group">
-                                                <input id="name" type="text"  placeholder="Address" class="form-control @error('contactnumber') is-invalid @enderror" name="address" value="{{ old('address') }}" required autocomplete="name" autofocus>
-                                                @error('address')
+                                                <input id="name" type="text"  placeholder="Street" class="form-control @error('street') is-invalid @enderror" name="street" value="{{ old('street') }}" required autocomplete="name" autofocus>
+                                                @error('street')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
@@ -114,12 +121,36 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group">
-                                                <input id="name" type="text"  placeholder="Contact Number" class="form-control @error('contactnumber') is-invalid @enderror" name="contactnumber" value="{{ old('contactnumber') }}" required autocomplete="name" autofocus>
-                                                @error('contactnumber')
+                                                <input id="name" type="text"  placeholder="Barangay" class="form-control @error('barangay') is-invalid @enderror" name="barangay" value="{{ old('barangay') }}" required autocomplete="name" autofocus>
+                                                @error('barangay')
                                                     <span class="invalid-feedback" role="alert">
                                                         <strong>{{ $message }}</strong>
                                                     </span>
                                                 @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <input id="name" type="text"  placeholder="City" class="form-control @error('city') is-invalid @enderror" name="city" value="{{ old('city') }}" required autocomplete="name" autofocus>
+                                                @error('city')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                        <p class="font-weight-bold">Contact Number </p>
+                                            <div class="form-group">
+                                                <input id="contactnumber" type="text"  placeholder="Contact Nuber" class="form-control @error('contactnumber') is-invalid @enderror mx-2" name="contactnumber" value="{{ old('contactnumber') }}" required autocomplete="name" autofocus maxlength="13"> <br>
+                                                
+                                                @error('contactnumber')
+                                                   
+                                                    <span class="invalid-feedback d-flex align-items-center" role="alert">
+                                                        <strong>This must be 11 digit numbers</strong>
+                                                    </span>
+                                                @enderror
+                                               
                                             </div>
                                         </div>
                                     </div>

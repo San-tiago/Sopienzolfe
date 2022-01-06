@@ -667,6 +667,20 @@ The above copyright notice and this permission notice shall be included in all c
       md.initDashboardPageCharts();
 
     });
+    $(document).ready(function(){
+    $('#purpose').on('change', function() {
+      if ( this.value == 'Partial')
+      {
+        $("#partial").show();
+      }
+      else
+      {
+        $("#partial").hide();
+      }
+    });
+
+    
+});
   </script>
 </body>
 

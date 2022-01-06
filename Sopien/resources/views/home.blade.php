@@ -28,6 +28,11 @@
                                  {{Session::get('receiverForm')}}
                                 </div>
                             @endif
+                            @if(session('rating'))
+                            <div class="d-flex justify-content-center alert alert-success" role="alert">
+                                <h5>{{Session::get('rating')}}</h5>
+                            </div>
+                            @endif
                             <div class="w-100 d-flex justify-content-center py-4">
                                 <form action="/search" method="get" class="w-75">
                                     <div class="d-flex w-100">
