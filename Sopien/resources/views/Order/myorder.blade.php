@@ -3,7 +3,55 @@
 @section('content')
     <!-- Order Status -->
 
-	
+	@if($paymenttype['transac_status'] == 2)  
+    <div class="gallery-box">
+                <div class="container h-100">
+                        <div class="w-100 row">
+                            <div class="">
+                                <div class="w-100 ">
+                                 <div class="w-100 d-flex justify-content-center align-item-center">
+                                <img class="w-25" src="{{asset('images/sopien.jpg')}}"/>
+                         
+                                </div>
+                                <div class="text-center">
+                                    <p class="font-weight-bold text-uppercase h3">How are we doing?</p>
+                                    <p>Your reviews keep our service even better.</p>
+                                </div>
+                            </div>
+                           <form action="{{url('/add-rating/'.$paymenttype['id'])}}" method="post" class="w-100">
+                                    @csrf
+                                    <div class="rating-css">
+                                            <div class="star-icon">
+                                                <input type="radio" value="1" name="product_rating" checked id="rating1">
+                                                <label for="rating1" class="fa fa-star"></label>
+                                                <input type="radio" value="2" name="product_rating" id="rating2">
+                                                <label for="rating2" class="fa fa-star"></label>
+                                                <input type="radio" value="3" name="product_rating" id="rating3">
+                                                <label for="rating3" class="fa fa-star"></label>
+                                                <input type="radio" value="4" name="product_rating" id="rating4">
+                                                <label for="rating4" class="fa fa-star"></label>
+                                                <input type="radio" value="5" name="product_rating" id="rating5">
+                                                <label for="rating5" class="fa fa-star"></label>
+                                            </div>
+                                            <input type="hidden" name="user_id" value="{{ Auth::id()}}">
+                                        </div>
+                                    <div class="d-flex justify-content-center align-item-center w-100"> 
+                                            <div class=" w-50 py-2">
+                                                    <textarea type="text" placeholder="Comment ..." class="w-100 py-3 px-2" name="comment"></textarea>
+                                                </div>
+                                    </div>
+                                        <div class="d-flex justify-content-center align-item-center ">
+                                            <div class="px-2">
+                                                <a href="/home" class="btn btn-common">Later</a>
+                                            </div>
+                                            <div class="px-2">
+                                                <button class="btn btn-common" type="submit">Submit</button>
+                                            </div>
+                                        </div>
+                           </form>
+                        </div>
+                    </div>
+    @endif
 @if(auth::user()->Order_Status !== 'Ordering' && auth::user()->Order_Status !== 'None')
     <div class="gallery-box">
 		<div class="container">
@@ -11,20 +59,7 @@
 				<div class="col-lg-12">
 					<div class="heading-title text-center">
 						<h2>Order Status</h2>
-						<div class="rating-css">
-    <div class="star-icon">
-        <input type="radio" value="1" name="product_rating" checked id="rating1">
-        <label for="rating1" class="fa fa-star"></label>
-        <input type="radio" value="2" name="product_rating" id="rating2">
-        <label for="rating2" class="fa fa-star"></label>
-        <input type="radio" value="3" name="product_rating" id="rating3">
-        <label for="rating3" class="fa fa-star"></label>
-        <input type="radio" value="4" name="product_rating" id="rating4">
-        <label for="rating4" class="fa fa-star"></label>
-        <input type="radio" value="5" name="product_rating" id="rating5">
-        <label for="rating5" class="fa fa-star"></label>
-    </div>
-</div>
+					
 					</div>
 				</div>
 			</div>
@@ -152,10 +187,16 @@
         </div>
     </div>
 @endif
+        @if($paymenttype['note'] && $paymenttype['transac_status'] == 0)
+        <div class="alert alert-warning w-50 " role="alert">
+            Note: {{$paymenttype['note']}}
+        </div>
+        @endif
 		</div>
 	</div>
     <!-- Order Status -->
-
+   
+    
 
 <!-- Start Gallery -->
 	<div class="gallery-box">
@@ -216,18 +257,7 @@
 	<!-- End Gallery -->
     
 
-    @else
-    <div class="w-100 ">
-        <div class="w-100 d-flex justify-content-center align-item-center">
-            <img class="w-25" src="{{asset('images/sopien.jpg')}}"/>
-         
-        </div>
-        <div class="d-flex justify-content-center align-item-center py-5">
-            <div>
-                <a href="/home" class="btn btn-common">Click here to order</a>
-            </div>
-        </div>
-    </div>
+  
     @endif
 
 

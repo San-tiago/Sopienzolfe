@@ -73,8 +73,8 @@ class ServiceEvaluationController extends Controller
     
     }
 
-    public function add (Request $request){
-
+    public function add (Request $request,$id){
+        ReceiverDetails::where('id', $id)->update(['transac_status'=> 1]);
         $star_rated = $request->input('product_rating');
         $user_id = $request->input('user_id');
         $comment = $request->input('comment');

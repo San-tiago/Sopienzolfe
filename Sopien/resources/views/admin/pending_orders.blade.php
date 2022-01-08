@@ -13,7 +13,7 @@
 <div class="main-section">
     
   <div class="btn-group">
-      <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <!--   <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         From Customer
       </button>
       <div class="dropdown-menu">
@@ -22,6 +22,12 @@
           {{$user->email}}
           </a>
           @endforeach
+      </div> -->
+      <div>
+          <form action="/search-pending">
+          <input type="text" placeholder="Search ... " name="pending_search">
+          <span><button type="submit" class="btn btn-common ">Search</button></span>
+          </form>
       </div>
   </div>
 
@@ -34,31 +40,34 @@
                     <table class="table">
                       <thead class=" text-primary">
                         <th>
-                          Food Name
+                          Order Number
                         </th>
                         <th>
-                          Category
+                          From email
                         </th>
                         <th>
-                          Description
+                          Contact Number
                         </th>
                         <th>
-                        Quantity
+                          Action
                         </th>
-                        <th>
-                         Price
-                        </th>
+                   
                         
                       </thead>
                       <tbody>
-                      @foreach($pending_orders as $pending_order)
-                        <tr>
-                            <td>{{$pending_order->menu_name}}</td>
-                            <td >{{$pending_order->menu_category}}</td>
-                            <td>{{$pending_order->menu_description}}</td>
-                            <td>{{$pending_order->quantity}}</td>
-                            <td>{{$pending_order->menu_price}}</td>  
-                        </tr>
+                  
+                      @foreach($orders as $order)
+                          @foreach($users as $user)
+                                @if($user->Order_Status === 'Pending' && $user->email === $order->fromemail)
+                                    <tr>
+                                        <td>{{$order->order_number}}</td>
+                                        <td >{{$order->fromemail}}</td>
+                                        <td>{{$order->receivercontactnumber}}</td>
+                                        <td><a href="{{url('/admin/pending-order/'.$order->fromemail)}}"><button class="btn btn-info">View Order Detail</button></a></td>
+                                        <td>{{$order->menu_price}}</td>  
+                                    </tr>
+                                @endif
+                            @endforeach
                         @endforeach
                         
                        

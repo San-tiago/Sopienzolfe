@@ -41,6 +41,7 @@ Route::get('/messages', 'HomeController@messages');
 Route::get('/mark-asread/{id}', 'HomeController@mark_asread');
 Route::get('/terms&conditions', 'HomeController@termsnconditions');
 Route::get('/search', 'HomeController@search');
+Route::get('/search-pending', 'AdminController@pending_search');
 
 
 Route::get('login/google', 'Auth\LoginController@redirectToProvider');
@@ -95,7 +96,7 @@ Route::get('/admin/delete-titlecontent/{id}', 'TncContentsController@delete_titl
 
 
 
-Route::get('/admin/approving-order/{order_id}/{email}', 'AdminController@approvingorder');
+Route::post('/admin/approving-order/{order_id}/{email}', 'AdminController@approvingorder');
 Route::get('/admin/processing-order/{order_id}/{email}', 'AdminController@processingorder');
 Route::get('/admin/delivering-order/{order_id}/{email}', 'AdminController@deliveringorder');
 Route::get('/admin/receiving-order/{id}/{email}', 'AdminController@receivingorder');
@@ -134,13 +135,12 @@ Route::get('/cancel-order/{email}/{id}', 'OrdersController@cancelOrder');
 Route::get('/my-cancelled-orders/{email}', 'OrdersController@mycancelledOrders');
 Route::get('/view/cancelled-orders/{id}/{email}', 'OrdersController@cancelled_orderHistory');
 
-
+//Customer Review
 Route::get('/customer-review', 'ServiceEvaluationController@index');
-Route::post('/add-rating', 'ServiceEvaluationController@add');
+Route::post('/add-rating/{id}', 'ServiceEvaluationController@add');
 
-
-
-
+//Rider Details
+Route::post('/update-riderdetails/{id}', 'RiderController@update');
 
 
 //category controller

@@ -95,8 +95,14 @@
                         </tr>
                        
                       </tbody>
+                    
                     </table>
                   </div>
+                  @if($details['note'])
+                        <div class="alert alert-warning w-50 " role="alert">
+                           Order Note: "{{$details['note']}}"
+                        </div>
+                      @endif
                 </div>
               </div>
             </div>

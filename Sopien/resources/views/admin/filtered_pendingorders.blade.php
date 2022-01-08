@@ -16,6 +16,9 @@
                     <table class="table">
                       <thead class=" text-primary">
                         <th>
+                          Order Number
+                        </th>
+                        <th>
                           Email
                         </th>
                         <th>
@@ -39,6 +42,7 @@
                       </thead>
                       <tbody>
                         <tr>
+                        <td>{{$details['order_number']}}</td>
                         <td>{{$details['fromemail']}}</td>
                         <td >{{$details['receivername']}}</td>
                         <td >{{$details['payment_type']}}</td>
@@ -122,6 +126,18 @@
         </button>
       </div>
       <div class="modal-body">
+      <form action="{{url('/admin/approving-order/'.$filtered_pendingorder->order_id.'/'.$filtered_pendingorder->email)}}" method="post">
+          @csrf
+             <div style='display:none;' id='partial'>
+                <div class="form-group">  
+                  <label for="exampleFormControlTextarea1">Note</label>
+                  <textarea class="form-control" id="exampleFormControlTextarea1" name="note" rows="3" id="num1" placeholder="Type here ..."></textarea>
+                </div>
+            </div>
+                <a href="">
+                    <button type="submit" class="btn btn-primary " id="approveButton">Confirm</button>
+                </a>
+        </form>
       <form action="{{url('/receipt/pdf/'.$filtered_pendingorder->email.'/'.$filtered_pendingorder->user_id)}}" method="post">
         @csrf
               
@@ -134,13 +150,9 @@
                 </select>
                 </div>
                             
-                <div style='display:none;' id='partial'>
-                   <div >
-                      <p>Note</p>
-                      <input type='text' class='text' name='business' value size='20' id="num1"/>
-                   </div>
+               
                    
-                </div>
+               
               
 
                 <p id="text">Receipt generated, click Approve Button</p>
@@ -148,17 +160,11 @@
         </div>
             <div class="modal-footer">
              <!--  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button> -->
-       
-                <a href="{{url('/admin/approving-order/'.$filtered_pendingorder->order_id.'/'.$filtered_pendingorder->email)}}">
-                    <button type="button" class="btn btn-primary " id="approveButton">Confirm</button>
-                </a>
-             
-              
-                  <input type="submit" id = "generateButton" class="btn btn-outline-primary" value = "Generate Receipt" onclick="generate()">
-           
-                 
-    
+              <input type="submit" id = "generateButton" class="btn btn-outline-primary" value = "Generate Receipt" onclick="generate()">
         </form>
+
+
+
       </div>
     </div>
   </div>

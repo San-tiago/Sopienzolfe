@@ -484,7 +484,7 @@ class AdminController extends Controller
     }
 
     //P R O C E S S I N G  O R D E R S !
-    public function approvingorder($order_id,$email){
+    public function approvingorder(Request $request, $order_id,$email){
        
         User::where('email', $email)->update(['Order_Status'=>'Approve']);
         Order::where([
@@ -497,8 +497,22 @@ class AdminController extends Controller
                 ])->whereNotIn('status',['Received','Cancelled','Declined'])->get();
                         })->update(['status'=>'Approved']);
          $status = 'Order Approved';
+
         User::find(1)->notify(new UserNotification($status));
+
+        $note = $request->input('note');
+         $user = ReceiverDetails::where([
+            'fromemail' => $email,
+            'transac_status' => 0,
+            
+            ])->update([
+                'note' => $note,
+            ]);
+
         return redirect('/admin/pendingorders');
+      
+        
+        
     }
     public function processingorder($order_id,$email){
         User::where('email', $email)->update(['Order_Status'=>'Processed']);
@@ -534,7 +548,7 @@ class AdminController extends Controller
         DB::table('users')->where('email',$email)->increment('completed_orders_count');
         User::where('email', $email)->update(['Order_Status'=>'None']);
         // kailangan mo mapasa yung receiver details id sa baba
-        DB::table('receiver_details')->where('id',$id)->update(['transac_status' => 1]);
+        DB::table('receiver_details')->where('id',$id)->update(['transac_status' => 2]);
         Order::where([
             'email' => $email,
             'order_id' => $id,
@@ -660,12 +674,12 @@ class AdminController extends Controller
             
             'Order_Status' => 'Pending',
             ])->get();
-            
+             $orders = ReceiverDetails::where('transac_status',0)->get();
       $pending_orders = Order::where([
             'status' => 'Pending'
             ])->get(); 
      
-        return view('admin.pending_orders',compact('pending_orders','adminmessage_count','users','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
+        return view('admin.pending_orders',compact('pending_orders','adminmessage_count','orders','users','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
     }
     public function processedorders(Request $request){
 
@@ -1842,6 +1856,69 @@ public function edit_opening_hours (){
     'pendingorder_count','adminmessage_count','uri','openinghours'));
 }
 
+public function pending_search(Request $request){
+   
+    $orders = ReceiverDetails::where('transac_status',0)
+        ->where(function ($query) use ($request) {
+            $search = $request->get('pending_search');
+            $query-> where('order_number','like','%'.$search.'%');
+            $query->orWhere('fromemail','like','%'.$search.'%');
+        })->paginate(5);
+    $uri = $request->path();
 
+    $approved_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Approved',
+       'read_at' => null
+       ])
+   ->count();
+    $pending_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Pending Order',
+       'read_at' => null
+       ])
+   ->count();
+    $inprocess_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order In-process',
+       'read_at' => null
+       ])
+   ->count();
+    $Ondelivery_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order On-delivery',
+       'read_at' => null
+       ])
+   ->count();
+    $received_count = DB::table('notifications')
+   ->where([
+       'data->data' => 'Order Received',
+       'read_at' => null
+       ])
+   ->count();
+
+   
+   $admin_id = auth::user()->id;
+   $adminmessage_count = DB::table('messages')->where([
+       'to_id' => $admin_id,
+       'seen' => 0
+   ])->count();
+
+   DB::table('notifications')->where(['data->data' => 'Pending Order',
+       'read_at' => null
+   ])->update(['read_at'=>Carbon::now()]);
+
+
+   
+   
+    $users = User::where([
+       
+       'Order_Status' => 'Pending',
+       ])->get();
+      
+
+   return view('admin.pending_orders',compact('adminmessage_count','orders','users','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
+   
+}
 
 }

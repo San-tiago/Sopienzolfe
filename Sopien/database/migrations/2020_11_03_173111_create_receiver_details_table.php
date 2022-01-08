@@ -24,6 +24,10 @@ class CreateReceiverDetailsTable extends Migration
             $table->string('municipality/city');
             $table->string('receivercontactnumber');
             $table->string('transac_status')->default('0');
+            $table->string('note')->default('');
+            $table->string('delivery_platform')->default('');
+            $table->string('rider_name')->default('');
+            $table->string('rider_contactnumber')->default('');
             $table->timestamps();
         });
     }
