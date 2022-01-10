@@ -168,7 +168,16 @@
                     
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editModal">Edit</button>
                     </form>
-
+                    @if($errors->any())
+                          <div class="alert alert-danger">
+                              <p><strong>Opsss something went wrong</strong></p>
+                              <ul>
+                              @foreach ($errors->all() as $error)
+                                  <li>{{ $error }}</li>
+                              @endforeach
+                              </ul>
+                          </div>
+                      @endif
                   @endif
                   </div>
                 </div>

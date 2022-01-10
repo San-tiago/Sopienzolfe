@@ -28,6 +28,7 @@ class CreateReceiverDetailsTable extends Migration
             $table->string('delivery_platform')->default('');
             $table->string('rider_name')->default('');
             $table->string('rider_contactnumber')->default('');
+            $table->string('proof')->nullable()->default('');
             $table->timestamps();
         });
     }

@@ -5,7 +5,7 @@
 <h1 class = "pending-order-h1">In-Process Orders</h1>
 <div class="main-section">
     
-    <div class="btn-group">
+   <!--  <div class="btn-group">
         <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           Partially Paid
         </button>
@@ -32,9 +32,14 @@
               @endif
             @endforeach
         </div>
-    </div>
+    </div> -->
 
-
+    <div>
+          <form action="/search-processed">
+          <input type="text" placeholder="Search ... " name="processed_search" class="py-1 px-2">
+          <span><button type="submit" class="btn btn-primary ">Search</button></span>
+          </form>
+      </div>
 <div class="col-md-12">
               <div class="card">
                 
@@ -42,32 +47,32 @@
                   <div class="table-responsive">
                     <table class="table">
                       <thead class=" text-primary">
-                        <th>
-                          Food Name
+                      <th>
+                          Order Number
                         </th>
                         <th>
-                          Category
+                          From email
                         </th>
                         <th>
-                          Description
+                          Contact Number
                         </th>
                         <th>
-                        Quantity
-                        </th>
-                        <th>
-                         Price
+                          Action
                         </th>
                         
                       </thead>
                       <tbody>
-                      @foreach($processed_orders as $processed_order)
-                        <tr>
-                            <td>{{$processed_order->menu_name}}</td>
-                            <td >{{$processed_order->menu_category}}</td>
-                            <td>{{$processed_order->menu_description}}</td>
-                            <td>{{$processed_order->quantity}}</td>
-                            <td>{{$processed_order->menu_price}}</td>  
-                        </tr>
+                      @foreach($orders as $order)
+                          @foreach($users as $user)
+                                @if($user->Order_Status === 'Processed' && $user->email === $order->fromemail)
+                                    <tr>
+                                        <td>{{$order->order_number}}</td>
+                                        <td >{{$order->fromemail}}</td>
+                                        <td>{{$order->receivercontactnumber}}</td>
+                                        <td><a href="{{url('/admin/process-order/'.$order->fromemail)}}"><button class="btn btn-info">View Order Detail</button></a></td>
+                                    </tr>
+                              @endif
+                          @endforeach
                         @endforeach
                         
                        

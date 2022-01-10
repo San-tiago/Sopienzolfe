@@ -20,6 +20,9 @@
                     <table class="table">
                       <thead class=" text-primary">
                         <th>
+                          Order Number
+                        </th>
+                        <th>
                           Email
                         </th>
                         <th>
@@ -40,6 +43,7 @@
                       </thead>
                       <tbody>
                         <tr>
+                        <td>{{$details['order_number']}}</td>
                         <td>{{$details['fromemail']}}</td>
                         <td >{{$details['receivername']}}</td>
                         <td >{{$details['receiveraddress']}}</td>
@@ -104,9 +108,38 @@
       </div>
 <div>
 
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-  Mark As Received 
-</button>
+
+  @if($details['proof'])
+        <div class="w-100 h-100 py-5 px-2 card-body">
+          <h5 class="font-weight-bold h3">Delivery Proof</h5>
+            <div class="">
+              <img class=" w-50 h-50" src="{{asset('images/'.$details['proof'])}}" alt="Gallery Images">
+            </div>
+          </div>
+       <div class="d-flex flex-col">
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editModal">
+          Edit Proof Image 
+        </button>
+          <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+          Mark As Received 
+        </button>
+       </div>
+  @else
+  <img id="thumb" src="{{asset('images/image-upload.png')}}" class="previewImage img-fluid w-25 h-25"/>
+    <form action="{{url('/insert-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data">
+          @csrf        
+              <label>Proof Image</label>
+              <input name = "image" type="file" class="form-control w-25" id="" aria-describedby="emailHelp"  onchange="preview()">
+              <span style="color: red">@error('image'){{$message}}@enderror</span><br>
+        
+              <span style="color: red; display:none" id="notImageupload" class="text-center font-weight-bold h3">The file is not an Image</span><br>
+
+          <input type="submit" name="" value="Submit"  class="upload btn btn-outline-primary">
+          
+
+      </form>
+      
+  @endif
 
 <!-- Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -127,6 +160,43 @@
             <button type="button" class="btn btn-primary">Confirm</button>
          </a>
       </div>
+    </div>
+  </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+  
+      <div class="modal-body">
+      <div class="h-25">
+        <img class="img-fluid w-100 h-100" src="{{asset('images/'.$details['proof'])}}" alt="Gallery Images" id="thumb2">
+      </div>
+      <span style="color: red; display:none" id="notImage" class="text-center font-weight-bold h3">The file is not an Image</span><br>
+
+      <form action="{{url('/update-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data" class="w-100">
+          @csrf        
+              <label>Proof Image</label>
+              <input name = "editimage" type="file" class="form-control w-100" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{$details['id']}}"  onchange="editpreview()">
+              <span style="color: red">@error('image'){{$message}}@enderror</span><br>
+        
+      
+          <input type="submit" name="update" id=""  value="Update"  class="editbtn btn btn-outline-primary">
+          
+
+      </form>
+      @if($errors->any())
+                          <div class="alert alert-danger">
+                              <p><strong>Opsss something went wrong</strong></p>
+                              <ul>
+                              @foreach ($errors->all() as $error)
+                                  <li>{{ $error }}</li>
+                              @endforeach
+                              </ul>
+                          </div>
+      @endif
+      </div>
+    
     </div>
   </div>
 </div>

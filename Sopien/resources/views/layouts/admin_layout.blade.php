@@ -681,6 +681,38 @@ The above copyright notice and this permission notice shall be included in all c
 
     
 });
+
+function preview() {
+   thumb.src=URL.createObjectURL(event.target.files[0]);
+   if(event.target.files[0].type != 'image/jpeg'){
+    document.getElementById("notImageupload").style.display = 'block';
+    document.querySelector(".upload").style.display = 'none';
+    document.querySelector(".previewImage").style.display = 'none';
+   }
+   if(event.target.files[0].type == 'image/jpeg'){
+    document.getElementById("notImageupload").style.display = 'none';
+    document.querySelector(".upload").style.display = 'block';
+    document.querySelector(".previewImage").style.display = 'block';
+
+   }
+}
+function editpreview() {
+   editBtn = document.querySelector(".editbtn");
+   thumb2.src=URL.createObjectURL(event.target.files[0]);
+
+   
+   if(event.target.files[0].type != 'image/jpeg'){
+    document.getElementById("thumb2").style.display = 'none';
+    document.getElementById("notImage").style.display = 'block';
+    editBtn.style.display = 'none'
+   }
+   if(event.target.files[0].type == 'image/jpeg'){
+    document.getElementById("thumb2").style.display = 'block';
+    editBtn.style.display = 'block'
+    document.getElementById("notImage").style.display = 'none';
+
+   }
+}
   </script>
 </body>
 

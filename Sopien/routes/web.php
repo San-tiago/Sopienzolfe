@@ -40,8 +40,14 @@ Route::get('/view/history-orders/{id}/{email}', 'HomeController@view_orderHistor
 Route::get('/messages', 'HomeController@messages');
 Route::get('/mark-asread/{id}', 'HomeController@mark_asread');
 Route::get('/terms&conditions', 'HomeController@termsnconditions');
+
+//ORDER SEARCH FUNCTIONS
 Route::get('/search', 'HomeController@search');
 Route::get('/search-pending', 'AdminController@pending_search');
+Route::get('/search-approved', 'AdminController@approved_search');
+Route::get('/search-processed', 'AdminController@processed_search');
+Route::get('/search-ondelivery', 'AdminController@ondelivery_search');
+Route::get('/search-received', 'AdminController@received_search');
 
 
 Route::get('login/google', 'Auth\LoginController@redirectToProvider');
@@ -167,3 +173,5 @@ Route::post('/edit-accountdetails', 'AccountController@edit_accountdetails');
 //GCASH
 
 
+Route::post('/insert-proof/{id}', 'AdminController@proof');
+Route::post('/update-proof/{id}', 'AdminController@update_proof');

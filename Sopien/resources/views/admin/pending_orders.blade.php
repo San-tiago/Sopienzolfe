@@ -25,8 +25,8 @@
       </div> -->
       <div>
           <form action="/search-pending">
-          <input type="text" placeholder="Search ... " name="pending_search">
-          <span><button type="submit" class="btn btn-common ">Search</button></span>
+          <input type="text" placeholder="Search ... " name="pending_search" class="py-1 px-2">
+          <span><button type="submit" class="btn btn-primary ">Search</button></span>
           </form>
       </div>
   </div>
@@ -37,6 +37,7 @@
                 
                 <div class="card-body">
                   <div class="table-responsive">
+                    
                     <table class="table">
                       <thead class=" text-primary">
                         <th>
@@ -64,7 +65,6 @@
                                         <td >{{$order->fromemail}}</td>
                                         <td>{{$order->receivercontactnumber}}</td>
                                         <td><a href="{{url('/admin/pending-order/'.$order->fromemail)}}"><button class="btn btn-info">View Order Detail</button></a></td>
-                                        <td>{{$order->menu_price}}</td>  
                                     </tr>
                                 @endif
                             @endforeach
@@ -72,7 +72,9 @@
                         
                        
                       </tbody>
+                    
                     </table>
+                    {{ $orders->links() }}
                   </div>
                 </div>
               </div>
