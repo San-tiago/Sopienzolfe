@@ -90,10 +90,10 @@
                                     <div class="row mb-5">
                                         @foreach($menus as $menu)
                                         
-                                                    <div class="col-sm-12 col-md-4 col-lg-4 mb-5"> 
-                                                        <a class="lightbox">
-                                                            <img class="img-fluid "style="object-fit: cover; width:100%" src="{{asset('images/'.$menu->image)}}" alt="">
-                                                        </a>
+                                                    <div class="col-sm-12 col-md-4 col-lg-4 mb-5 h-25"> 
+                                                        <div class="lightbox h-75">
+                                                            <img class="img-fluid h-100" src="{{asset('images/'.$menu->image)}}" alt="">
+                                                        </div>
                                                         <strong><p>{{$menu->food_name}}</p></strong>
                                                         <p class="card-text">Description: {{$menu->description}}</p>
                                                         <p class="card-text"> <strong>Price: P{{$menu->price}}</strong></p>
@@ -126,7 +126,11 @@
                                                             </form>
                                                     </div>
                                         @endforeach
-                                        </div>
+                                      
+                                        </div> 
+                                    <div class="w-100 d-flex justify-content-center">
+                                            {{ $menus->links() }}
+                                    </div>
                         @else
                             @foreach($cart as $cart)
                                 

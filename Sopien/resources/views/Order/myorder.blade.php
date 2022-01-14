@@ -6,15 +6,29 @@
 	@if($paymenttype['transac_status'] == 2)  
     <div class="gallery-box">
                 <div class="container h-100">
-                        <div class="w-100 row">
+                    <div class="row pt-5">
+                        <div class="col d-flex justify-content-center">
+                            <div class="w-100">
+                                <div class="w-100 text-center">
+                                    <h3 class="font-weight-bold h3">Delivery Proof</h3>
+                                    <p class="font-weight-semibold h6">Your order has been delivered!</p>
+                                </div>
+                                <div>
+                                    <img class="img-fluid" src="{{asset('images/'.$paymenttype['proof'])}}" alt="Gallery Images">
+                                </div>
+                            </div>
+                        </div>
+                     
+        
+                        <div class="w-100 col">
                             <div class="">
                                 <div class="w-100 ">
                                  <div class="w-100 d-flex justify-content-center align-item-center">
-                                <img class="w-25" src="{{asset('images/sopien.jpg')}}"/>
+                                        <img class="w-50" src="{{asset('images/sopien.jpg')}}"/>
                          
                                 </div>
                                 <div class="text-center">
-                                    <p class="font-weight-bold text-uppercase h3">How are we doing?</p>
+                                    <p class="font-weight-bold text-uppercase h5">How are we doing?</p>
                                     <p>Your reviews keep our service even better.</p>
                                 </div>
                             </div>
@@ -35,10 +49,10 @@
                                             </div>
                                             <input type="hidden" name="user_id" value="{{ Auth::id()}}">
                                         </div>
-                                    <div class="d-flex justify-content-center align-item-center w-100"> 
-                                            <div class=" w-50 py-2">
+                                    <div class="w-100"> 
+                                            <div class=" w-100 px-4">
                                                     <textarea type="text" placeholder="Comment ..." class="w-100 py-3 px-2" name="comment"></textarea>
-                                                </div>
+                                            </div>
                                     </div>
                                         <div class="d-flex justify-content-center align-item-center ">
                                             <div class="px-2">
@@ -51,6 +65,7 @@
                            </form>
                         </div>
                     </div>
+                </div>
     @endif
 @if(auth::user()->Order_Status !== 'Ordering' && auth::user()->Order_Status !== 'None')
     <div class="gallery-box">
@@ -187,6 +202,33 @@
         </div>
     </div>
 @endif
+@if(Auth::user()->Order_Status == 'Processed' )
+
+        @if($paymenttype['start_order_process'])
+            <div>
+            <h5 class="h3">Estimated Time Process</h5>
+
+                        <div class="table">
+                        <label for="" class="text-secondary">Order Process Start</label>
+                        <input 
+                        type="datetime-local" 
+                        name="start_order_process" 
+                        value ="{{$paymenttype['start_order_process']}}"
+                        class="px-1"
+                        readonly> 
+                      </div>
+                      <div>
+                        <label for="" class="text-secondary">Order Process End</label>
+                        <input 
+                        type="datetime-local" 
+                        value ="{{$paymenttype['end_order_process']}}"
+                        class="px-1"
+                        name="start_order_process" readonly> 
+                      </div>
+            </div>
+        @endif
+@endif
+
         @if($paymenttype['note'] && $paymenttype['transac_status'] == 0)
         <div class="alert alert-warning w-50 " role="alert">
             Note: {{$paymenttype['note']}}

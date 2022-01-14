@@ -131,7 +131,7 @@ class AdminController extends Controller
             'seen' => 0
         ])->count();
         $category = Category::all();
-        $menus = Menu::orderBy('food_name')->get();
+        $menus = Menu::orderBy('food_name')->paginate(5);
         return view('admin.menu', compact(
             'menus',
             'adminmessage_count',
@@ -514,6 +514,18 @@ class AdminController extends Controller
         
         
     }
+    public function update_estimatedtime(Request $request, $email){
+       $start = $request->input('start_order_process');
+       $end = $request->input('end_order_process');
+        ReceiverDetails::where([
+            'fromemail'=>$email,
+    
+            ])->latest()->update([
+                'start_order_process' =>  $start,
+                'end_order_process' => $end
+            ]);
+        return back();
+    }
     public function processingorder($order_id,$email){
         User::where('email', $email)->update(['Order_Status'=>'Processed']);
         Order::where([
@@ -560,6 +572,10 @@ class AdminController extends Controller
                         })->update(['status'=>'Received']);
         $status = 'Order Received';
         User::find(1)->notify(new UserNotification($status));
+
+ /*        date_default_timezone_set('Asia/Manila');
+        $todayDate = Carbon::now()->format('Y-m-d H:i:s');
+        dd($todayDate); */
         return redirect('/admin/ondeliveryorders');    
     }
 

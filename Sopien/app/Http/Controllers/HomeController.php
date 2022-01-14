@@ -57,6 +57,7 @@ class HomeController extends Controller
         return view('terms&conditions',compact('message_count','decline_messages_count','decline_messages','uri','oh','contents','titles','tnccontents'));
     }
     public function index(Request $request){   
+        
         $uri = request()->segment(1);
         $contents = Content::orderBy('email')->get();
         $oh = OpeningHour::orderBy('id')->get();
@@ -67,7 +68,7 @@ class HomeController extends Controller
             'from_id' => 1
             ])->count();
 
-        $menus = Menu::all();
+        $menus = Menu::paginate(6);
         $menus_count = count($menus);
         $categories = Category::orderBy('category')->get();
         /* $check = DB::table('receiver_details')
@@ -124,7 +125,7 @@ class HomeController extends Controller
 
 
         $users = User::all();
-        $menus = Menu::where('menu_category',$category)->get();
+        $menus = Menu::where('menu_category',$category)->paginate(6);
         $menus_count = count($menus);
         $categories = Category::orderBy('category')->get();
         $new_transac = ReceiverDetails::where('fromemail',Auth::user()->email)->max('id');

@@ -104,16 +104,54 @@
                         </div>
                       @endif
                 </div>
+                <div class="px-4 py-2">
+                    <h3>Estimated Order Process</h3>
+                    @if($details['start_order_process'])
+                    <div class="table">
+                        <label for="" class="text-secondary">Order Process Start</label>
+                        <input 
+                        type="datetime-local" 
+                        name="start_order_process" 
+                        value ="{{$details['start_order_process']}}"
+                        class="px-1"
+                        readonly> 
+                      </div>
+                      <div>
+                        <label for="" class="text-secondary">Order Process End</label>
+                        <input 
+                        type="datetime-local" 
+                        value ="{{$details['end_order_process']}}"
+                        class="px-1"
+                        name="start_order_process" readonly> 
+                      </div>
+                      <div class="py-2">
+                      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editestimateModal">
+                      Edit
+                    </button>
+                      </div>
+                    </div>
+                    
+                    @endif
               </div>
+              
             </div>
           </div>
         </div>
       </div>
+
+     
 <div>
 
+
+@if($details['start_order_process'])
 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
   Process Order
 </button>
+@else 
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#estimateModal">
+  Set Estimated Order Process
+</button>
+@endif
 
 <!-- Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -127,6 +165,7 @@
       </div>
       <div class="modal-body">
         Are you sure you want to process this order?
+        
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -134,6 +173,88 @@
             <button type="button" class="btn btn-primary">Confirm</button>
          </a>
       </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="estimateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">  Set Estimated Order Process</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+            <form action="{{url('/admin/update-estimatedtime/'.$details['fromemail'])}}" method="post">
+             @csrf 
+            <div>
+                <div>
+                  <label for="" class="text-secondary">Order Process Start</label>
+                </div>
+                <input type="datetime-local" 
+                name="start_order_process"
+                > 
+              </div>
+            <div>
+              <div>
+                  <label for="" class="text-secondary">Order Process End</label>
+                  </div>
+                  <input type="datetime-local" 
+                  name="end_order_process"> 
+              </div>
+        
+              <div class="modal-footer"> 
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+             
+              <button type="submit" class="btn btn-primary">Confirm</button>
+            </div>
+            </form>
+      </div>
+    
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="editestimateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Edit  Set Estimated Order Process</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+            <form action="{{url('/admin/update-estimatedtime/'.$details['fromemail'])}}" method="post">
+             @csrf 
+            <div>
+                <div>
+                  <label for="" class="text-secondary">Order Process Start</label>
+                </div>
+                <input type="datetime-local" 
+                value ="{{$details['start_order_process']}}"
+                name="start_order_process"
+                > 
+              </div>
+            <div>
+              <div>
+                  <label for="" class="text-secondary">Order Process End</label>
+                  </div>
+                  <input type="datetime-local" 
+                  value ="{{$details['end_order_process']}}"
+                  name="end_order_process"> 
+              </div>
+        
+              <div class="modal-footer"> 
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+             
+              <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+            </form>
+      </div>
+    
     </div>
   </div>
 </div>

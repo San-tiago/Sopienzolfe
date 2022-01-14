@@ -52,7 +52,9 @@
         @endforeach
         
     </table>
-
+    <div class="w-100 d-flex justify-content-center">
+                                            {{ $menus->links() }}
+                                    </div>
     <a href="{{url('/admin/categories')}}"><button  class="btn btn-outline-primary">Categories</button></a>
     @if(count($category) != 0)
     <a href="{{url('/admin/add-fooditem')}}"><button  class="btn btn-outline-primary">Add Food Item</button></a>

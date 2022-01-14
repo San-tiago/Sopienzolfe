@@ -23,7 +23,7 @@ Route::get('/', function (Request $request) {
     $categories = Category::orderBy('category')->get();
     $contents = Content::orderBy('email')->get();
     $oh = OpeningHour::orderBy('id')->get();
-    $menus = Menu::orderBy('food_name')->get();
+    $menus = Menu::orderBy('food_name')->paginate(6);
     $reviews = CustomerReview::orderBy('customer_name')->get();
 
 
@@ -104,6 +104,9 @@ Route::get('/admin/delete-titlecontent/{id}', 'TncContentsController@delete_titl
 
 Route::post('/admin/approving-order/{order_id}/{email}', 'AdminController@approvingorder');
 Route::get('/admin/processing-order/{order_id}/{email}', 'AdminController@processingorder');
+
+Route::post('/admin/update-estimatedtime/{email}', 'AdminController@update_estimatedtime');
+
 Route::get('/admin/delivering-order/{order_id}/{email}', 'AdminController@deliveringorder');
 Route::get('/admin/receiving-order/{id}/{email}', 'AdminController@receivingorder');
 Route::get('/admin/receipts', 'AdminController@receipts');

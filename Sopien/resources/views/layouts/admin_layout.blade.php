@@ -273,7 +273,7 @@ The above copyright notice and this permission notice shall be included in all c
             </a>
           </li>
         @endif
-        @if($uri == 'sales')
+    <!--     @if($uri == 'sales')
           <li class="nav-item active">
             <a class="nav-link" href="/admin/sales">
               <i class="material-icons">paid</i>
@@ -287,7 +287,7 @@ The above copyright notice and this permission notice shall be included in all c
               <p>Sales</p>
             </a>
           </li>
-        @endif
+        @endif -->
 
         @if($uri == 'receipts' || $uri == 'customer-receipts')
           <li class="nav-item active">
