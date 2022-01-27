@@ -8,6 +8,8 @@
             </div>
         </div>
 @else
+<form action="{{url('/placeorder')}}" method="post">
+@csrf
     @if($orders->isEmpty())
     <div class="w-100 d-flex justify-content-center pt-5 h-100">
         <div class="w-100 d-flex justify-content-center pt-5">
@@ -32,19 +34,24 @@
                         </div>
                     </div>
                     <div class="tz-gallery">
+                    <div><h3>Total: P <span id="gtotal"></span></h3></div>
                         <div class="row mb-5">
+                        
                         @foreach($orders as $order)
                             <div class="col-sm-12 col-md-4 col-lg-4 mb-5"> 
                                 <a class="lightbox">
                                     <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images">
                                 </a>
+                                <input type="hidden" value=" {{$order->id}}" name="rowid[]">
                                 <strong><p>{{$order->menu_name}}</p></strong>
-                                <p class="card-text">Qty: {{$order->quantity}}</p>
-                                <p class="card-text"> <strong>Sub Total: P {{$order->menu_price}}</strong></p>
+                                <div class="">
+                                    <p class="font-weight-bold">Quantity: </p><input type="number" class="iquantity" value="{{$order->quantity}}" min="1" name="quantity[]" onchange='subTotal()'>
+                                </div>
+                                <div class="d-flex font-weight-bold"><p>Sub Total: P</p> <p class="card-text  itotal">{{$order->menu_price}}</p></div>
                                 <div class="btn btn-danger" data-toggle="modal" data-target="#removeModal">Remove</div>
-
+                                <input type="hidden" class="iprice" value="{{$order->menu_price}}">
                             </div>
-                            
+                        
                         @endforeach
                     </div>
 
@@ -148,13 +155,32 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                            <a href="{{url('/placeorder')}}"><button type="button" class="btn btn-primary">Confirm</button> </a>
+                        <button type="submit" class="btn btn-primary">Confirm</button> 
                         </div>
                         </div>
                     </div>
                     </div>
+
+</form>
           
                 <script>
+                    var gt = 0
+                    var iprice = document.getElementsByClassName('iprice');
+                    var iquantity = document.getElementsByClassName('iquantity');
+                    var itotal = document.getElementsByClassName('itotal');
+                    var gtotal = document.getElementById('gtotal');
+
+                    function subTotal(){
+                        gt= 0 
+                        for(i=0;i<iprice.length;i++){
+
+                            itotal[i].innerText = (iprice[i].value) * (iquantity[i].value)
+                            gt = gt + (iprice[i].value) * (iquantity[i].value)
+                        }
+                        gtotal.innerText = gt + 150
+                    }
+                    subTotal()
+
                     function remove(){
                         alert("Order Removed Successfully!")
                     }

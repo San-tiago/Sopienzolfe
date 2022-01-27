@@ -88,20 +88,30 @@ class OrdersController extends Controller
         return back();
     }
     public function placeOrder(Request $request){
-        date_default_timezone_set('Asia/Manila');
-        $user = Auth::user()->email;
-        User::where('email', $user)->update(['Order_Status'=>'Pending']); //ditooooooooooooooo
+        
+        foreach ( $request->rowid as $index => $id ) {
+            echo $id;
+            Order::where('id',$id)->update(
+                [
+                    'quantity' => $request->quantity[$index],
+                    'status' => 'Pending'
+            ]);
+         }
+
+ /*        date_default_timezone_set('Asia/Manila');
+        $user = Auth::user()->email; */
+       /*  User::where('email', $user)->update(['Order_Status'=>'Pending']); 
         Order::where('email', $user)->where(function ($query) {
             $user = Auth::user()->email;
             $query->where([
                 'email' => $user,
                 ])->whereNotIn('status',['Received','Cancelled','Declined'])->get();
-                        })->update(['status'=>'Pending']);
+                        })->update(['status'=>'Pending']); */
         
         //User::find(['is_admin' => 1])->notify(new UserNotification);
-        $status = 'Pending Order';
+    /*     $status = 'Pending Order';
          User::find(1)->notify(new UserNotification($status));
-        return redirect('/myorder');
+        return redirect('/myorder');  */
     }
     public function receiver_page(Request $request){
         $uri = request()->segment(1);

@@ -119,7 +119,7 @@
                                                                 <input type="hidden" value="{{$menu->id}}" name = "menu_id">
                                                                 
                                                                 @if(Auth::user()->Order_Status == 'Ordering')
-                                                                    <label> Quantity: </label><input type="number" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
+                                                                    <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
                                                                     <input type="submit" value = "Add to Food Cart" class="btn btn-primary" id="AddtoCart" onclick="addtoCart()">
                                                                 @endif
 
@@ -166,7 +166,7 @@
                                                             <input type="hidden" value="{{$menu->id}}" name = "menu_id">
                                                             
                                                             @if(Auth::user()->Order_Status == 'Ordering')
-                                                                <label> Quantity: </label><input type="number" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
+                                                                <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
                                                                 <input type="submit" value = "Add to Food Cart" class="btn btn-primary" id="AddtoCart" onclick="addtoCart()">
                                                             @endif
 

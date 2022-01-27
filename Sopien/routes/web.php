@@ -135,7 +135,7 @@ Route::get('/menu/delete/{id}', 'MenuController@delete');
 Route::post('/order', 'OrdersController@store');
 Route::get('/customer-order', 'OrdersController@view');
 Route::get('/order/delete/{id}', 'OrdersController@delete');
-Route::get('/placeorder', 'OrdersController@placeOrder');
+Route::post('/placeorder', 'OrdersController@placeOrder');
 Route::post('/receiver', 'OrdersController@receiver');
 Route::post('/customer-message', 'OrdersController@customerMessage');
 Route::get('/receiver_page', 'OrdersController@receiver_page');
