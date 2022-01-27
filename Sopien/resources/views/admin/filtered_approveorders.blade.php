@@ -102,12 +102,13 @@
                         <div class="alert alert-warning w-50 " role="alert">
                            Order Note: "{{$details['note']}}"
                         </div>
-                      @endif
+                    @endif
                 </div>
                 <div class="px-4 py-2">
-                    <h3>Estimated Order Process</h3>
+                   
                     @if($details['start_order_process'])
-                    <div class="table">
+                    <h3>Estimated Order Process</h3>
+                      <div class="table">
                         <label for="" class="text-secondary">Order Process Start</label>
                         <input 
                         type="datetime-local" 

@@ -190,7 +190,16 @@ class HomeController extends Controller
                 'read_at'=> 0
                 ])->count();
         $decline_messages = Message::where('to_useremail',$email)->get();
-        return view('Order.view_historyorder',compact('orders','total','message_count','decline_messages_count','decline_messages','uri','oh','contents'));
+
+        $time_delivered = ReceiverDetails::where([
+            'id' => $id,
+
+        ])->value('time_delivered');
+        $date_delivered = ReceiverDetails::where([
+            'id' => $id,
+
+        ])->value('date_delivered');
+        return view('Order.view_historyorder',compact('orders','total','message_count','decline_messages_count','decline_messages','uri','oh','contents','time_delivered','date_delivered'));
     }
 
     /* public function unread_message(){

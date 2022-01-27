@@ -17,7 +17,7 @@ class CreateServiceEvaluationsTable extends Migration
             $table->bigIncrements('id');
             $table->string('user_id');
             $table->string('star_rated');
-            $table->string('comment');
+            $table->string('comment')->nullable();
             $table->timestamps();
         });
     }

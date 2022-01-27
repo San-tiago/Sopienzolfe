@@ -128,10 +128,10 @@
                               @enderror
                         </div>
                         <h4 for="exampleInputEmail1" class="">Contact Number</h4>
-                          <input type="text" class="form-control" id="exampleInputPassword1" placeholder="Ex. 09999999999" name="rider_contactnumber" value="{{ old('rider_contactnumber') }}">
+                          <input type="text" class="form-control" id="contactnumber" placeholder="Ex. 09999999999" name="rider_contactnumber" value="{{ old('rider_contactnumber') }}" maxLength="13">
                           @error('rider_contactnumber')
                                 <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $message }}</strong>
+                                  <strong>Contact number is required. Please provide 11 digits number.</strong>
                                 </span>
                             @enderror
                         </div>

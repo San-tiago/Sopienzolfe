@@ -10,7 +10,9 @@
 					</div>
 				</div>
 			</div>
-
+        <div class="py-2">
+            Time & Date Delivered: <span>{{$date_delivered}} - {{date('h:i:A', strtotime($time_delivered))}}</span>
+        </div>
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -37,7 +39,9 @@
 
                     </tbody>
                 </table>
-
+        <div>
+            <p>Shipping Fee: P150</p>
+        </div>
         </table>
 
         <div class="d-flex p-2 d-flex justify-content-center table-bordered"><h1 name="total">Total:{{$total + 150}}</h1>

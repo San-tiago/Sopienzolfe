@@ -93,8 +93,11 @@
                             <td>{{$filtered_ondeliveryorder->menu_price}}</td>  
                         </tr>
                         @endforeach
+                        <tr class="mt-5">
+                          <td>Shipping Fee: P150</td><q></q>
+                        </tr>
                         <tr col-span="5">
-                            <td><h3>Total: P {{$total_filtered_ondeliveryorders}}</h3></td>
+                            <td><h3>Total: P {{$total_filtered_ondeliveryorders + 150}}</h3></td>
                         </tr>
                        
                       </tbody>
@@ -108,23 +111,50 @@
       </div>
 <div>
 
-
+  <!-- FORM WITH VALUE -->
   @if($details['proof'])
         <div class="w-100 h-100 py-5 px-2 card-body">
           <h5 class="font-weight-bold h3">Delivery Proof</h5>
             <div class="">
               <img class=" w-50 h-50" src="{{asset('images/'.$details['proof'])}}" alt="Gallery Images">
             </div>
-          </div>
+        </div>
+            <div class="d-flex">
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Date Delivered</label>
+                    </div>
+                    <input type="date" 
+                    value="{{$details['date_delivered']}}"
+                    name="date_delivered"
+                    readonly
+                    > 
+                  </div>
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Time Delivered</label>
+                    </div>
+                    <input type="time" 
+                    value="{{$details['time_delivered']}}"
+                    name="time_delivered"
+                    readonly
+                    > 
+                  </div>
+              </div>
        <div class="d-flex flex-col">
-        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editModal">
-          Edit Proof Image 
-        </button>
-          <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-          Mark As Received 
-        </button>
+          <div>
+              <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editModal">
+              Edit  
+            </button>
+          </div>
+          <div>
+              <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+              Mark As Received 
+            </button>
+          </div>
        </div>
   @else
+  <!--FORM NO VALUE -->
   <img id="thumb" src="{{asset('images/image-upload.png')}}" class="previewImage img-fluid w-25 h-25"/>
     <form action="{{url('/insert-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data">
           @csrf        
@@ -133,10 +163,29 @@
               <span style="color: red">@error('image'){{$message}}@enderror</span><br>
         
               <span style="color: red; display:none" id="notImageupload" class="text-center font-weight-bold h3">The file is not an Image</span><br>
-
+              <div class="d-flex">
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Date Delivered</label>
+                    </div>
+                    <input type="date" 
+              
+                    name="date_delivered"
+                    > 
+                  </div>
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Time Delivered</label>
+                    </div>
+                    <input type="time" 
+                
+                    name="time_delivered"
+                    > 
+                  </div>
+              </div>
           <input type="submit" name="" value="Submit"  class="upload btn btn-outline-primary">
           
-
+        
       </form>
       
   @endif
@@ -163,6 +212,7 @@
     </div>
   </div>
 </div>
+
 <!-- Modal -->
 <div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
@@ -177,13 +227,32 @@
       <form action="{{url('/update-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data" class="w-100">
           @csrf        
               <label>Proof Image</label>
-              <input name = "editimage" type="file" class="form-control w-100" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{$details['id']}}"  onchange="editpreview()">
+              <input name = "editimage" type="file" class="form-control w-100" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{$details['proof']}}"  onchange="editpreview()">
               <span style="color: red">@error('image'){{$message}}@enderror</span><br>
-        
+              <div class="d-flex">
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Date Delivered</label>
+                    </div>
+                    <input type="date" 
+                    value="{{$details['date_delivered']}}"
+                    name="edit_date_delivered"
+                    > 
+                  </div>
+                  <div class="py-4 px-1">
+                    <div>
+                      <label for="" class="text-secondary">Time Delivered</label>
+                    </div>
+                    <input type="time" 
+                    value="{{$details['time_delivered']}}"
+                    name="edit_time_delivered"
+                    > 
+                  </div>
+              </div>
       
           <input type="submit" name="update" id=""  value="Update"  class="editbtn btn btn-outline-primary">
           
-
+          
       </form>
       @if($errors->any())
                           <div class="alert alert-danger">

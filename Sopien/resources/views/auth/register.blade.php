@@ -142,12 +142,12 @@
                                         <div class="col-md-12">
                                         <p class="font-weight-bold">Contact Number </p>
                                             <div class="form-group">
-                                                <input id="contactnumber" type="text"  placeholder="Contact Nuber" class="form-control @error('contactnumber') is-invalid @enderror mx-2" name="contactnumber" value="{{ old('contactnumber') }}" required autocomplete="name" autofocus maxlength="13"> <br>
+                                                <input id="contactnumber" type="text"  placeholder="Contact Number" class="form-control @error('contactnumber') is-invalid @enderror mx-2" name="contactnumber" value="{{ old('contactnumber') }}" required autocomplete="name" autofocus maxlength="13"> <br>
                                                 
                                                 @error('contactnumber')
                                                    
                                                     <span class="invalid-feedback d-flex align-items-center" role="alert">
-                                                        <strong>This must be 11 digit numbers</strong>
+                                                        <strong>Contact number is required. Please provide 11 digits number.</strong>
                                                     </span>
                                                 @enderror
                                                

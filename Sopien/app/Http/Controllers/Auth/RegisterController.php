@@ -60,7 +60,7 @@ class RegisterController extends Controller
             'street' => ['required', 'string', 'max:255'],
             'barangay' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:255'],
-            'contactnumber' => ['required', 'string','min:13','max:13'],
+            'contactnumber' => ['required', 'string','unique:users','min:13','max:13'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:10','max:12', 'confirmed'],
         ]);

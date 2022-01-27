@@ -665,6 +665,9 @@ The above copyright notice and this permission notice shall be included in all c
     $(document).ready(function() {
       // Javascript method's body can be found in assets/js/demos.js
       md.initDashboardPageCharts();
+      $('#contactnumber').keyup(function (event) {
+            addHyphen (this);
+        });
 
     });
     $(document).ready(function(){
@@ -713,6 +716,14 @@ function editpreview() {
 
    }
 }
+
+
+    function addHyphen (element) {
+        let val = $(element).val().split('-').join('');   // Remove dash (-) if mistakenly entered.
+
+        let finalVal = val.match(/.{1,4}/g).join('-');    // Add (-) after 3rd every char.
+        $(element).val(finalVal);		// Update the input box.
+    }
   </script>
 </body>
 

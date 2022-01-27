@@ -2196,28 +2196,37 @@ public function received_search(Request $request){
 }
 
 public function proof(Request $request, $id){
+    $date_delivered = $request->input('date_delivered');
+    $time_delivered = $request->input('time_delivered');
+
     $request->validate([
-    
+        'date_delivered' => 'required',
+        'time_delivered' => 'required',
         'image' => 'required|image:max:2048|mimes:jpg,jpeg'
     ]);
+
     $image = $request->file('image');
     $new_name = rand() . '.' .$image->getClientOriginalExtension();
     $image->move(public_path('images'),$new_name);
- /*    $form_data = array(
-       
-        'proof' => $new_name
-    ); */
-/*     $request->session()->flash('menu','Menu was created successfully!');
- */    ReceiverDetails::where('id',$id)->update([
+
+    
+    ReceiverDetails::where('id',$id)->update([
      'proof' => $new_name,
+     'time_delivered' =>  $time_delivered ,
+     'date_delivered' =>  $date_delivered 
  ]);
     return back();
 }
 public function update_proof(Request $request, $id){
+
     $request->validate([
-    
+        'edit_time_delivered' => 'required',
+        'edit_date_delivered' => 'required',
         'editimage' => 'required|image:max:2048|mimes:jpg,jpeg'
     ]);
+    $time_delivered = $request->input('edit_time_delivered');
+    $edit_date_delivered = $request->input('edit_date_delivered');
+
     $image = $request->file('editimage');
     $new_name = rand() . '.' .$image->getClientOriginalExtension();
     $image->move(public_path('images'),$new_name);
@@ -2228,6 +2237,9 @@ public function update_proof(Request $request, $id){
 /*     $request->session()->flash('menu','Menu was created successfully!');
  */    ReceiverDetails::where('id',$id)->update([
      'proof' => $new_name,
+     'time_delivered' =>  $time_delivered ,
+     'date_delivered' =>  $edit_date_delivered 
+
  ]);
     return back();
 }

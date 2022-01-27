@@ -76,7 +76,7 @@
 									<div class="col-md-12">
                   <label class="text-secondary">CONTACT NUMBER</label>
 										<div class="form-group">
-											<input type="text" placeholder="Contact Number" value="{{old('receivercontactnumber')}}" id="email" class="form-control" name="receivercontactnumber"  required data-error="Please enter your number">
+											<input type="text" placeholder="Contact Number" value="{{old('receivercontactnumber')}}" id="contactnumber" class="form-control" name="receivercontactnumber"  required data-error="Please enter your number" maxLength="13">
 											<div class="help-block with-errors"><span style="color: red">@error('receivercontactnumber'){{$message}}@enderror</span></div>
 										</div> 
 									</div>
