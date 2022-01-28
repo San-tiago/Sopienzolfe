@@ -68,8 +68,8 @@ class HomeController extends Controller
             'from_id' => 1
             ])->count();
 
-        $menus = Menu::paginate(6);
-        $menus_count = count($menus);
+    
+     
         $categories = Category::orderBy('category')->get();
         /* $check = DB::table('receiver_details')
                 ->where([
@@ -103,8 +103,11 @@ class HomeController extends Controller
             
            array_push($cart, $order->menu_name);
          }
+
+         $menus = Menu::whereNotIn('food_name',$cart)->paginate(6);
+         $menus_count = count($menus);
        
-        return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri','contents','oh','cart'));
+        return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri','contents','oh','cart','orders'));
     
     }
 

@@ -18,9 +18,43 @@
 </div>
 @else
    <!-- Start Gallery -->
-   <div class="gallery-box">
-                <div class="container">
+   <div class="gallery-box ">
+              
+    <!-- SIDE CART -->
+                 <div class="cart pr-2">
+                   <div class="cart-container shadow ">
+                       <div class="w-100 d-flex justify-content-center align-items-center cart-text pt-2">
+                           <h5 class="font-weight-bold">Food Cart</h5>
+                       </div>
+                    @if($cart)
+                        @foreach($orders as $order)
+                        <div class=" px-3 py-3">
+                                <div class="px-1">
+                                    <img class="img-fluid w-100 h-100" src="{{asset('images/'.$order->menu_image)}}" alt="">
+                                </div>
+                                <div class="">
+                                    <strong><p>{{$order->menu_name}}</p></strong>
+                                    <p class=""> <strong>Price: P{{$order->menu_price}}</strong></p>      
+                                </div> 
+                        </div>
+                        @endforeach
+                    @else
+                        <div class="w-100 d-flex justify-content-center">
+                            <div class="py-4">
+                                <i class="fas fa-cart-plus"></i>
+                            </div>
+                        </div>
+                        <div class="w-100 text-center">
+                                <p>Your cart is empty</p>
+                        </div>
+                    @endif
+                   </div>
+                </div>
+    <!-- SIDE CART END-->    
+                <div class="container menu-container">
+                
                     <div class="row">
+                       
                         <div class="col-lg-12">
                            
                             @if(session('receiverForm'))
@@ -85,12 +119,13 @@
 							</div>
                         </div>
                     </div>
-                    <div class="tz-gallery container">
-                        @if(count($cart) == 0)
+                    <div class="tz-gallery container ">
+                                  
+
                                     <div class="row mb-5">
                                         @foreach($menus as $menu)
-                                        
-                                                    <div class="col-sm-12 col-md-4 col-lg-4 mb-5 h-25"> 
+                                      
+                                                    <div class=" col-sm-12 col-md-4 col-lg-4 mb-5 h-25 pb-3"> 
                                                         <div class="lightbox h-75">
                                                             <img class="img-fluid h-100" src="{{asset('images/'.$menu->image)}}" alt="">
                                                         </div>
@@ -118,77 +153,23 @@
                                                                 <input type="hidden" value="{{$new_transac}}" name = "order_id">
                                                                 <input type="hidden" value="{{$menu->id}}" name = "menu_id">
                                                                 
+                                                             
                                                                 @if(Auth::user()->Order_Status == 'Ordering')
-                                                                    <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
-                                                                    <input type="submit" value = "Add to Food Cart" class="btn btn-primary" id="AddtoCart" onclick="addtoCart()">
+                                                                            <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
+                                                                            <input type="submit" value = "Add to Food Cart" class="btn addToCartBtn" id="AddtoCart" onclick="addtoCart()">
+                                                                  
                                                                 @endif
+                                                         
 
                                                             </form>
                                                     </div>
                                         @endforeach
-                                      
+                                       
                                         </div> 
                                     <div class="w-100 d-flex justify-content-center">
                                             {{ $menus->links() }}
                                     </div>
-                        @else
-                            @foreach($cart as $cart)
-                                
-                            <div class="row mb-5">
-                                    @foreach($menus as $menu)
-                                            @if($cart != $menu->food_name)
-                                                <div class="col-sm-12 col-md-4 col-lg-4 mb-5"> 
-                                                    <a class="lightbox">
-                                                        <img class="img-fluid "style="object-fit: cover; width:100%" src="{{asset('images/'.$menu->image)}}" alt="">
-                                                    </a>
-                                                    <strong><p>{{$menu->food_name}}</p></strong>
-                                                    <p class="card-text">Description: {{$menu->description}}</p>
-                                                    <p class="card-text"> <strong>Price: P{{$menu->price}}</strong></p>
-                                                    <form action="{{url('/order')}}" method = "post">
-                                                            @csrf
-                                            
-                                                        @foreach($users as $user)
-                                                            @if($user->email === Auth::user()->email)
-                                                            <input type="hidden" value="{{$user->id}}" name = "user_id"><br>
-                                                            @endif
-                                                        @endforeach 
-                                                            <input type="hidden" value ="{{ Auth::user()->email }}" name="email">
-                                                            <input type="hidden" value = "{{$menu->food_name}}" name = "menu_name">
-                                                    
-                                            
-                                                            <input type="hidden" value = "{{$menu->menu_category}}" name = "menu_category">
-                                                            <input type="hidden" value = "{{$menu->description}}" name = "menu_description">
-
-                                                            
-                                                            <input type="hidden" value = "{{$menu->price}}" name = "menu_price">
-                                                            <input type="hidden" value = "{{$menu->image}}" name = "menu_image">
-                                                            <input type="hidden" value="{{$new_transac}}" name = "order_id">
-                                                            <input type="hidden" value="{{$menu->id}}" name = "menu_id">
-                                                            
-                                                            @if(Auth::user()->Order_Status == 'Ordering')
-                                                                <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
-                                                                <input type="submit" value = "Add to Food Cart" class="btn btn-primary" id="AddtoCart" onclick="addtoCart()">
-                                                            @endif
-
-                                                        </form>
-                                                </div>
-                                            @else
-                                            <div class="col-sm-12 col-md-4 col-lg-4 mb-5"> 
-                                                    <a class="lightbox">
-                                                        <img class="img-fluid "style="object-fit: cover; width:100%" src="{{asset('images/'.$menu->image)}}" alt="">
-                                                    </a>
-                                                    <strong><p>{{$menu->food_name}}</p></strong>
-                                                    <p class="card-text">Description: {{$menu->description}}</p>
-                                                    <p class="card-text"> <strong>Price: P{{$menu->price}}</strong></p>
-                                                    <button class="btn btn-success" disabled>
-                                                        Added to Cart
-                                                    </button>
-                                                </div>
-                                            @endif
-                                            @endforeach
-                                        </div>
-                            @endforeach
-                        @endif
+                       
                     </div>
                 </div>
             </div>

@@ -44,6 +44,44 @@
 			
 				object-fit: cover; 
 			}
+            .cart{
+                width: 100%;
+                max-height: 100vh;
+                display: flex;
+                justify-content: flex-end;
+                overflow-y: auto;
+                }
+            .cart-container{
+                z-index: 20;
+                position: fixed;
+                background-color: white;
+                width: 20%;
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: 41rem;
+                
+            }
+            .cart-container h5{
+            font-size: 2rem;
+            color:white;
+
+                
+            }
+            .cart-text{
+             
+                background-color: rgb(214,81,6);
+                
+            }
+            .menu-container{
+                padding-right: 10rem;
+            }
+            .fa-cart-plus{
+                font-size: 5rem;
+            }
+            .addToCartBtn{
+                background-color: rgb(214,81,6);
+                color: white;
+            }
 		</style>
 <body>
     <div id="app">
