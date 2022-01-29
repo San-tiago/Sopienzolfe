@@ -94,13 +94,15 @@ class OrdersController extends Controller
             Order::where('id',$id)->update(
                 [
                     'quantity' => $request->quantity[$index],
+                    'menu_price' => $request->menu_price[$index],
                     'status' => 'Pending'
             ]);
          }
+        date_default_timezone_set('Asia/Manila');
+        $user = Auth::user()->email;
+        User::where('email', $user)->update(['Order_Status'=>'Pending']);  
 
- /*        date_default_timezone_set('Asia/Manila');
-        $user = Auth::user()->email; */
-       /*  User::where('email', $user)->update(['Order_Status'=>'Pending']); 
+       /*  WALA NA TO  User::where('email', $user)->update(['Order_Status'=>'Pending']); 
         Order::where('email', $user)->where(function ($query) {
             $user = Auth::user()->email;
             $query->where([
@@ -108,10 +110,11 @@ class OrdersController extends Controller
                 ])->whereNotIn('status',['Received','Cancelled','Declined'])->get();
                         })->update(['status'=>'Pending']); */
         
-        //User::find(['is_admin' => 1])->notify(new UserNotification);
-    /*     $status = 'Pending Order';
+        // Wala na din to User::find(['is_admin' => 1])->notify(new UserNotification);
+
+        $status = 'Pending Order';
          User::find(1)->notify(new UserNotification($status));
-        return redirect('/myorder');  */
+        return redirect('/myorder');  
     }
     public function receiver_page(Request $request){
         $uri = request()->segment(1);

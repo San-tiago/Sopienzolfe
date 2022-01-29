@@ -52,20 +52,35 @@
                 overflow-y: auto;
                 }
             .cart-container{
-                z-index: 20;
+                z-index: 2;
                 position: fixed;
                 background-color: white;
-                width: 20%;
+                width: 22%;
                 overflow-x: hidden;
                 overflow-y: auto;
                 height: 41rem;
                 
             }
+            .orderdetail-container{
+                z-index: 2;
+                position: fixed;
+                background-color: white;
+                width: 30%;
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: 34rem;
+                margin-top: 4rem;
+                
+            }
             .cart-container h5{
-            font-size: 2rem;
+            font-size: 1.3rem;
             color:white;
 
-                
+            }
+            .orderdetail-container h5{
+            font-size: 1.3rem;
+            color:white;
+
             }
             .cart-text{
              
@@ -82,6 +97,39 @@
                 background-color: rgb(214,81,6);
                 color: white;
             }
+            .gallery-box-order-detail {
+                padding-right: 15rem;
+            }
+            .orders{
+                padding-right: 14rem;
+                padding-left: 5rem;
+            }
+            .btn-checkout{
+                background-color: rgb(214,81,6);
+                color: white;
+            }
+            
+            .order-status{
+                padding-right: 20rem;
+            }
+            .orderstatus-container{
+                z-index: 20;
+                position: fixed;
+                background-color: white;
+                width: 25%;
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: 32rem;
+                margin-top: 4rem;
+                
+            }
+            .orderstatus-container h5{
+            font-size: 1.3rem;
+            color:white;
+
+            }
+
+            
 		</style>
 <body>
     <div id="app">

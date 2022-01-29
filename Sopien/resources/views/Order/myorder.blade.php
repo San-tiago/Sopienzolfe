@@ -68,7 +68,59 @@
                 </div>
     @endif
 @if(auth::user()->Order_Status !== 'Ordering' && auth::user()->Order_Status !== 'None')
-    <div class="gallery-box">
+    <div class="cart pr-2">
+    @foreach($orders as $order)
+    @endforeach
+        <div class="orderstatus-container shadow rounded">
+            <div class="w-100 d-flex justify-content-center align-items-center cart-text pt-2">
+                <h5 class="font-weight-bold">Order Details</h5>
+            </div>
+            <div class="pt-5">
+                            <div class="w-100 d-flex justify-content-between ">
+                                <p class="text-secondary ml-3">Shipping Fee</p>
+                                <p class="text-secondary mr-3">P 150</p>
+                            </div>
+                            <div class="w-100 d-flex  justify-content-between ">
+                                    <p class="text-secondary ml-3">Order Time </p>
+                                    <p class="text-secondary mr-3">{{date('m/d/Y h:i:s a', strtotime($order->created_at))}}</p>
+                            </div>
+                            <div class="w-100 d-flex justify-content-between ">
+                                    <p class="text-secondary ml-3">Ship Date</p>
+                                    <p class="text-secondary mr-3">{{date('m/d/Y', strtotime($order->created_at. '+3 days'))}}</p>
+                            </div>
+                            @foreach($user_form as $user_address)
+                                    <div class="d-flex justify-content-between w-100">
+                                        <p class="text-secondary ml-3">Order Number</p>
+                                        <p class="text-secondary mr-3">{{$user_address->order_number}}</p>
+                                    </div>
+                                    <div class="d-flex justify-content-between w-100">
+                                        <p class="text-secondary ml-3">Payment Type</p>
+                                        <p class="text-secondary mr-3">{{$paymenttype['payment_type']}}</p>
+                                    </div>
+                                    <div class="d-flex justify-content-between w-100">
+                                        <p class="text-secondary ml-3">Delivery Address</p>
+                                        <p class="text-secondary mr-3">{{$user_address->receiveraddress}}</p>
+                                    </div>
+                            @endforeach
+                            <div class="d-flex p-2 d-flex justify-content-center" >
+                    @if(Auth::user()->Order_Status == 'Pending')   
+                        <!-- Button payment modal -->
+                        <div class=""d-flex flex-col w-100>
+                            <button type="button" class="btn btn-common w-100 my-2" data-toggle="modal" data-target="#exampleModal">
+                                Pay Here
+                            </button> 
+                            <!-- Button trigger modal -->
+                            <button type="button" class="btn btn-danger w-100" data-toggle="modal" data-target="#cancelModal">
+                            Cancel Orders
+                            </button>
+                        </div>
+                    @endif
+            </div>
+                        </div>  
+        </div>
+    </div>
+    <div class="gallery-box order-status">
+               
 		<div class="container">
 			<div class="row">
 				<div class="col-lg-12">
@@ -244,7 +296,7 @@
 	<div class="gallery-box">
 		<div class="container">
 			<div class="tz-gallery">
-				<div class="row">
+				<div class="row pl-5">
     @if(!$orders->isEmpty())
                     @foreach($orders as $order)
                         <div class="col-sm-12 col-md-3 col-lg-3">
@@ -258,11 +310,13 @@
                     @endforeach
                
 				</div>
+               
 			</div>
+           
 		</div>
 	    </div>  
         
-                    <div class="d-flex justify-content-between border-bottom mb-3">
+                   <!--  <div class="d-flex justify-content-between border-bottom mb-3">
                         <p class="text-secondary ml-5">Payment Type</p>
                         <p class="text-secondary mr-5">{{$paymenttype['payment_type']}}</p>
                     </div>
@@ -294,7 +348,7 @@
        
         <div class="d-flex p-2 d-flex justify-content-center  my-5">
                                 <h1 name="total" class="font-weight-bold">Total: P {{$orders_sum + 150}}</h1>
-        </div>
+        </div> -->
       
 	<!-- End Gallery -->
     
@@ -304,19 +358,19 @@
 
 
     
-    <div class="d-flex p-2 d-flex justify-content-center" >
+   <!--  <div class="d-flex p-2 d-flex justify-content-center" >
                     @if(Auth::user()->Order_Status == 'Pending')   
-                        <!-- Button payment modal -->
+                
                             <button type="button" class="btn btn-common mr-3" data-toggle="modal" data-target="#exampleModal">
                             Pay Here
                             </button> 
-                        <!-- Button trigger modal -->
+                   
                         <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#cancelModal">
                         Cancel Orders
                         </button>
 
                     @endif
-            </div>
+            </div> -->
 
         @if(!$orders->isEmpty())
                             <!-- Cancel Order Modal -->

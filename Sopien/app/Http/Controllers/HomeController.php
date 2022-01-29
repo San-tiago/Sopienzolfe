@@ -149,7 +149,7 @@ class HomeController extends Controller
            
           array_push($cart, $order->menu_name);
         }
-        return view('home',compact('menus','categories','users','check','menus_count','new_transac','message_count','decline_messages_count','decline_messages','uri','cart','oh','contents'));
+        return view('home',compact('menus','orders','categories','users','check','menus_count','new_transac','message_count','decline_messages_count','decline_messages','uri','cart','oh','contents'));
     }
 
     public function orderHistory(Request $request,$email){

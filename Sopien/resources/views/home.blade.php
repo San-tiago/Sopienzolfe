@@ -21,6 +21,7 @@
    <div class="gallery-box ">
               
     <!-- SIDE CART -->
+        @if(Auth::user()->Order_Status == 'Ordering')
                  <div class="cart pr-2">
                    <div class="cart-container shadow ">
                        <div class="w-100 d-flex justify-content-center align-items-center cart-text pt-2">
@@ -50,6 +51,7 @@
                     @endif
                    </div>
                 </div>
+            @endif
     <!-- SIDE CART END-->    
                 <div class="container menu-container">
                 
