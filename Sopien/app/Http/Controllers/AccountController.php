@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\User;
+use App\OpeningHour;
 use App\Message;
 use Auth;
 use DB;
@@ -25,7 +26,10 @@ class AccountController extends Controller
                 'from_id' => 1
                 ])->count();
         $decline_messages = Message::where('to_useremail',$user_email)->get();
-        return view('AccountSettings.accountsettings',compact('user_details','decline_messages_count','decline_messages','message_count','uri'));
+
+        $oh = OpeningHour::orderBy('id')->get();
+
+        return view('AccountSettings.accountsettings',compact('user_details','decline_messages_count','decline_messages','message_count','uri','oh'));
     }
     public function edit_accountdetails(Request $request){
         $user_id = Auth::user()->id;

@@ -62,8 +62,8 @@
 						@else
 						<li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Home</a></li>
 						@endif
-						<li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">About</a></li>
-						@if($uri == 'login')
+<!-- 						<li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">About</a></li>
+ -->						@if($uri == 'login')
 						<li class="nav-item active"><a class="nav-link" href="{{ route('login') }}">Log-In</a></li>
 						@else
 						<li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Log-In</a></li>
@@ -140,9 +140,7 @@
 				<div class="col-lg-6 col-md-6 col-sm-12 text-center">
 					<div class="inner-column">
 						<h1>Welcome To <span>Sopienzolfe</span></h1>
-						<h4>Little Story</h4>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque auctor suscipit feugiat. Ut at pellentesque ante, sed convallis arcu. Nullam facilisis, eros in eleifend luctus, odio ante sodales augue, eget lacinia lectus erat et sem. </p>
-						<p>Sed semper orci sit amet porta placerat. Etiam quis finibus eros. Sed aliquam metus lorem, a pellentesque tellus pretium a. Nulla placerat elit in justo vestibulum, et maximus sem pulvinar.</p>
+						
 					
 					</div>
 				</div>
@@ -194,33 +192,38 @@
 			</div>
 			
 			<div class="row inner-menu-box">
-				<div class="col-3">
+				<!-- <div class="col-3">
 					<div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
 						<a class="nav-link active" id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">All</a>
 						@foreach($categories as $category)
-							<a class="nav-link" id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">{{$category->category}}</a>
+							<a class="nav-link"  href="/menu/{{$category->category}}">{{$category->category}}</a>
 						@endforeach
 					</div>
-				</div>  
+				</div>   -->
 				
-				<div class="col-9">
-					<div class="tab-content" id="v-pills-tabContent">
-						<div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
-							<div class="row">
-                            @foreach($menus as $menu)
-								<div class="col-lg-4 col-md-6 special-grid drinks">
-									<div class="gallery-single fix">
-										<img src="{{asset('images/'.$menu->image)}}" class="img-fluid" alt="Image">
-										<div class="why-text">
-											<h4>{{$menu->food_name}}</h4>
-											<p>{{$menu->description}}.</p>
-											<h5> P {{$menu->price}}</h5>
-                                            
+				<div class="w-100 d-flex justify-content-center">
+					<div class="w-100">
+						<div class="tab-content" id="v-pills-tabContent">
+							<div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+								<div class="row">
+								@foreach($menus as $menu)
+									<div class="col-lg-4 col-md-6 special-grid drinks w-100 h-100">
+										<div class="gallery-single fix w-100 h-75">
+											<img src="{{asset('images/'.$menu->image)}}" class="img-fluid w-100 h-100" alt="Image">
+											<div class="why-text">
+												<h4>{{$menu->food_name}}</h4>
+												<p>{{$menu->description}}.</p>
+												<h5> P {{$menu->price}}</h5>
+												
+											</div>
 										</div>
 									</div>
-								</div>
-							@endforeach
-                          </div>
+								@endforeach
+							</div>
+							</div>
+						</div>
+						<div class="d-flex justify-content-center py-5">
+						{{ $menus->links() }}
 						</div>
 					</div>
 				</div>

@@ -92,10 +92,13 @@ class HomeController extends Controller
             'from_id' => 1
             ])->count();
             $user = Auth::user()->email;
+            
+        /* MENUS IN CART */
         $orders = Order::where([
             'email'=>$user,
             'status'=> ' ',
             ])->get(); 
+        /* MENUS IN CART */
 
          $cart = [];
 
@@ -128,7 +131,23 @@ class HomeController extends Controller
 
 
         $users = User::all();
-        $menus = Menu::where('menu_category',$category)->paginate(6);
+
+          /* MENUS IN CART */
+          $orders = Order::where([
+            'email'=>$email,
+            'status'=> ' ',
+            ])->get(); 
+        /* MENUS IN CART */
+
+         $cart = [];
+
+         foreach($orders as $order){
+            
+           array_push($cart, $order->menu_name);
+         }
+
+        $menus = Menu::where('menu_category',$category)->whereNotIn('food_name',$cart)->paginate(6);
+
         $menus_count = count($menus);
         $categories = Category::orderBy('category')->get();
         $new_transac = ReceiverDetails::where('fromemail',Auth::user()->email)->max('id');
@@ -283,9 +302,46 @@ class HomeController extends Controller
             'seen'=> 0,
             'from_id' => 1
             ])->count();
-        $search = $request->get('search');
-        $menus = DB::table('menus')->where('food_name','like','%'.$search.'%')->orWhere('description','like','%'.$search.'%')->paginate(5);
+
+   
+
+        $orders = Order::where([
+            'email'=>$email,
+            'status'=> ' ',
+            ])->get(); 
+
+        $cart = [];
+
+         foreach($orders as $order){
+            
+           array_push($cart, $order->menu_name);
+         }  
+   /*      $menus = DB::table('menus')->where('food_name','like','%'.$search.'%')
+            ->orWhere('description','like','%'.$search.'%')
+            ->whereNotIn('food_name',$cart)->paginate(5); */
+            
+        /* NEW QUERY FOR SEARCH */
+            $search = $request->get('search');
+
+            $menus = DB::table('menus')->where(
+                function($query) use($search,$cart){
+                
+                    return $query->where('food_name','like','%'.$search.'%')
+                    ->whereNotIn('food_name',$cart);
+                }
+            )->orWhere(
+                function($query) use($search,$cart){
+                
+                    return $query->where('description','like','%'.$search.'%')
+                    ->whereNotIn('food_name',$cart);
+                }
+            )
+            ->paginate(5);
+        /* NEW QUERY FOR SEARCH */
+
+
         $menus_count = count($menus);
+
         $categories = Category::orderBy('category')->get();
    
         $new_transac = ReceiverDetails::where('fromemail',Auth::user()->email)->max('id');
@@ -300,17 +356,7 @@ class HomeController extends Controller
             'from_id' => 1
             ])->count();
 
-            $orders = Order::where([
-                'email'=>$email,
-                'status'=> ' ',
-                ])->get(); 
-    
-             $cart = [];
-    
-             foreach($orders as $order){
-                
-               array_push($cart, $order->menu_name);
-             }    
+             
         return view('home',compact('menus','categories','users','new_transac','menus_count','decline_messages','decline_messages_count','message_count','uri','contents','oh','orders','cart'));
 
     }

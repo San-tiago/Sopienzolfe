@@ -34,7 +34,7 @@
 									<div class="col-md-12">
                                             <label class="text-secondary">Address</label>
 										<div class="form-group">
-                                        <input type="text" class="time form-control picker__input" value ="{{auth::user()->address}}" readonly>
+                                        <input type="text" class="time form-control picker__input" value ="{{auth::user()->street}}, {{auth::user()->barangay}}, {{auth::user()->city}}" readonly>
 										</div> 
 									</div>
 								</div>
@@ -131,7 +131,7 @@
                             <label for="address" class="col-md-4 col-form-label text-md-right">{{ __('Address') }}</label>
 
                             <div class="col-md-6">
-                                <input  type="text" class="form-control @error('address') is-invalid @enderror" name="address" value="{{auth::user()->address}}" required autocomplete="address">
+                                <input  type="text" class="form-control @error('address') is-invalid @enderror" name="address" value="{{auth::user()->street}}, {{auth::user()->barangay}}, {{auth::user()->city}}" required autocomplete="address">
 
                                 @error('address')
                                     <span class="invalid-feedback" role="alert">

@@ -102,9 +102,15 @@
                                     <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images">
                                 </a>
                                 <input type="hidden" value=" {{$order->id}}" name="rowid[]">
-                                <strong><p>{{$order->menu_name}}</p></strong>
-                                <div class="">
-                                    <p class="font-weight-bold">Quantity: </p><input type="number" class="iquantity" value="{{$order->quantity}}" min="1" name="quantity[]" onchange='subTotal()'>
+                                <strong><p class="h5">{{$order->menu_name}}</p></strong>
+                                <label>Price: P</label><span>{{$order->menu_price}}</span>
+                                <div class="d-flex justify-content-around">
+                                    <div class="d-flex justify-content-center align-items-center pr-2">
+                                        <p class="">Quantity: </p>
+                                    </div>
+                                    <div>
+                                        <input type="number" class="iquantity" value="{{$order->quantity}}" min="1" name="quantity[]" onchange='subTotal()'>
+                                    </div>
                                 </div>
                                 <div class="d-flex font-weight-bold"><p>Sub Total: P</p> <p class="card-text  itotal">{{$order->menu_price}}</p></div>
                                 <input type="hidden" class="isubtotal" name="menu_price[]" value="{{$order->menu_price}}">

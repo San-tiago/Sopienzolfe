@@ -113,13 +113,13 @@
                 padding-right: 20rem;
             }
             .orderstatus-container{
-                z-index: 20;
+                z-index: 2;
                 position: fixed;
                 background-color: white;
                 width: 25%;
                 overflow-x: hidden;
                 overflow-y: auto;
-                height: 32rem;
+                height: 34rem;
                 margin-top: 4rem;
                 
             }

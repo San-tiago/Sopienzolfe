@@ -102,6 +102,15 @@
                                         <p class="text-secondary mr-3">{{$user_address->receiveraddress}}</p>
                                     </div>
                             @endforeach
+                            <div>
+                                
+                           
+                            </div>
+                            <div class="px-3">
+                                <h3 class="font-weight-bold">
+                                    Total: P <span>  {{$orders_sum + 150}}</span>
+                                </h3>
+                            </div>
                             <div class="d-flex p-2 d-flex justify-content-center" >
                     @if(Auth::user()->Order_Status == 'Pending')   
                         <!-- Button payment modal -->
