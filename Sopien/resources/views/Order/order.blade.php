@@ -114,7 +114,8 @@
                                 </div>
                                 <div class="d-flex font-weight-bold"><p>Sub Total: P</p> <p class="card-text  itotal">{{$order->menu_price}}</p></div>
                                 <input type="hidden" class="isubtotal" name="menu_price[]" value="{{$order->menu_price}}">
-                                <div class="btn btn-danger" data-toggle="modal" data-target="#removeModal">Remove</div>
+                                <a href="{{url('order/delete/'.$order->id )}}"><button type="button" class="btn btn-danger">Remove</button></a>
+                            <!--     <div class="btn btn-danger" data-toggle="modal" data-target="#removeModal">Remove</div> -->
                                 <input type="hidden" class="iprice" value="{{$order->menu_price}}">
                             </div>
                         

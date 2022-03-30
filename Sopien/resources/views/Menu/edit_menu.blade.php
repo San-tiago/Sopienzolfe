@@ -33,7 +33,7 @@
                             </a>
         
         </div>
-            <input name = "image" type="file" class="form-control w-25" id="exampleInputEmail1" class="form-control" aria-describedby="emailHelp" value= "{{$menu->image}}" >
+            <input name = "image" type="file" class="form-control w-25" id="exampleInputEmail1" class="form-control" aria-describedby="emailHelp" value= "{{asset('images/'.$menu->image)}}" >
             <span style="color: red">@error('image'){{$message}}@enderror</span><br>
        
         <input type="submit" value="Submit"><br>

@@ -38,7 +38,7 @@
 
                     </tbody>
                 </table>
-
+                <p>Shipping Fee: P150</p>
             </table>
 
         <div class="d-flex p-2 d-flex justify-content-center table-bordered"><h1 name="total">Total:{{$total+150}}</h1>

@@ -83,7 +83,7 @@ class OrdersController extends Controller
        
     }
     public function delete($id){
-        $menu = Order::find($id);
+        $menu = Order::where('id',$id);
         $menu -> delete();
         return back();
     }

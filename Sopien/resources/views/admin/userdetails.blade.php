@@ -35,7 +35,7 @@
               <div class="d-flex py-1">
                         <div class="px-4"> <label for="" class="h4 font-bold" style="font-weight: bold">Address :</label></div>
                         <div class="px-2">
-                            <p>{{$detail->address}}</p>
+                            <p>{{$detail->street}}, {{$detail->barangay}} {{$detail->city}}</p>
                         </div>
               </div>
            </div>

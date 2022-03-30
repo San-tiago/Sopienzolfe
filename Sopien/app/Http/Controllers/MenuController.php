@@ -159,8 +159,8 @@ class MenuController extends Controller
             'menu_category' => 'required',
             'description' => 'required',
             'price' => 'required',
-            'image' => 'required|image:max:2048|mimes:jpg,jpeg'
-        ]);
+/*             'image' => 'required|image:max:2048|mimes:jpg,jpeg'
+ */        ]);
 
 
         

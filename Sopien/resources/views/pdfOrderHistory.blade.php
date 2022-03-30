@@ -65,11 +65,9 @@
                @endforeach
         </td>
         <td>
-        @foreach($ho as $orderhistory)
-                    @if($history->id === $orderhistory->order_id)
+  
                         P{{$total + 150}}
-                    @endif
-               @endforeach
+               
         </td>
     </tr>
     

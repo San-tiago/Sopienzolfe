@@ -463,18 +463,20 @@ class AdminController extends Controller
             'to_id' => $admin_id,
             'seen' => 0
         ])->count();
-        $order_history = ReceiverDetails::where([
+
+         $order_history = ReceiverDetails::where([
             'fromemail' => $email,
-            'transac_status' => 1
+            'transac_status' => 2
             ])->paginate(3);
         
         
-        $filtered_receivedorders = Order::where([
+         $filtered_receivedorders = Order::where([
                 'email'=> $email,
                 'status'=> 'Received'
             ])->get();
 
         $email = $email;
+
         
          /*  $filtered_receivedorders = User::find($id)->orders()->where('status','Received')->get();
           $total_filtered_receivedorders = User::find($id)->orders()->where('status','Received')->sum('menu_price'); */
@@ -1452,9 +1454,14 @@ function itexmo($number,$message,$apicode,$passwd){
             ]);
 
         $path = public_path('userlist');
-        $list = 'userdetail.pdf'; 
+        $list = '_details.pdf'; 
+        
+        foreach($user as $detail){
+             $detail->lastname;
+        }
+        $name = $detail->lastname .$list;
 
-        return $pdf->download($list.'.pdf');
+        return $pdf->download($name.'.pdf');
    }
    public function userDetails(Request $request, $id){
     $uri = request()->segment(2);

@@ -299,7 +299,7 @@ a {
                                                         Full Name: {{$detail->lastname}}, {{$detail->name }} {{$detail->middlename}}<br>
                                                         Email: {{ $detail->email}}<br>   
                                                         Contact Number: {{ $detail->contactnumber}}<br>   
-                                                        Address: {{ $detail->address}}<br>   
+                                                        Address: {{$detail->street}}, {{$detail->barangay}} {{$detail->city}}<br>   
                                                     @endforeach  
                                                 </tr>
                                                 
