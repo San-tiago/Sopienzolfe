@@ -58,14 +58,21 @@
             {{$history->created_at}}
         </td>
         <td>
-               @foreach($ho as $orderhistory)
-                    @if($history->id === $orderhistory->order_id)
-                        {{$orderhistory->menu_name}} ({{$orderhistory->quantity}}),
-                    @endif
-               @endforeach
+        @foreach($filtered_receivedorders as $menu) 
+                                @if($history->id === $menu->order_id)
+                                    {{ $menu->menu_name}} ({{$menu->quantity}}),
+                                
+                                @endif
+                                
+                            @endforeach
         </td>
         <td>
-  
+        @php
+                                $total= App\Order::where([
+                                'order_id' => $history->id,
+                                'status'=> 'Received'
+                                ])->sum('menu_price');
+                            @endphp
                         P{{$total + 150}}
                
         </td>

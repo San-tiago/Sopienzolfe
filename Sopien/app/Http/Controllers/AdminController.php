@@ -1390,42 +1390,45 @@ function itexmo($number,$message,$apicode,$passwd){
    }
 
    public function generateOrderHistory($email){
-     $order_history = ReceiverDetails::where([
-        'fromemail' => $email,
-        'transac_status' => 1
-        ])->get();
-    
-    
-     $filtered_receivedorders = Order::where([
-            'email'=> $email,
-            'status'=> 'Received'
-        ])->get();
-    $ho = null;
-    $total;
-    foreach($order_history as $order){
-        $ho = Order::where([
-            'order_id' => $order->id,
-            'status'=> 'Received'
-            ])->get();
-        $total = Order::where([
-                'order_id' => $order->id,
-                'status'=> 'Received'
-                ])->sum('menu_price');
-    }
+    $order_history = ReceiverDetails::where([   
+       'fromemail' => $email,
+       'transac_status' => 2
+       ])->get();
+   
+   
+    $filtered_receivedorders = Order::where([
+           'email'=> $email,
+           'status'=> 'Received'
+       ])->get();
+   $ho = null;
+   $total =Order::where([
+    'order_id' => $email,
+    'status'=> 'Received'
+    ])->sum('menu_price');
+ /*   foreach($order_history as $order){
+       $ho = Order::where([
+           'order_id' => $order->id,
+           'status'=> 'Received'
+           ])->get();
+       $total = Order::where([
+               'order_id' => $order->id,
+               'status'=> 'Received'
+               ])->sum('menu_price');
+   } */
 
-        $pdf = PDF::loadview('pdfOrderHistory',[
-            'order_history' => $order_history,
-            'filtered_receivedorders' => $filtered_receivedorders,
-            'email' => $email,
-            'ho' => $ho,
-            'total' => $total
-            ]);
-        $path = public_path('orderhistories');
-        $orderhistory_name = $email.'_OH.pdf'; 
+       $pdf = PDF::loadview('pdfOrderHistory',[
+           'order_history' => $order_history,
+           'filtered_receivedorders' => $filtered_receivedorders,
+           'email' => $email,
+           'ho' => $ho,
+           'total' => $total
+           ]);
+       $path = public_path('orderhistories');
+       $orderhistory_name = $email.'_OH.pdf'; 
 
 /*         $pdf->save($path.'/'.$orderhistory_name); */
-        return $pdf->download($email.'_OH.pdf');
-   }
+       return $pdf->download($email.'_OH.pdf');
+  }
    public function generateUserList(){
       $users = User::where([
         'is_admin' => 0,

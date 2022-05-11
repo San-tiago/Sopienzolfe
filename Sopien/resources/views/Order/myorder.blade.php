@@ -140,7 +140,7 @@
 				</div>
 			</div>
 			<div class="container">
-        <div class="d-flex p-2 d-flex justify-content-center table-bordered d-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap w-100">
+        <div class="d-flex  d-flex justify-content-center table-bordered d-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap w-100">
          <div class="w-25">
             @if(Auth::user()->Order_Status == 'Pending' || Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
             <div class="d-flex justify-content-center">

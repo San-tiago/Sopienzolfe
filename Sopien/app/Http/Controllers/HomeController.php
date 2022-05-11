@@ -181,7 +181,7 @@ class HomeController extends Controller
             ])->count();
         $order_history = ReceiverDetails::where([
             'fromemail' => $email,
-            'transac_status' => 1
+            'transac_status' => 2
             ])->get();
         $decline_messages_count = Message::where([
                 'to_useremail'=> $email,
