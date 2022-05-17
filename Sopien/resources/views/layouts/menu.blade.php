@@ -40,10 +40,7 @@
 
     </head>
     <style>
-			img{
 			
-				object-fit: cover; 
-			}
             .cart{
                 width: 100%;
                 max-height: 100vh;
@@ -59,6 +56,8 @@
                 overflow-x: hidden;
                 overflow-y: auto;
                 height: 41rem;
+                margin-top: 4rem;
+                padding: 1rem 0;
                 
             }
             .orderdetail-container{
@@ -89,6 +88,7 @@
             }
             .menu-container{
                 padding-right: 10rem;
+                width: 100%;
             }
             .fa-cart-plus{
                 font-size: 5rem;
@@ -122,14 +122,51 @@
                 height: 34rem;
                 margin-top: 4rem;
                 
-            }
+            }food
             .orderstatus-container h5{
             font-size: 1.3rem;
             color:white;
 
             }
 
-            
+            .menu_container{
+                padding: 1.5rem;
+            }
+
+            .create_orderdesktop{
+                display:none;
+            }
+@media (min-width:1025px) { 
+
+    .menu_container { 
+        width: 70% !important;
+        display:grid;
+        grid-template-columns: repeat(3,400px);
+        grid-gap: 1.5rem;
+        padding-left:1rem;
+    }
+
+    .menu_image_container{
+        width: 400px;
+        height: 200px;
+    }
+
+   .menu_image_container img{
+        object-fit: cover !important;
+        object-position:  !important;
+        height:100% !important;
+        width: 100% !important;
+        
+    }
+    .createorder_mobile{
+        display:none !important;
+      
+    }
+    .create_orderdesktop{
+                display:block;
+            }
+}
+           
 		</style>
 <body>
     <div id="app">

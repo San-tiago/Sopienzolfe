@@ -3,7 +3,7 @@
 
 @section('dashboard')
 
-<h1 class = "pending-order-h1">{{$user}} Receipts</h1>
+<h1 class = "pending-order-h1">{{$user}} Order History</h1>
 
 
 
@@ -44,6 +44,9 @@
                       </tbody>
                     </table>
                   </div>
+                  <div class="w-100 d-flex justify-content-center">
+                                            {{ $receipts->links() }}
+                                    </div>
                 </div>
               </div>
             </div>

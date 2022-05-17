@@ -36,18 +36,16 @@
                                 <p class="text-secondary ml-5">Shipping Fee</p>
                                 <p class="text-secondary mr-5">P 150</p>
                             </div>
-                            <div class="w-100 d-flex  justify-content-between ">
-                                    <p class="text-secondary ml-5">Order Time </p>
-                                    <p class="text-secondary mr-5">{{date('m/d/Y h:i:s a', strtotime($order->created_at))}}</p>
-                            </div>
-                            <div class="w-100 d-flex  justify-content-between ">
-                                    <p class="text-secondary ml-5">Ship Date</p>
-                                    <p class="text-secondary mr-5">{{date('m/d/Y', strtotime($order->created_at. '+3 days'))}}</p>
-                            </div>
+                         
+                         
                             @foreach($user_form as $user_address)
                                     <div class="d-flex justify-content-between w-100">
                                         <p class="text-secondary ml-5">Order Number</p>
                                         <p class="text-secondary mr-5">{{$user_address->order_number}}</p>
+                                    </div>
+                                    <div class="d-flex justify-content-between w-100">
+                                        <p class="text-secondary ml-5">Delivery Date</p>
+                                        <p class="text-secondary mr-5">{{date('m/d/Y h:i a', strtotime($user_address->delivery_date ))}}</p>
                                     </div>
                                     <div class="d-flex justify-content-between w-100">
                                         <p class="text-secondary ml-5">Payment Type</p>

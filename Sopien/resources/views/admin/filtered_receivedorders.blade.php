@@ -5,10 +5,10 @@
 <div>
 
 
-<h1>Received Orders</h1>
+<h1>Order History</h1>
         
         <div>
-        <a href="/admin/receivedorders"><button class="btn btn-outline-secondary">Back</button></a>
+        <a href="/admin/reports"><button class="btn btn-outline-secondary">Back</button></a>
            @if(count($order_history) > 0)
            <div>
             <form action="{{url('/order-history/pdf/'.$email)}}" method="post">
@@ -36,6 +36,7 @@
                             <th scope="col" class="text-center">Date</th>
                             <th scope="col" class="text-center">Food Item(s)</th>
                             <th scope="col" class="text-center">Total</th>
+                            <th scope="col" class="text-center">Action </th>
                         <!--   <th scope="col" class="text-center">Order Summary</th> -->
                             </tr>
                             </thead>
@@ -49,7 +50,7 @@
                             <td class="text-center">{{$orderhistory->receivername}}</td>
                             <td class="text-center">{{$orderhistory->payment_type}}</td>
                             <td class="text-center">{{$orderhistory->receiveraddress}}</td>
-                            <td class="text-center">{{date('d-m-Y', strtotime($orderhistory->created_at))}}</td>
+                            <td class="text-center">{{date('d-m-Y h:i a', strtotime($orderhistory->delivery_date))}}</td>
                             <td>
                             @foreach($filtered_receivedorders as $menu) 
                                 @if($orderhistory->id === $menu->order_id)
@@ -75,7 +76,12 @@
                                     <button type="button" class="btn btn-primary">View</button>
                                 </a>
                             </td> -->
+
+                            <td>
+                                <a href="{{url('/view-receipt/pdf/'.$orderhistory->id.'/'.$orderhistory->fromemail)}}"><button class="btn btn-primary">View Details</button></a>
+                            </td>
                         </tr>
+                            
                     @endforeach
 
                             </tbody>

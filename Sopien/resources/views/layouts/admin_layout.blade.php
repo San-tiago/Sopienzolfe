@@ -230,7 +230,7 @@ The above copyright notice and this permission notice shall be included in all c
             </li>
         @endif
 
-        @if($uri == 'admin/receivedorders' || $uri == 'received-order' || $uri == 'summary-orders')
+    <!--     @if($uri == 'admin/receivedorders' || $uri == 'received-order' || $uri == 'summary-orders')
           <li class="nav-item active">
             <a class="nav-link" href="/admin/receivedorders">
               <i class="material-icons">done</i>
@@ -256,7 +256,7 @@ The above copyright notice and this permission notice shall be included in all c
                 Received Orders</p>
               </a>
             </li>
-        @endif
+        @endif -->
 
         @if($uri == 'cancelledorders' || $uri == 'customer-cancelled-order')
           <li class="nav-item active">
@@ -289,7 +289,7 @@ The above copyright notice and this permission notice shall be included in all c
           </li>
         @endif -->
 
-        @if($uri == 'receipts' || $uri == 'customer-receipts')
+        <!-- @if($uri == 'receipts')
           <li class="nav-item active">
             <a class="nav-link" href="/admin/receipts">
               <i class="material-icons">receipt_long</i>
@@ -303,8 +303,8 @@ The above copyright notice and this permission notice shall be included in all c
               <p>Receipts</p>
             </a>
           </li>
-        @endif
-        @if($uri == 'users')
+        @endif -->
+       <!--  @if($uri == 'users')
           <li class="nav-item active">
             <a class="nav-link"href="/admin/users">
               <i class="material-icons">manage_accounts</i>
@@ -318,7 +318,7 @@ The above copyright notice and this permission notice shall be included in all c
                 <p>Users</p>
               </a>
             </li>
-        @endif
+        @endif -->
         @if($uri == 'gcash')
           <li class="nav-item active">
             <a class="nav-link"href="/admin/gcash">
@@ -346,6 +346,21 @@ The above copyright notice and this permission notice shall be included in all c
               <a class="nav-link"href="/admin/content">
                 <i class="material-icons">settings</i>
                 <p>Content</p>
+              </a>
+            </li>
+        @endif
+        @if($uri == 'reports'  || $uri == 'customer-receipts' || $uri == 'received-order' || $uri == 'summary-orders')
+          <li class="nav-item active">
+            <a class="nav-link"href="/admin/reports">
+              <i class="material-icons">manage_accounts</i>
+              <p>Reports</p>
+            </a>
+          </li>
+        @else
+          <li class="nav-item ">
+              <a class="nav-link"href="/admin/reports">
+                <i class="material-icons">settings</i>
+                <p>Reports</p>
               </a>
             </li>
         @endif

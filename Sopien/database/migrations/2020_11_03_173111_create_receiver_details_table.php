@@ -25,10 +25,12 @@ class CreateReceiverDetailsTable extends Migration
             $table->string('receivercontactnumber');
             $table->string('transac_status')->default('0');
             $table->string('note')->default('')->nullable();
+            $table->string('delivery_date')->default('');
             $table->string('start_order_process')->nullable()->default('');
             $table->string('end_order_process')->nullable()->default('');
             $table->string('delivery_platform')->default('');
             $table->string('date_delivered')->default('');
+          
             $table->string('time_delivered')->default('');
             $table->string('rider_name')->default('');
             $table->string('rider_contactnumber')->default('');

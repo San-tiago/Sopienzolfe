@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,6 +30,7 @@ body {
     width: 100% !important;
     height: 100%;
     line-height: 1.6;
+    padding: 0 2rem;
 }
 
 /* Let's make sure all tables have defaults */
@@ -40,25 +42,24 @@ table td {
     BODY & CONTAINER
 ------------------------------------- */
 body {
-    background-color: #f6f6f6;
+    background-color: white;
 }
 
 .body-wrap {
-    background-color: #f6f6f6;
+    background-color: white;
     width: 100%;
 }
 
 .container {
     display: block !important;
-    max-width: 600px !important;
+    width: 100%;
     margin: 0 auto !important;
     /* makes it centered */
     clear: both !important;
 }
 
 .content {
-    max-width: 600px;
-    margin: 0 auto;
+    width:100%;
     display: block;
     padding: 20px;
 }
@@ -68,7 +69,7 @@ body {
 ------------------------------------- */
 .main {
     background: #fff;
-    border: 1px solid #e9e9e9;
+/*     border: 1px solid #e9e9e9; */
     border-radius: 3px;
 }
 
@@ -219,7 +220,7 @@ a {
     Styles for the billing table
 ------------------------------------- */
 .invoice {
-    margin: 40px auto;
+    margin: 0px auto;
     text-align: left;
     width: 80%;
 }
@@ -237,10 +238,50 @@ a {
     border-bottom: 2px solid #333;
     font-weight: 700;
 }
-
+.Logo{
+   
+    width: 170px;
+    height: 150px;
+    object-fit: cover;
+}
+.info{
+    padding-top: 90px;
+    padding-left: 37px;
+    padding-left: 37px;
+}
+.info img{
+margin: 0px;
+}
+.info p{
+    margin: 0 0 0 10px;
+}
+.info span{
+    font-weight: bold;
+}
+.title{
+    margin-top: 30px;
+    width: 100%;
+    padding-left: 37px;
+}
 /* -------------------------------------
     RESPONSIVE AND MOBILE FRIENDLY STYLES
 ------------------------------------- */
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  padding: 1rem 3rem;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
 @media only screen and (max-width: 640px) {
     h1, h2, h3, h4 {
         font-weight: 600 !important;
@@ -274,57 +315,39 @@ a {
     </style>
 </head>
 <body>
-<table class="body-wrap">
-        <tbody><tr>
-            <td></td>
-            <td class="container" width="600">
-                <div class="content">
-                    <table class="main" width="100%" cellpadding="0" cellspacing="0">
-                        <tbody><tr>
-                            <td class="content-wrap aligncenter">
-                                <table width="100%" cellpadding="0" cellspacing="0">
-                                    <tbody><tr>
-                                        <td class="content-block" style="padding-left: 55px">
-                                            <h2 >Sopienzolfe User Details</h2>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="content-block">
-                                            <table class="invoice">
-                                                <tbody><tr>
-                                                    <td>
-                                                     
-                                                    @foreach($user as $detail)
-            
-                                                        Full Name: {{$detail->lastname}}, {{$detail->name }} {{$detail->middlename}}<br>
-                                                        Email: {{ $detail->email}}<br>   
-                                                        Contact Number: {{ $detail->contactnumber}}<br>   
-                                                        Address: {{$detail->street}}, {{$detail->barangay}} {{$detail->city}}<br>   
-                                                    @endforeach  
-                                                </tr>
-                                                
-                                            </tbody></table>
-                                        </td>
-                                    </tr>
-                                   
-                                   
-                                </tbody>
-                            </table>
-                            </td>
-                        </tr>
-                    </tbody></table>
-                    <div class="footer">
-                        <table width="100%">
-                            <tbody><tr>
-                               
-                            </tr>
-                        </tbody></table>
-                    </div></div>
-            </td>
-            <td></td>
-        </tr>
-    </tbody>
-</table>
+
+<div class="info">
+    <img src="{{public_path('images/sopien.jpg')}}" alt="Sopien Logo" class="Logo">
+    <div>
+    <p> <span> Addess: </span> Silang Cavite</p>
+<p> <span>Contact Number : </span> 0966 591 3386
+</p>
+    </div>
+</div>
+<div class="title">
+    <h2>User Details</h2>
+</div>
+
+<table>
+  <tr>
+    <th>Full Name</th>
+    <th>Email </th>
+    <th>Contact Number</th>   
+    <th>Address</th>   
+    <th>Account Status</th>   
+ 
+  </tr>
+  <tr>
+    @foreach($user as $detail)
+        <td>{{$detail->lastname}}, {{$detail->name }} {{$detail->middlename}}</td>
+        <td>{{ $detail->email}}</td>
+        <td> {{ $detail->contactnumber}}</td>
+        <td>{{$detail->street}}, {{$detail->barangay}} {{$detail->city}}</td>
+        <td>{{ $detail->Account_Status}}</td>
+
+    @endforeach
+  </tr>
+
 
 </body>
 </html>

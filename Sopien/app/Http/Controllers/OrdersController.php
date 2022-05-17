@@ -138,6 +138,7 @@ class OrdersController extends Controller
             'receivername' => 'required',
             'payment_type' => 'required',
             'receiveraddress' => 'required',
+            'delivery_date' => 'required',
             'province' => 'required',
             'municipality/city' => 'required',
             'receivercontactnumber' => 'required|min:11',

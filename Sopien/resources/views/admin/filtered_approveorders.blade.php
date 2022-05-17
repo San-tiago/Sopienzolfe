@@ -34,6 +34,9 @@
                         <th>
                          Contact Number
                         </th>
+                        <th>
+                         Delivery Date & Time
+                        </th>
                       </thead>
                       <tbody>
                         <tr>
@@ -44,6 +47,7 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
+                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
                         </tr>
                        
                       </tbody>
@@ -144,16 +148,10 @@
 <div>
 
 
-@if($details['start_order_process'])
+
 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
   Process Order
 </button>
-@else 
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#estimateModal">
-  Set Estimated Order Process
-</button>
-@endif
-
 <!-- Modal -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
@@ -203,7 +201,8 @@
                   <label for="" class="text-secondary">Order Process End</label>
                   </div>
                   <input type="datetime-local" 
-                  name="end_order_process"> 
+                  name="end_order_process">
+                  
               </div>
         
               <div class="modal-footer"> 
@@ -260,7 +259,12 @@
   </div>
 </div>
     
-   
+   <script>
+     var today = new Date();
+    var deliver = today.setDate(today.getDate()+ 2);
+    deliver = new Date(deliver).toISOString().slice(0, 16);
+    document.getElementsByName("end_order_process")[0].min = deliver;
+   </script>
 
 
 

@@ -27,6 +27,56 @@ class AdminController extends Controller
 {
     $this->middleware('auth');
 }
+
+    public function reports(){
+        $uri = request()->segment(2);
+
+        $users = DB::table('users')->where('is_admin','==',0)->get();
+        $receipts = DB::table('receipts')->paginate(7);
+    
+        $approved_count = DB::table('notifications')
+        ->where([
+            'data->data' => 'Order Approved',
+            'read_at' => null
+            ])
+        ->count();
+         $pending_count = DB::table('notifications')
+        ->where([
+            'data->data' => 'Pending Order',
+            'read_at' => null
+            ])
+        ->count();
+         $inprocess_count = DB::table('notifications')
+        ->where([
+            'data->data' => 'Order In-process',
+            'read_at' => null
+            ])
+        ->count();
+         $Ondelivery_count = DB::table('notifications')
+        ->where([
+            'data->data' => 'Order On-delivery',
+            'read_at' => null
+            ])
+        ->count();
+         $received_count = DB::table('notifications')
+        ->where([
+            'data->data' => 'Order Received',
+            'read_at' => null
+            ])
+        ->count();
+    
+        $admin_id = auth::user()->id;
+            $adminmessage_count = DB::table('messages')->where([
+               'to_id' => $admin_id,
+               'seen' => 0
+           ])->count();
+    
+           $received_orders = Order::where([
+            'status' => 'Received'
+            ])->orderBy('email')->get();
+            $userlist = User::orderBy("name")->paginate(5);
+        return view('admin.reports',compact('users','userlist','received_orders','receipts','adminmessage_count','approved_count','pending_count','inprocess_count','Ondelivery_count','received_count','uri'));
+    }
     public function index(Request $request){
           $uri = $request->path();
 
@@ -1087,7 +1137,7 @@ class AdminController extends Controller
            'seen' => 0
        ])->count();
 
-        $users = User::all();
+        $users = User::orderBy("name")->paginate(5);
 
         return view ('admin.user',compact('users','adminmessage_count','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
     }
@@ -1287,7 +1337,7 @@ function itexmo($number,$message,$apicode,$passwd){
       $uri = request()->segment(2);
 
     $user = $user_email;
-    $receipts = DB::table('receipts')->where('customer_id',$user_id)->orderby('created_at')->get();
+    $receipts = DB::table('receipts')->where('customer_id',$user_id)->orderby('created_at')->paginate(5);
     $admin_id = auth::user()->id;
         $adminmessage_count = DB::table('messages')->where([
            'to_id' => $admin_id,
@@ -1383,7 +1433,8 @@ function itexmo($number,$message,$apicode,$passwd){
      $amount_paid = $request->input('amount_paid');
     User::where('id',$user_id)->update(['amount_paid' => $amount_paid]);
     
-    return $pdf->download($date.'_'.$user.'receipt.pdf');
+/*     return $pdf->stream($date.'_'.$user.'receipt.pdf', array("Attachment" => false));
+ */    return $pdf->download($date.'_'.$user.'receipt.pdf');
      
        //return view('receipt',compact('filtered_pendingorders','total_filtered_pendingorders','user'));
 
@@ -2253,5 +2304,51 @@ public function update_proof(Request $request, $id){
  ]);
     return back();
 }
+
+
+public function viewReceipt(Request $request,$id,$email){
+
+    $user =  DB::table('receiver_details')->where('id',$id)
+           ->get();
+
+    $total= Order::where([
+        'order_id' => $id,
+        'status'=> 'Received',
+        'email'=> $email,  
+        ])->sum('menu_price');
+
+        $order_history = ReceiverDetails::where([ 
+            'fromemail'=> $email,  
+            'id' => $id,
+            ])->get();
+        
+        
+         $filtered_receivedorders = Order::where([
+             
+                'email'=> $email,
+                'status'=> 'Received'
+            ])->get();
+    $pdf = PDF::loadview('vieworderdetails',[
+        'details' => $user,
+        'total' => $total,
+        'order_history' => $order_history,
+        'filtered_receivedorders' => $filtered_receivedorders,
+        ]);
+   
+    $path = public_path('receipts');
+    $receipt_name = $id.'detailed_receipt.pdf'; 
+
+    /* DB::table('receipts')->insert(
+        ['customer_id' => $user_id, 
+        'receipt_name' => $receipt_name,
+        'created_at' => $date
+        ]
+    );  */
+
+    
+    return $pdf->stream($id.'detailed_receipt.pdf', array("Attachment" => false));;
+     
+
+   }
 
 }

@@ -22,7 +22,7 @@
               
     <!-- SIDE CART -->
         @if(Auth::user()->Order_Status == 'Ordering')
-                 <div class="cart pr-2">
+                 <div class=" d-sm-none d-lg-flex cart pr-2 mt-lg-5">
                    <div class="cart-container shadow ">
                        <div class="w-100 d-flex justify-content-center align-items-center cart-text pt-2">
                            <h5 class="font-weight-bold">Food Cart</h5>
@@ -53,11 +53,35 @@
                 </div>
             @endif
     <!-- SIDE CART END-->    
+                            <div class="search w-100 mx-auto ">
+                                <form action="/search" method="get" class="container">
+                                    <div class="d-flex w-100">
+                                        <input type="search" name="search" class="form-control" placeholder="Search Menu ...">
+                                        <span><button type="submit" class="btn btn-common ">Search</button></span>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class=" container mx-auto">
+                            @if($menus_count > 0) 
+								
+                            </div>
+                            <div class="createorder_mobile text-center py-2">
+                                    @if(Auth::user()->Order_Status == 'None' && $menus_count > 0)
+										<div class="p-2 ">
+											<h3>
+											<a class="nav-link btn btn-common w-75 " href="{{url('/receiver_page')}}"  role="tab">Create Order</a>
+											</h3>
+										</div>
+                                    @elseif(auth::user()->Order_Status == 'Pending' || auth::user()->Order_Status == 'Approved' || auth::user()->Order_Status == 'Processed' || auth::user()->Order_Status == 'On-Delivery')
+                                        <div class="p-2 pr-6">
+											<h3>
+											<a class="btn btn-common w-75" href="{{url('/myorder')}}"  role="tab">Track Order</a>
+											</h3>
+										</div>
+									@endif
+                                </div>
                 <div class="container menu-container">
-                
-                    <div class="row">
-                       
-                        <div class="col-lg-12">
+                        <div class="w-100 ">
                            
                             @if(session('receiverForm'))
                                 <div class="alert alert-success text-center w-50 m-auto" role="alert">
@@ -69,20 +93,15 @@
                                 <h5>{{Session::get('rating')}}</h5>
                             </div>
                             @endif
-                            <div class="w-100 d-flex justify-content-center py-4">
-                                <form action="/search" method="get" class="w-75">
-                                    <div class="d-flex w-100">
-                                        <input type="search" name="search" class="form-control" placeholder="Search Menu ...">
-                                        <span><button type="submit" class="btn btn-common ">Search</button></span>
-                                    </div>
-                                </form>
-                            </div>
-							<div class="d-flex flex-row justify-content-center mb-1 pt-1">
-								@if($menus_count > 0) 
-									@if(Auth::user()->Order_Status == 'None' && $menus_count > 0)
-										<div class="p-2">
+                          
+							<div class="w-100 ">
+                              
+                                <div class=" d-flex py-3 w-100 mx-auto ">
+                                   <div class="create_orderdesktop">
+                                   @if(Auth::user()->Order_Status == 'None' && $menus_count > 0)
+										<div class="p-2 ">
 											<h3>
-											<a class="nav-link btn btn-common " href="{{url('/receiver_page')}}"  role="tab">Create Order</a>
+											<a class="nav-link btn btn-common w-100 " href="{{url('/receiver_page')}}"  role="tab">Create Order</a>
 											</h3>
 										</div>
                                     @elseif(auth::user()->Order_Status == 'Pending' || auth::user()->Order_Status == 'Approved' || auth::user()->Order_Status == 'Processed' || auth::user()->Order_Status == 'On-Delivery')
@@ -92,7 +111,8 @@
 											</h3>
 										</div>
 									@endif
-									<div class="p-2">
+                                   </div>
+                                    <div class="p-2">
 										<h3>
                                         @if($uri == 'home')
 										<a class="nav-link border-bottom border-dark" href="{{url('/home')}}" role="tab">All</a>
@@ -113,6 +133,7 @@
 											</h3>
 										</div>
 									@endforeach
+                                </div>
                                 @else
                                     <div>
                                         <p class="display-4">No Result</p>
@@ -120,24 +141,32 @@
 								@endif
 							</div>
                         </div>
-                    </div>
-                    <div class="tz-gallery container ">
-                                  
+                
+                  
+                </div>
 
-                                    <div class="row mb-5">
+                @if(Auth::user()->Order_Status == 'Ordering')
+                <div class="menu_container">
+                @else
+                <div class="menu_container mx-auto">
+                @endif
+              
                                         @foreach($menus as $menu)
-                                      
-                                                    <div class=" col-sm-12 col-md-4 col-lg-4 mb-5 h-25 pb-3"> 
-                                                        <div class="lightbox h-75">
-                                                            <img class="img-fluid h-100" src="{{asset('images/'.$menu->image)}}" alt="">
+                                                    <div class="container col-sm-12 col-md-12 mb-5 pb-3 "> 
+                                                       <div class="w-100">
+                                                        <div class="menu_image_container">
+                                                            <img class="img-fluid" src="{{asset('images/'.$menu->image)}}" alt="">
                                                         </div>
-                                                        <strong><p>{{$menu->food_name}}</p></strong>
-                                                        <p class="card-text">Description: {{$menu->description}}</p>
-                                                        <p class="card-text"> <strong>Price: P{{$menu->price}}</strong></p>
-                                                        <form action="{{url('/order')}}" method = "post">
+                                                        <div class="w-100 py-3">
+                                                            <strong><p class="h2">{{$menu->food_name}}</p></strong>
+                                                            <p class="card-text py-2">Description: {{$menu->description}} Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora officiis amet quis dolor consequuntur, vitae eligendi facere animi nulla ratione.</p>
+                                                            <p class="card-text h4"> <strong>Price: P{{$menu->price}}</strong></p>
+                                                        </div>
+                                                        <div class=" h-25">
+                                                        <form action="{{url('/order')}}" method = "post" class="h-100">
                                                                 @csrf
-                                                
-                                                            @foreach($users as $user)
+                                                                <div class="d-none">
+                                                                @foreach($users as $user)
                                                                 @if($user->email === Auth::user()->email)
                                                                 <input type="hidden" value="{{$user->id}}" name = "user_id"><br>
                                                                 @endif
@@ -154,26 +183,27 @@
                                                                 <input type="hidden" value = "{{$menu->image}}" name = "menu_image">
                                                                 <input type="hidden" value="{{$new_transac}}" name = "order_id">
                                                                 <input type="hidden" value="{{$menu->id}}" name = "menu_id">
-                                                                
-                                                             
+                                                                </div>
                                                                 @if(Auth::user()->Order_Status == 'Ordering')
-                                                                            <input type="hidden" class="form-control w-27" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
+                                                                            <input type="hidden" class="form-control d-none" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
                                                                             <input type="submit" value = "Add to Food Cart" class="btn addToCartBtn" id="AddtoCart" onclick="addtoCart()">
                                                                   
                                                                 @endif
                                                          
 
                                                             </form>
+                                                        </div>
+                                                       </div>
                                                     </div>
                                         @endforeach
-                                       
-                                        </div> 
-                                    <div class="w-100 d-flex justify-content-center">
-                                            {{ $menus->links() }}
-                                    </div>
-                       
-                    </div>
-                </div>
+                        </div>
+                        <div class="container">
+                                   
+                                   <div class="w-100 d-flex justify-content-center">
+                                           {{ $menus->links() }}
+                                   </div>
+                      
+                   </div>
             </div>
             <!-- End Gallery -->
 

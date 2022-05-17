@@ -67,6 +67,7 @@ Route::get('/admin/customer-cancelled-order/{id}', 'AdminController@filtered_can
 Route::get('/admin/received-order/{id}/{email}', 'AdminController@filtered_receivedorders');
 Route::get('/view/summary-orders/{id}/{email}', 'AdminController@view_summary');
 Route::post('/receipt/pdf/{email}/{id}', 'AdminController@generateReceipt');
+Route::get('/view-receipt/pdf/{id}/{email}', 'AdminController@viewReceipt');
 Route::post('/order-history/pdf/{email}', 'AdminController@generateOrderHistory');
 Route::post('/user-list/pdf', 'AdminController@generateUserList');
 Route::post('/user-details/pdf/{id}', 'AdminController@generateUserDetails');
@@ -178,3 +179,5 @@ Route::post('/edit-accountdetails', 'AccountController@edit_accountdetails');
 
 Route::post('/insert-proof/{id}', 'AdminController@proof');
 Route::post('/update-proof/{id}', 'AdminController@update_proof');
+
+Route::get('/admin/reports', 'AdminController@reports');

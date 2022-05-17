@@ -40,6 +40,9 @@
                         <th>
                          Contact Number
                         </th>
+                        <th>
+                         Delivery Date & Time
+                        </th>
                       </thead>
                       <tbody>
                         <tr>
@@ -50,6 +53,8 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
+                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
+
                         </tr>
                        
                       </tbody>

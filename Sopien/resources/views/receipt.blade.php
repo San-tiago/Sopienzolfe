@@ -40,25 +40,24 @@ table td {
     BODY & CONTAINER
 ------------------------------------- */
 body {
-    background-color: #f6f6f6;
+    background-color: white;
 }
 
 .body-wrap {
-    background-color: #f6f6f6;
+    background-color: white;
     width: 100%;
 }
 
 .container {
     display: block !important;
-    max-width: 600px !important;
+    width: 100%;
     margin: 0 auto !important;
     /* makes it centered */
     clear: both !important;
 }
 
 .content {
-    max-width: 600px;
-    margin: 0 auto;
+    width:100%;
     display: block;
     padding: 20px;
 }
@@ -68,7 +67,7 @@ body {
 ------------------------------------- */
 .main {
     background: #fff;
-    border: 1px solid #e9e9e9;
+/*     border: 1px solid #e9e9e9; */
     border-radius: 3px;
 }
 
@@ -219,7 +218,7 @@ a {
     Styles for the billing table
 ------------------------------------- */
 .invoice {
-    margin: 40px auto;
+    margin: 0px auto;
     text-align: left;
     width: 80%;
 }
@@ -237,7 +236,31 @@ a {
     border-bottom: 2px solid #333;
     font-weight: 700;
 }
-
+.Logo{
+   
+    width: 170px;
+    height: 150px;
+    object-fit: cover;
+}
+.info{
+    padding-top: 90px;
+    padding-left: 100px;
+    padding-left: 100px;
+}
+.info img{
+margin: 0px;
+}
+.info p{
+    margin: 0 0 0 10px;
+}
+.info span{
+    font-weight: bold;
+}
+.title{
+    margin-top: 30px;
+    width: 100%;
+  text-align: center;
+}
 /* -------------------------------------
     RESPONSIVE AND MOBILE FRIENDLY STYLES
 ------------------------------------- */
@@ -274,6 +297,18 @@ a {
     </style>
 </head>
 <body>
+
+<div class="info">
+    <img src="{{public_path('images/sopien.jpg')}}" alt="Sopien Logo" class="Logo">
+    <div>
+    <p> <span> Addess: </span> Silang Cavite</p>
+<p> <span>Contact Number : </span> 0966 591 3386
+</p>
+    </div>
+</div>
+<div class="title">
+    <h2>Order Receipt</h2>
+</div>
 <table class="body-wrap">
         <tbody><tr>
             <td></td>
@@ -283,15 +318,16 @@ a {
                         <tbody><tr>
                             <td class="content-wrap aligncenter">
                                 <table width="100%" cellpadding="0" cellspacing="0">
-                                    <tbody><tr>
-                                        <td class="content-block">
-                                            <h2>Sopienzolfe</h2>
+                                    <tbody>
+                                    <tr width="200">
+                                        <td class="">
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="content-block">
                                             <table class="invoice">
-                                                <tbody><tr>
+                                                <tbody>
+                                                <tr>
                                                     <td>
                                                         From: {{$user}}<br>
                                                     @foreach($details as $detail)
@@ -303,7 +339,7 @@ a {
                                                         Payment Type: {{$detail->payment_type}}
                                                     @endforeach
                                                     <br>
-                                                        Created at: {{$date}}</td>
+                                                        Delivery Date: {{date('m/d/Y h:i a', strtotime($detail->delivery_date))}}</td>
                                                 </tr>
                                                 <tr>
                                                     <td>

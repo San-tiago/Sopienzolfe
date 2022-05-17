@@ -80,7 +80,16 @@
 											<div class="help-block with-errors"><span style="color: red">@error('receivercontactnumber'){{$message}}@enderror</span></div>
 										</div> 
 									</div>
-									
+									<div class="col-md-12">
+                  <label class="text-secondary">DELIVERY DATE & TIME</label>
+										<div class="form-group">
+										<input type="datetime-local" 
+                  name="delivery_date" class="form-control" required>
+											<div class="help-block with-errors"><span style="color: red">@error('receivercontactnumber'){{$message}}@enderror</span></div>
+										</div> 
+										<div  style="color: red">Reminder: Preferred delivery date must be atleast 2 days prior.</div>
+									</div>
+								
 								</div>
 								<div class="col-md-12">
 									<div class="submit-button text-center">
@@ -98,5 +107,10 @@
 	</div>
 	<!-- End Reservation -->
 
-
+	<script>
+     var today = new Date();
+    var deliver = today.setDate(today.getDate()+ 3);
+    deliver = new Date(deliver).toISOString().slice(0, 16);
+    document.getElementsByName("delivery_date")[0].min = deliver;
+   </script>
 @endsection
