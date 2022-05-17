@@ -39,6 +39,9 @@
                         <th>
                          Contact Number
                         </th>
+                        <th>
+                         Delivery Date
+                        </th>
                       </thead>
                       <tbody>
                         <tr>
@@ -50,6 +53,7 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
+                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
                         </tr>
                        
                       </tbody>
@@ -112,7 +116,7 @@
 <div>
 
 <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
-  Approve Order
+  Accept Order
 </button>
 
 <!-- Modal -->
@@ -120,51 +124,19 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Approve Order</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Accept Order</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
-      <form action="{{url('/admin/approving-order/'.$filtered_pendingorder->order_id.'/'.$filtered_pendingorder->email)}}" method="post">
-          @csrf
-             <div style='display:none;' id='partial'>
-                <div class="form-group">  
-                  <label for="exampleFormControlTextarea1">Note</label>
-                  <textarea class="form-control" id="exampleFormControlTextarea1" name="note" rows="3" id="num1" placeholder="Type here ..."></textarea>
-                </div>
-            </div>
-                <a href="">
-                    <button type="submit" class="btn btn-primary " id="approveButton">Confirm</button>
-                </a>
-        </form>
-      <form action="{{url('/receipt/pdf/'.$filtered_pendingorder->email.'/'.$filtered_pendingorder->user_id)}}" method="post">
-        @csrf
-              
-              <div class="form-group" id="payment">
-                  Amount Paid: 
-                  <select class="form-control" id="purpose" name="amount_paid">
-              
-                    <option class="dropdown-item" value="Full">Full</option>
-                    <option class="dropdown-item" value="Partial">Partial</option>
-                </select>
-                </div>
-                            
-               
-                   
-               
-              
-
-                <p id="text">Receipt generated, click Approve Button</p>
-
-        </div>
-            <div class="modal-footer">
-             <!--  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button> -->
-              <input type="submit" id = "generateButton" class="btn btn-outline-primary" value = "Generate Receipt" onclick="generate()">
-        </form>
-
-
-
+        Are you sure do you want to accept this order?
+      </div>
+      <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#downloadModal">
+          Confirm
+      </button>
       </div>
     </div>
   </div>
@@ -237,13 +209,54 @@
 
 
 
+
+
+
+<!-- Button trigger modal -->
+
+
+<!--Confirm Modal Modal -->
+<div class="modal fade" id="downloadModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Order Receipt</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        Do you want to download the receipt?
+      </div>
+      <div class="modal-footer">
+      <form action="{{url('/admin/approving-order/'.$filtered_pendingorder->order_id.'/'.$filtered_pendingorder->email)}}" method="post">
+          @csrf
+            
+                <a href="">
+                    <button type="submit" class="btn btn-primary " id="approveButton">No</button>
+                </a>
+        </form>
+      <form action="{{url('/receipt/pdf/'.$filtered_pendingorder->email.'/'.$filtered_pendingorder->user_id)}}" method="post">
+        @csrf
+            
+               
+    
+       
+              
+             <!--  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button> -->
+              <input type="submit" id = "generateButton" class="btn btn-outline-primary" value = "Yes" onclick="generate()">
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
-let approveButton = document.getElementById("approveButton");
+/* let approveButton = document.getElementById("approveButton");
 let generateButton = document.getElementById("generateButton");
 let payment = document.getElementById("payment");
 let text = document.getElementById("text");
 approveButton.style.display = "none";
-text.style.display = "none";
+text.style.display = "none"; */
 
   function generate(){
     approveButton.style.display = "block";
