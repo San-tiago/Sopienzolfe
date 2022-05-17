@@ -63,9 +63,7 @@
                         @endforeach
                       </tbody>
                     </table>
-                    @if(count($users) >= 5)
-                    {{ $users->links() }}
-                    @endif
+                  
                   </div>
                 </div>
               </div>

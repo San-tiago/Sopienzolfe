@@ -126,9 +126,9 @@
                         </div>  
         </div>
     </div>
-    <div class="gallery-box order-status">
+    <div class="gallery-box status-container">
                
-		<div class="container">
+		<div class="container w-100 ">
 			<div class="row">
 				<div class="col-lg-12">
 					<div class="heading-title text-center">
@@ -137,12 +137,12 @@
 					</div>
 				</div>
 			</div>
-			<div class="container">
-        <div class="d-flex  d-flex justify-content-center table-bordered d-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap w-100">
-         <div class="w-25">
+			<div class="container w-100">
+        <div class="table-bordered d-lg-flex justify-content-around shadow-sm p-3 mb-3 bg-white rounded flex-nowrap w-100">
+         <div class="status">
             @if(Auth::user()->Order_Status == 'Pending' || Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
             <div class="d-flex justify-content-center">
-                    <div>
+                    <div class="">
                         <div class="d-flex justify-content-center py-2 ">
                             <i class="fas fa-check-circle text-success fa-2x" style="width: 500px height: 500px" ></i>
                         </div>
@@ -159,7 +159,7 @@
                 <button style="cursor:none;" class="btn btn-secondary">Pending</button>
             @endif
         </div>
-        <div class="w-25">
+        <div class="status">
             @if(Auth::user()->Order_Status == 'Approve' || Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
             <div class="d-flex justify-content-center">
                     <div>
@@ -192,7 +192,7 @@
                 </div>
             @endif
          </div>
-        <div class="w-25">
+        <div class="status">
             @if(Auth::user()->Order_Status == 'Processed' || Auth::user()->Order_Status == 'On Delivery' )
                 <div class="d-flex justify-content-center">
                         <div>
@@ -225,7 +225,7 @@
                     </div>
             @endif
         </div>
-        <div class="w-25">
+        <div class="status">
             @if(Auth::user()->Order_Status == 'On Delivery' )
             <div class="d-flex justify-content-center">
                         <div>
@@ -310,7 +310,7 @@
                             <a class="lightbox">
                                 <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images">
                             </a>
-                            <strong><p>{{$order->menu_name}}</p></strong>
+                            <strong><p class="h3">{{$order->menu_name}}</p></strong>
                             <p class="card-text">Qty: {{$order->quantity}}</p>
                             <p class="card-text"> <strong>Sub Total: P {{$order->menu_price}}</strong></p>
                         </div>

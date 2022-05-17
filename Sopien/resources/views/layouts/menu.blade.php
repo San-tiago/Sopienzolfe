@@ -110,7 +110,7 @@
             }
             
             .order-status{
-                padding-right: 20rem;
+                
             }
             .orderstatus-container{
                 z-index: 2;
@@ -122,7 +122,13 @@
                 height: 34rem;
                 margin-top: 4rem;
                 
-            }food
+            }
+            .status{
+                width: 100%;
+            }
+            .cart{
+                display:none;
+            }
             .orderstatus-container h5{
             font-size: 1.3rem;
             color:white;
@@ -136,8 +142,17 @@
             .create_orderdesktop{
                 display:none;
             }
+           
 @media (min-width:1025px) { 
-
+    .status-container{
+                padding-right: 20rem;
+            }
+    .status{
+                width: 25%;
+            }
+    .cart{
+                display:flex;
+            }
     .menu_container { 
         width: 70% !important;
         display:grid;

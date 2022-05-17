@@ -74,7 +74,7 @@ class AdminController extends Controller
            $received_orders = Order::where([
             'status' => 'Received'
             ])->orderBy('email')->get();
-            $userlist = User::orderBy("name")->paginate(5);
+            $userlist = User::orderBy("name")->paginate(10);
         return view('admin.reports',compact('users','userlist','received_orders','receipts','adminmessage_count','approved_count','pending_count','inprocess_count','Ondelivery_count','received_count','uri'));
     }
     public function index(Request $request){

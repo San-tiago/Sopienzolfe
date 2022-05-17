@@ -159,7 +159,7 @@
                                                         </div>
                                                         <div class="w-100 py-3">
                                                             <strong><p class="h2">{{$menu->food_name}}</p></strong>
-                                                            <p class="card-text py-2">Description: {{$menu->description}} Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora officiis amet quis dolor consequuntur, vitae eligendi facere animi nulla ratione.</p>
+                                                            <p class="card-text py-2">Description: {{$menu->description}}</p>
                                                             <p class="card-text h4"> <strong>Price: P{{$menu->price}}</strong></p>
                                                         </div>
                                                         <div class=" h-25">
