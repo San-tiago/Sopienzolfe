@@ -76,9 +76,7 @@
                         <th>
                           Category
                         </th>
-                        <th>
-                          Description
-                        </th>
+                     
                         <th>
                         Quantity
                         </th>
@@ -92,7 +90,6 @@
                         <tr>
                             <td>{{$filtered_pendingorder->menu_name}}</td>
                             <td >{{$filtered_pendingorder->menu_category}}</td>
-                            <td>{{$filtered_pendingorder->menu_description}}</td>
                             <td>{{$filtered_pendingorder->quantity}}</td>
                             <td>P{{$filtered_pendingorder->menu_price}}</td>  
                         </tr>

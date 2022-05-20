@@ -61,7 +61,7 @@
 						<li class="nav-item active"><a class="nav-link" href="{{ url('/') }}">Home</a></li>
 						@else
 						<li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Home</a></li>
-						@endif
+						@endif	
 <!-- 						<li class="nav-item"><a class="nav-link" href="{{ url('/about') }}">About</a></li>
  -->						@if($uri == 'login')
 						<li class="nav-item active"><a class="nav-link" href="{{ route('login') }}">Log-In</a></li>
@@ -133,60 +133,14 @@
 	<!-- End slides -->    
 
 
-    	<!-- Start About -->
-	<div class="about-section-box">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-6 col-md-6 col-sm-12 text-center">
-					<div class="inner-column">
-						<h1>Welcome To <span>Sopienzolfe</span></h1>
-						
-					
-					</div>
-				</div>
-				<div class="col-lg-6 col-md-6 col-sm-12">
-					<img src="{{asset('images/about-img.jpg')}}" alt="" class="img-fluid">
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- End About -->
-
-
-
-    <!-- Start QT -->
-	<div class="qt-box qt-background">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 ml-auto mr-auto text-center">
-					<p class="lead ">
-					</p>
-					<span class="lead"></span>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- End QT -->
-
-
-<!-- Start All Pages -->
-<div class="all-page-title page-breadcrumb">
-		<div class="container text-center">
-			<div class="row">
-				<div class="col-lg-12">
-				<h1 class="display-1">Menu</h1>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- End All Pages -->
+    
     <!-- Start Menu -->
 	<div class="menu-box">
 		<div class="container">
 			<div class="row">
 				<div class="col-lg-12">
 					<div class="heading-title text-center">
-						<h2></h2>
+						<h2 style="font-size: 3rem;"> Menu</h2>
 					</div>
 				</div>
 			</div>
@@ -207,9 +161,9 @@
 							<div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
 								<div class="row">
 								@foreach($menus as $menu)
-									<div class="col-lg-4 col-md-6 special-grid drinks w-100 h-100">
+									<div class="col-lg-4 col-md-6 special-grid drinks w-100" style="height: 400px;">
 										<div class="gallery-single fix w-100 h-75">
-											<img src="{{asset('images/'.$menu->image)}}" class="img-fluid w-100 h-100" alt="Image">
+											<img src="{{asset('images/'.$menu->image)}}" class="img-fluid" style="object-fit: cover; height: 100%; width: 100%;" alt="Image">
 											<div class="why-text">
 												<h4>{{$menu->food_name}}</h4>
 												<p>{{$menu->description}}.</p>
@@ -238,25 +192,25 @@
 			<div class="row">
 				<div class="col-lg-12">
 					<div class="heading-title text-center">
-						<h2>Gallery</h2>
+						<h2 style="font-size: 3rem;">Gallery</h2>
 					</div>
 				</div>
 			</div>
 			<div class="tz-gallery">
 				<div class="row">
-					<div class="col-sm-12 col-md-4 col-lg-4"> 
-						<a class="lightbox" href="images/gallery-img-01.jpg">
-							<img class="img-fluid" src="images/gallery-img-01.jpg" alt="Gallery Images">
+					<div class="col-sm-12 col-md-4 col-lg-4 h-100 w-100"> 
+						<a class="lightbox  h-100 w-100" href="images/gallery-img-01.jpg">
+							<img class="img-fluid" style="object-fit: cover; height: 100%; width: 100%;" src="images/gallery-img-01.jpg" alt="Gallery Images">
 						</a>
 					</div>
-					<div class="col-sm-6 col-md-4 col-lg-4">
+					<div class="col-sm-6 col-md-4 col-lg-4" >
 						<a class="lightbox" href="images/gallery-img-02.jpg">
-							<img class="img-fluid" src="images/gallery-img-02.jpg" alt="Gallery Images">
+							<img class="img-fluid" style="object-fit: cover; height: 100%; width: 100%;" src="images/gallery-img-02.jpg" alt="Gallery Images">
 						</a>
 					</div>
-					<div class="col-sm-6 col-md-4 col-lg-4">
+					<div class="col-sm-6 col-md-4 col-lg-4" >
 						<a class="lightbox" href="images/gallery-img-03.jpg">
-							<img class="img-fluid" src="images/gallery-img-03.jpg" alt="Gallery Images">
+							<img style="object-fit: cover; height: 100%; width: 100%;" src="images/gallery-img-03.jpg" alt="Gallery Images">
 						</a>
 					</div>
 					<div class="col-sm-12 col-md-4 col-lg-4">

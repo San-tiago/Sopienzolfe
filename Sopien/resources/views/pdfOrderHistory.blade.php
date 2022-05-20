@@ -382,5 +382,10 @@ tr:nth-child(even) {
     </tr>
     </table>
 @endforeach
+
+<hr class="mt-3">
+<div class="d-flex justify-content-center w-100">
+<h4 style="text-align:center">Nothing follows</h4>
+</div>
 </body>
 </html>
