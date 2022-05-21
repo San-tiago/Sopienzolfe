@@ -10,11 +10,16 @@
         <div>
         <a href="/admin/reports"><button class="btn btn-outline-secondary">Back</button></a>
            @if(count($order_history) > 0)
-           <div>
+           <div class="d-flex">
             <form action="{{url('/order-history/pdf/'.$email)}}" method="post">
                 @csrf
                 
                 <button  class="btn btn-outline-primary" type="submit">Generate Order History</button>
+            </form>
+            <form action="{{url('/view-order-history/pdf/'.$email)}}" method="post">
+                @csrf
+                
+                <button  class="btn btn-outline-primary" type="submit">View Report History</button>
             </form>
             </div>
            @endif

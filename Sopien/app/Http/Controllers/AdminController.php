@@ -687,7 +687,7 @@ class AdminController extends Controller
        $approved_orders = Order::where([
             'status' => 'Approved'
             ])->get();
-        return view('admin.approve_orders',compact('orders','adminmessage_count','users','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
+        return view('admin.approve_orders',compact('orders','adminmessage_count','approved_orders','users','pending_count','approved_count','inprocess_count','Ondelivery_count','received_count','uri'));
     }
     public function pendingorders(Request $request){
         //  $orders = User::find(1)->orders;
@@ -1440,6 +1440,63 @@ function itexmo($number,$message,$apicode,$passwd){
 
    }
 
+
+   public function viewPendingReceipt(Request $request,$email,$id){
+    $user = $email;
+    $user_id = $id;
+    $date = Carbon::now()->format('d-m-Y');
+    $details =  DB::table('receiver_details')->where([
+            ['transac_status','=','0'],
+            ['fromemail','=', $email]
+           ])->orderBy('created_at', 'desc')
+           ->limit(1)->get();
+/*      $details = DB::table('receiver_details')->where('fromemail',$email)->max('id')->get();
+ */     $filtered_pendingorders = Order::where([
+        'email'=> $email,
+        'status'=> 'Pending'
+        ])->get();
+    $total_filtered_pendingorders = Order::where([
+        'email'=> $email,
+        'status'=> 'Pending'
+        ])->sum('menu_price');
+
+    $pdf = PDF::loadview('receipt',[
+        'user' => $user,
+        'filtered_pendingorders' => $filtered_pendingorders,
+        'total_filtered_pendingorders' => $total_filtered_pendingorders,
+        'details' => $details,
+        'date' => $date
+        ]);
+   
+    $path = public_path('receipts');
+    $receipt_name = $date.'_'.$user.'receipt.pdf'; 
+
+    /* DB::table('receipts')->insert(
+        ['customer_id' => $user_id, 
+        'receipt_name' => $receipt_name,
+        'created_at' => $date
+        ]
+    );  */
+
+
+
+    
+     Receipt::firstOrCreate([
+        'customer_id' => $user_id, 
+        'receipt_name' => $receipt_name,
+        
+    ]); 
+
+    $pdf->save($path.'/'.$receipt_name);
+     $amount_paid = $request->input('amount_paid');
+    User::where('id',$user_id)->update(['amount_paid' => $amount_paid]);
+    
+    return $pdf->stream($date.'_'.$user.'receipt.pdf', array("Attachment" => false));
+     
+       //return view('receipt',compact('filtered_pendingorders','total_filtered_pendingorders','user'));
+
+   }
+
    public function generateOrderHistory($email){
     $order_history = ReceiverDetails::where([   
        'fromemail' => $email,
@@ -1480,6 +1537,47 @@ function itexmo($number,$message,$apicode,$passwd){
 /*         $pdf->save($path.'/'.$orderhistory_name); */
        return $pdf->download($email.'_OH.pdf');
   }
+   public function viewOrderHistory($email){
+    $order_history = ReceiverDetails::where([   
+       'fromemail' => $email,
+       'transac_status' => 2
+       ])->get();
+   
+   
+    $filtered_receivedorders = Order::where([
+           'email'=> $email,
+           'status'=> 'Received'
+       ])->get();
+   $ho = null;
+   $total =Order::where([
+    'order_id' => $email,
+    'status'=> 'Received'
+    ])->sum('menu_price');
+ /*   foreach($order_history as $order){
+       $ho = Order::where([
+           'order_id' => $order->id,
+           'status'=> 'Received'
+           ])->get();
+       $total = Order::where([
+               'order_id' => $order->id,
+               'status'=> 'Received'
+               ])->sum('menu_price');
+   } */
+
+       $pdf = PDF::loadview('pdfOrderHistory',[
+           'order_history' => $order_history,
+           'filtered_receivedorders' => $filtered_receivedorders,
+           'email' => $email,
+           'ho' => $ho,
+           'total' => $total
+           ]);
+       $path = public_path('orderhistories');
+       $orderhistory_name = $email.'_OH.pdf'; 
+
+/*         $pdf->save($path.'/'.$orderhistory_name); */
+return $pdf->stream($email.'_OH.pdf', array("Attachment" => false));
+
+  }
    public function generateUserList(){
       $users = User::where([
         'is_admin' => 0,
@@ -1495,6 +1593,23 @@ function itexmo($number,$message,$apicode,$passwd){
   
 /*         $pdf->save($path.'/'.$orderhistory_name); */
         return $pdf->download($list.'.pdf');
+   }
+   public function viewUserList(){
+      $users = User::where([
+        'is_admin' => 0,
+        ])->get();
+    
+        $pdf = PDF::loadview('pdfUserList',[
+            'users' => $users,
+        
+            ]);
+
+        $path = public_path('userlist');
+        $list = 'userlist.pdf'; 
+  
+/*         $pdf->save($path.'/'.$orderhistory_name); */
+return $pdf->stream($list.'.pdf', array("Attachment" => false));
+
    }
    public function generateUserDetails($id){
       
@@ -1516,6 +1631,28 @@ function itexmo($number,$message,$apicode,$passwd){
         $name = $detail->lastname .$list;
 
         return $pdf->download($name.'.pdf');
+   }
+   public function viewUserDetails($id){
+      
+      $user = User::where([
+        'id' => $id,
+        ])->get();
+    
+        $pdf = PDF::loadview('pdfUserDetails',[
+            'user' => $user,
+        
+            ]);
+
+        $path = public_path('userlist');
+        $list = '_details.pdf'; 
+        
+        foreach($user as $detail){
+             $detail->lastname;
+        }
+        $name = $detail->lastname .$list;
+
+        return $pdf->stream($name.'.pdf', array("Attachment" => false));
+
    }
    public function userDetails(Request $request, $id){
     $uri = request()->segment(2);

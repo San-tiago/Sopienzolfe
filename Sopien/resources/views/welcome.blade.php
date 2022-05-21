@@ -39,6 +39,32 @@
 	<script src="https://js.pusher.com/7.0/pusher.min.js"></script>
   
     </head>
+	<style>
+		.header{
+			padding-left: 3rem;
+		}
+		.header h1{
+			font-size: 2.5rem;
+		}
+		.header p{
+			font-size: 1rem;
+			line-height: 10px;
+		}
+
+		@media only screen and (min-width: 1000px) {
+			.header{
+			padding-left: 0rem;
+		}
+		.header h1{
+			font-size: 4rem;
+		}
+		.header p{
+			font-size: 1.5rem;
+			line-height: 15px;
+			padding-top: 1rem;
+		}
+		}
+	</style>
     <body>
         <!--  -->
         <!-- Start header -->
@@ -86,10 +112,23 @@
 	<div id="slides" class="cover-slides">
 		<ul class="slides-container">
 			<li class="text-left">
-				<img src="{{asset('images/slider-01.jpg')}}" alt="">
+				<img src="{{asset('images/gallery-img-01.jpg')}}" alt="">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-12">
+						<div class="header col-md-12">
+							<h1 class=""><strong>Welcome To <br> Sopienzolfe</strong></h1>
+							<p class="">Need food for your occasion? No time for cooking? </p>
+							<p class="">We got your back.</p>
+							
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="text-left">
+				<img src="{{asset('images/gallery-img-02.jpg')}}" alt="">
+				<div class="container">
+					<div class="row">
+						<div class="header col-md-12">
 							<h1 class="m-b-20"><strong>Welcome To <br> Sopienzolfe</strong></h1>
 							<p class="m-b-40">Need food for your occasion? No time for cooking? </p>
 							<p class="m-b-40">We got your back.</p>
@@ -99,10 +138,10 @@
 				</div>
 			</li>
 			<li class="text-left">
-				<img src="{{asset('images/slider-02.jpg')}}" alt="">
+				<img src="{{asset('images/gallery-img-03.jpg')}}" alt="">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-12">
+						<div class="header col-md-12">
 							<h1 class="m-b-20"><strong>Welcome To <br> Sopienzolfe</strong></h1>
 							<p class="m-b-40">Need food for your occasion? No time for cooking? </p>
 							<p class="m-b-40">We got your back.</p>
@@ -112,10 +151,23 @@
 				</div>
 			</li>
 			<li class="text-left">
-				<img src="{{asset('images/slider-03.jpg')}}" alt="">
+				<img src="{{asset('images/gallery-img-04.jpg')}}" alt="">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-12">
+						<div class="header col-md-12">
+							<h1 class="m-b-20"><strong>Welcome To <br> Sopienzolfe</strong></h1>
+							<p class="m-b-40">Need food for your occasion? No time for cooking? </p>
+							<p class="m-b-40">We got your back.</p>
+							
+						</div>
+					</div>
+				</div>
+			</li>
+			<li class="text-left">
+				<img src="{{asset('images/gallery-img-05.jpg')}}" alt="">
+				<div class="container">
+					<div class="row">
+						<div class="header col-md-12">
 							<h1 class="m-b-20"><strong>Welcome To <br> Sopienzolfe</strong></h1>
 							<p class="m-b-40">Need food for your occasion? No time for cooking? </p>
 							<p class="m-b-40">We got your back.</p>
@@ -165,8 +217,8 @@
 										<div class="gallery-single fix w-100 h-75">
 											<img src="{{asset('images/'.$menu->image)}}" class="img-fluid" style="object-fit: cover; height: 100%; width: 100%;" alt="Image">
 											<div class="why-text">
-												<h4>{{$menu->food_name}}</h4>
-												<p>{{$menu->description}}.</p>
+												<h4 style="font-size: 1.8rem;">{{$menu->food_name}}</h4>
+												<p style="font-size: 1rem;">{{$menu->description}}.</p>
 												<h5> P {{$menu->price}}</h5>
 												
 											</div>

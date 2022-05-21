@@ -6,12 +6,12 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header card-header-primary">
-                  <h4 class="card-title ">Orders Details</h4>
+                <div class="card-header">
+                  <h4 class=" ">Orders Details</h4>
                 </div>
                 <div class="card-body">
                   <div class="table-responsive">
-                    <table class="table">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           Email
@@ -35,7 +35,10 @@
                          Contact Number
                         </th>
                         <th>
-                         Delivery Date & Time
+                         Delivery Date
+                        </th>
+                        <th>
+                         Delivery Time
                         </th>
                       </thead>
                       <tbody>
@@ -47,7 +50,8 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
-                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('m/d/Y', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('h:i a', strtotime($details['delivery_date']))}}</td>  
                         </tr>
                        
                       </tbody>
@@ -62,7 +66,7 @@
                 
                 <div class="card-body">
                   <div class="table-responsive">
-                    <table class="table">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           Food Name
@@ -70,14 +74,18 @@
                         <th>
                           Category
                         </th>
-                        <th>
-                          Description
-                        </th>
+                    
                         <th>
                         Quantity
                         </th>
                         <th>
                          Sub Total
+                        </th>
+                        <th>
+                        Shipping Fee
+                        </th>
+                        <th>
+                          Total
                         </th>
                         
                       </thead>
@@ -86,17 +94,14 @@
                         <tr>
                             <td>{{$filtered_approveorder->menu_name}}</td>
                             <td >{{$filtered_approveorder->menu_category}}</td>
-                            <td>{{$filtered_approveorder->menu_description}}</td>
                             <td>{{$filtered_approveorder->quantity}}</td>
-                            <td>{{$filtered_approveorder->menu_price}}</td>  
+                            <td>P{{$filtered_approveorder->menu_price}}.00</td>  
+                            <td>P150.00</td>
+                            <td>P {{$total_filtered_approveorders + 150}}.00</td>
+
                         </tr>
                         @endforeach
-                        <tr class="mt-5">
-                          <td>Shipping Fee: P150</td>
-                        </tr>
-                        <tr col-span="5">
-                            <td><h3>Total: P {{$total_filtered_approveorders + 150}}</h3></td>
-                        </tr>
+                     
                        
                       </tbody>
                     
@@ -112,7 +117,7 @@
                    
                     @if($details['start_order_process'])
                     <h3>Estimated Order Process</h3>
-                      <div class="table">
+                      <div class="table text-truncate">
                         <label for="" class="text-secondary">Order Process Start</label>
                         <input 
                         type="datetime-local" 

@@ -40,7 +40,31 @@
 
     </head>
     <style>
-			
+            .drop-message{
+                background-color: #f6993f;
+                color: white;
+                border-radius: 8px;
+                padding: 15px;
+                margin: 1rem 0;
+                animation-name: drop;
+                animation-duration: 0.8s;
+                transition: all .5s ease;
+                
+            }
+            @keyframes drop {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0px);
+                }
+            }
+			.order-items{
+                display: grid;
+            }
             .cart{
                 width: 100%;
                 max-height: 100vh;
@@ -116,7 +140,7 @@
                 z-index: 2;
                 position: fixed;
                 background-color: white;
-                width: 25%;
+                width: 22%;
                 overflow-x: hidden;
                 overflow-y: auto;
                 height: 34rem;
@@ -144,6 +168,16 @@
             }
            
 @media (min-width:1025px) { 
+    body{
+        -moz-transform: scale(0.8, 0.8); /* Moz-browsers */
+    zoom: 0.8; /* Other non-webkit browsers */
+    zoom: 80%; /* Webkit browsers */
+    }
+    .order-items{
+        padding-left: 2rem;
+                grid-template-columns: repeat(3,350px);
+                grid-gap: 2.6rem;
+            }
     .status-container{
                 padding-right: 20rem;
             }

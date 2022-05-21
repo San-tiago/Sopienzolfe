@@ -4,10 +4,14 @@
 <div>
 <h1>User Details</h1>
 @foreach($user as $detail)
-<div>
+<div class="d-flex">
     <form action="{{url('/user-details/pdf/'.$detail->id)}}" method="post">
     @csrf
         <button type="submit" class="btn btn-primary">Generate Details</button>
+    </form>
+    <form action="{{url('/view-user-details/pdf/'.$detail->id)}}" method="post">
+    @csrf
+        <button type="submit" class="btn btn-primary">View Details</button>
     </form>
 </div>
 <div class="w-100 d-flex justify-content-center">

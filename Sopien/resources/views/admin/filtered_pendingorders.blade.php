@@ -8,12 +8,18 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header card-header-primary">
-                  <h4 class="card-title ">Orders Details</h4>
+                <div class="card-header">
+                  <h4 class="text-center text-secondary" style="color">Order Details</h4>
                 </div>
+                @foreach($filtered_pendingorders as $filtered_pendingorder)
+                @endforeach
+                <form action="{{url('/view-pending-receipt/pdf/'.$filtered_pendingorder->email.'/'.$filtered_pendingorder->user_id)}}" method="post" class="pl-4">
+                    @csrf
+                  <button type="submit" class="btn btn-primary ">View Receipt</button>
+                </form>
                 <div class="card-body">
                   <div class="table-responsive">
-                    <table class="table">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           Order Number
@@ -24,7 +30,7 @@
                         <th>
                           Receiver Name
                         </th>
-                        <th>
+                        <th >
                           Payment Type
                         </th>
                         <th>
@@ -42,6 +48,9 @@
                         <th>
                          Delivery Date
                         </th>
+                        <th>
+                         Delivery Time
+                        </th>
                       </thead>
                       <tbody>
                         <tr>
@@ -53,7 +62,8 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
-                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('m/d/Y', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('h:i a', strtotime($details['delivery_date']))}}</td>  
                         </tr>
                        
                       </tbody>
@@ -83,6 +93,8 @@
                         <th>
                          Sub Total
                         </th>
+                     
+                
                         
                       </thead>
                       <tbody>
@@ -90,17 +102,42 @@
                         <tr>
                             <td>{{$filtered_pendingorder->menu_name}}</td>
                             <td >{{$filtered_pendingorder->menu_category}}</td>
-                            <td>{{$filtered_pendingorder->quantity}}</td>
-                            <td>P{{$filtered_pendingorder->menu_price}}</td>  
+                            <td >{{$filtered_pendingorder->quantity}}</td>
+
+                            <td >P{{$filtered_pendingorder->menu_price}}.00</td>  
+                           
                         </tr>
                         @endforeach
-                        <tr class="mt-5">
-                          <td>Shipping Fee: P150</td><q></q>
-                        </tr>
-                        <tr col-span="5">
-                            <td><h3>Total: P {{$total_filtered_pendingorders + 150}}</h3></td>
-                        </tr>
+                      
                        
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-md-12 w-25">
+              <div class="card w-50">
+                
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead class=" text-primary">
+                        <th>
+                          Shipping Fee
+                        </th> 
+                        <th>
+                          Total
+                        </th>
+                        
+                      </thead>
+                      <tbody>
+                        <tr>
+                            <td>P 150.00</td>
+                            <td >P {{$total_filtered_pendingorders + 150}}.00</td>
+                        </tr>
                       </tbody>
                     </table>
                   </div>
@@ -130,7 +167,7 @@
         Are you sure do you want to accept this order?
       </div>
       <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      <button type="button" class="secondaryBtn" data-dismiss="modal">Close</button>
       <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#downloadModal">
           Confirm
       </button>
@@ -155,7 +192,7 @@
  -->        
       <!-- Button trigger modal -->
       
-        <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#cancelOrderModal">
+        <button type="button" class="secondaryBtn" data-toggle="modal" data-target="#cancelOrderModal">
           Decline Order
         </button>
       
@@ -171,23 +208,14 @@
         </button>
       </div>
       <div class="modal-body">
+        Are you sure do you want to decline this order?
       <form action="{{url('/decline-order/'.$filtered_pendingorder->order_id.'/'.$filtered_pendingorder->email)}}" method="post">
         @csrf
-
-        <label for="exampleInputEmail1">Contact Number:</label>
-        <input type="text" class="form-control mb-3" id="exampleInputEmail1"  placeholder="Enter message" name="contactnumber" value="{{$details['receivercontactnumber']}}" readonly>
-        <label for="exampleInputEmail1">Message:</label>
-        <input type="text" class="form-control" id="exampleInputEmail1"  placeholder="Enter message" name="message">
-        @error('message')
-          <span class="invalid-feedback" role="alert">
-          <strong>{{ $message }}</strong>
-          </span>
-        @enderror
       </div>
 
       
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="secondaryBtn" data-dismiss="modal">Close</button>
         <a href="">
           <button type="submit" class="btn btn-primary">Confirm</button>
         </a>
@@ -230,7 +258,7 @@
           @csrf
             
                 <a href="">
-                    <button type="submit" class="btn btn-primary " id="approveButton">No</button>
+                    <button type="submit" class="secondaryBtn " id="approveButton">No</button>
                 </a>
         </form>
       <form action="{{url('/receipt/pdf/'.$filtered_pendingorder->email.'/'.$filtered_pendingorder->user_id)}}" method="post">
@@ -241,7 +269,8 @@
        
               
              <!--  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button> -->
-              <input type="submit" id = "generateButton" class="btn btn-outline-primary" value = "Yes" onclick="generate()">
+              <button type="submit" class="btn btn-primary " onclick="generate()">Yes</button>
+
         </form>
       </div>
     </div>

@@ -131,8 +131,8 @@
 		<div class="container w-100 ">
 			<div class="row">
 				<div class="col-lg-12">
-					<div class="heading-title text-center">
-						<h2>Order Status</h2>
+					<div class="py-4 text-center">
+						<h2 class="h1">Order Status</h1>
 					
 					</div>
 				</div>
@@ -303,16 +303,21 @@
 	<div class="gallery-box">
 		<div class="container">
 			<div class="tz-gallery">
-				<div class="row pl-5">
+				<div class="row ">
     @if(!$orders->isEmpty())
                     @foreach($orders as $order)
-                        <div class="col-sm-12 col-md-3 col-lg-3">
-                            <a class="lightbox">
-                                <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images">
-                            </a>
-                            <strong><p class="h3">{{$order->menu_name}}</p></strong>
-                            <p class="card-text">Qty: {{$order->quantity}}</p>
-                            <p class="card-text"> <strong>Sub Total: P {{$order->menu_price}}</strong></p>
+                        <div class=" col-sm-12 col-md-3 col-lg-4">
+                            <div class="px-2" >
+                                <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images" style=" object-fit: cover !important;
+        object-position:  !important;
+        height:100% !important;
+        width: 100% !important;">
+                            </div>
+                            <div class="w-100 py-2 ">
+                                <strong><p class="h3">{{$order->menu_name}}</p></strong>
+                                <p class="card-text">Qty: {{$order->quantity}}</p>
+                                <p class="card-text"> <strong>Sub Total: P {{$order->menu_price}}</strong></p>
+                                </div>
                         </div>
                     @endforeach
                
@@ -405,7 +410,7 @@
               
 
                     <!-- Modal -->
-                    <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal fade w-   100" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog " role="document">
                         <div class="modal-content w-100">
                         <div class="modal-header">

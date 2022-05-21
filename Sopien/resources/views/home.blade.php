@@ -2,6 +2,7 @@
 @extends('layouts.menu')
 
 @section('content')
+
 @if(Auth::user()->Account_Status == 'Deactivated')
 <div class="w-90 card text-center mb-5 mt-5 pb-5">
   <div class="card-header bg-danger">
@@ -22,7 +23,7 @@
               
     <!-- SIDE CART -->
         @if(Auth::user()->Order_Status == 'Ordering')
-                 <div class=" d-sm-none d-lg-flex cart pr-2 mt-lg-5">
+                 <div class=" d-sm-none d-lg-flex cart pr-2">
                    <div class="cart-container shadow ">
                        <div class="w-100 d-flex justify-content-center align-items-center cart-text pt-2">
                            <h5 class="font-weight-bold">Food Cart</h5>
@@ -33,9 +34,9 @@
                                 <div class="px-1">
                                     <img class="img-fluid w-100 h-100" src="{{asset('images/'.$order->menu_image)}}" alt="">
                                 </div>
-                                <div class="">
-                                    <strong><p>{{$order->menu_name}}</p></strong>
-                                    <p class=""> <strong>Price: P{{$order->menu_price}}</strong></p>      
+                                <div class="py-4">
+                                    <strong><p class="h3">{{$order->menu_name}}</p></strong>
+                                    <p class="h5"> <strong>Price: P{{$order->menu_price}}.00</strong></p>      
                                 </div> 
                         </div>
                         @endforeach
@@ -53,7 +54,8 @@
                 </div>
             @endif
     <!-- SIDE CART END-->    
-                            <div class="search w-100 mx-auto ">
+                          
+                            <div class="search w-100 mx-auto my-3">
                                 <form action="/search" method="get" class="container">
                                     <div class="d-flex w-100">
                                         <input type="search" name="search" class="form-control" placeholder="Search Menu ...">
@@ -61,6 +63,21 @@
                                     </div>
                                 </form>
                             </div>
+                            @if(session('added_cart'))
+                            <div class="drop-message add-to-cart text-center w-50 m-auto my-3 " role="alert">
+                                    <p class="h5">Added to cart successfully!</p>
+                            </div>
+                            @endif
+                            @if(session('receiverForm'))
+                                <div class="drop-message text-center w-50 m-auto my-3" role="alert">
+                                    <p class="h5">{{Session::get('receiverForm')}}</p>
+                                </div>
+                            @endif
+                            @if(session('rating'))
+                            <div class="drop-message text-center w-50 m-auto my-3" role="alert">
+                                    <p class="h5">{{Session::get('rating')}}</p>
+                                </div>
+                            @endif
                             <div class=" container mx-auto">
                             @if($menus_count > 0) 
 								
@@ -82,18 +99,7 @@
                                 </div>
                 <div class="container menu-container">
                         <div class="w-100 ">
-                           
-                            @if(session('receiverForm'))
-                                <div class="alert alert-success text-center w-50 m-auto" role="alert">
-                                 {{Session::get('receiverForm')}}
-                                </div>
-                            @endif
-                            @if(session('rating'))
-                            <div class="d-flex justify-content-center alert alert-success" role="alert">
-                                <h5>{{Session::get('rating')}}</h5>
-                            </div>
-                            @endif
-                          
+                              
 							<div class="w-100 ">
                               
                                 <div class=" d-flex py-3 w-100 mx-auto ">
@@ -160,7 +166,7 @@
                                                         <div class="w-100 py-3">
                                                             <strong><p class="h2">{{$menu->food_name}}</p></strong>
                                                             <p class="card-text py-2">Description: {{$menu->description}}</p>
-                                                            <p class="card-text h4"> <strong>Price: P{{$menu->price}}</strong></p>
+                                                            <p class="card-text h4"> <strong>Price: P{{$menu->price}}.00</strong></p>
                                                         </div>
                                                         <div class=" h-25">
                                                         <form action="{{url('/order')}}" method = "post" class="h-100">
@@ -186,7 +192,7 @@
                                                                 </div>
                                                                 @if(Auth::user()->Order_Status == 'Ordering')
                                                                             <input type="hidden" class="form-control d-none" aria-label="Username" aria-describedby="basic-addon1" min="1" name = "quantity" value = "1"><br>
-                                                                            <input type="submit" value = "Add to Food Cart" class="btn addToCartBtn" id="AddtoCart" onclick="addtoCart()">
+                                                                            <input type="submit" value = "Add to Food Cart" class="btn addToCartBtn" id="AddtoCart" >
                                                                   
                                                                 @endif
                                                          
@@ -209,9 +215,9 @@
 
 
 <script>
-	function addtoCart(){
+	/* function addtoCart(){
         alert("Add to cart successfully!")
-    }
+    } */
 </script>
 @endif
 

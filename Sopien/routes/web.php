@@ -67,10 +67,14 @@ Route::get('/admin/customer-cancelled-order/{id}', 'AdminController@filtered_can
 Route::get('/admin/received-order/{id}/{email}', 'AdminController@filtered_receivedorders');
 Route::get('/view/summary-orders/{id}/{email}', 'AdminController@view_summary');
 Route::post('/receipt/pdf/{email}/{id}', 'AdminController@generateReceipt');
+Route::post('/view-pending-receipt/pdf/{email}/{id}', 'AdminController@viewPendingReceipt');
 Route::get('/view-receipt/pdf/{id}/{email}', 'AdminController@viewReceipt');
 Route::post('/order-history/pdf/{email}', 'AdminController@generateOrderHistory');
+Route::post('/view-order-history/pdf/{email}', 'AdminController@viewOrderHistory');
 Route::post('/user-list/pdf', 'AdminController@generateUserList');
+Route::post('/view-user-list/pdf', 'AdminController@viewUserList');
 Route::post('/user-details/pdf/{id}', 'AdminController@generateUserDetails');
+Route::post('/view-user-details/pdf/{id}', 'AdminController@viewUserDetails');
 Route::get('/print', 'AdminController@print');
 Route::post('/decline-order/{order_id}/{email}', 'AdminController@decline_order');
 Route::get('/admin/gcash', 'AdminController@gcash_config');

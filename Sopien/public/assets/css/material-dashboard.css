@@ -157,7 +157,7 @@ sup {
 }
 
 a {
-  color: #9c27b0;
+  color: #f6993f;
   text-decoration: none;
   background-color: transparent;
   -webkit-text-decoration-skip: objects;
@@ -3478,7 +3478,7 @@ fieldset:disabled a.btn {
 
 .btn-link {
   font-weight: 400;
-  color: #9c27b0;
+  color: #f6993f;
   background-color: transparent;
 }
 

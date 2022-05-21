@@ -3,8 +3,6 @@
 @section('dashboard')
 <div>
 
-
-<h1>On Delivery Orders</h1>
        
 
 <div class="content">
@@ -12,12 +10,12 @@
           <div class="row">
             <div class="col-md-12">
               <div class="card">
-                <div class="card-header card-header-primary">
-                  <h4 class="card-title ">Orders Details</h4>
+                <div class="card-header ">
+                  <h4 class="">Orders Details</h4>
                 </div>
                 <div class="card-body">
                   <div class="table-responsive">
-                    <table class="table">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           Order Number
@@ -41,7 +39,10 @@
                          Contact Number
                         </th>
                         <th>
-                         Delivery Date & Time
+                         Delivery Date
+                        </th>
+                        <th>
+                         Delivery Time
                         </th>
                       </thead>
                       <tbody>
@@ -53,7 +54,8 @@
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
-                        <td >{{date('m/d/Y h:i a', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('m/d/Y', strtotime($details['delivery_date']))}}</td>  
+                        <td >{{date('h:i a', strtotime($details['delivery_date']))}}</td>  
 
                         </tr>
                        
@@ -69,7 +71,7 @@
                 
                 <div class="card-body">
                   <div class="table-responsive">
-                    <table class="table">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           Food Name
@@ -77,33 +79,34 @@
                         <th>
                           Category
                         </th>
-                        <th>
-                          Description
-                        </th>
+                    
                         <th>
                         Quantity
                         </th>
                         <th>
                          Sub Total
                         </th>
-                        
+                        <th>
+                        Shipping Fee
+                        </th>
+                        <th>
+                          Total
+                        </th>
                       </thead>
                       <tbody>
                       @foreach($filtered_ondeliveryorders as $filtered_ondeliveryorder)
                         <tr>
                             <td>{{$filtered_ondeliveryorder->menu_name}}</td>
                             <td >{{$filtered_ondeliveryorder->menu_category}}</td>
-                            <td>{{$filtered_ondeliveryorder->menu_description}}</td>
                             <td>{{$filtered_ondeliveryorder->quantity}}</td>
-                            <td>{{$filtered_ondeliveryorder->menu_price}}</td>  
+                            <td>P{{$filtered_ondeliveryorder->menu_price}}.00</td>  
+                            <td>P150.00</td>
+
+                            <td>P {{$total_filtered_ondeliveryorders + 150}}.00</td>
+
                         </tr>
                         @endforeach
-                        <tr class="mt-5">
-                          <td>Shipping Fee: P150</td><q></q>
-                        </tr>
-                        <tr col-span="5">
-                            <td><h3>Total: P {{$total_filtered_ondeliveryorders + 150}}</h3></td>
-                        </tr>
+                    
                        
                       </tbody>
                     </table>
@@ -118,16 +121,17 @@
 
   <!-- FORM WITH VALUE -->
   @if($details['proof'])
-        <div class="w-100 h-100 py-5 px-2 card-body">
-          <h5 class="font-weight-bold h3">Delivery Proof</h5>
+      <div class="card">
+      <div class="w-100 h-100 py-5 px-2 card-body w-100 text-center">
+          <h5 class="font-weight-bold text-uppercase h2">Delivery Proof</h5>
             <div class="">
               <img class=" w-50 h-50" src="{{asset('images/'.$details['proof'])}}" alt="Gallery Images">
             </div>
         </div>
-            <div class="d-flex">
+            <div class="d-flex mx-auto">
                   <div class="py-4 px-1">
-                    <div>
-                      <label for="" class="text-secondary">Date Delivered</label>
+                    <div class="">
+                      <label for="" class="h5 text-uppercase">Date Delivered</label>
                     </div>
                     <input type="date" 
                     value="{{$details['date_delivered']}}"
@@ -137,7 +141,7 @@
                   </div>
                   <div class="py-4 px-1">
                     <div>
-                      <label for="" class="text-secondary">Time Delivered</label>
+                      <label for="" class="h5 text-uppercase">Time Delivered</label>
                     </div>
                     <input type="time" 
                     value="{{$details['time_delivered']}}"
@@ -146,6 +150,7 @@
                     > 
                   </div>
               </div>
+      </div>
        <div class="d-flex flex-col">
           <div>
               <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#editModal">
@@ -160,27 +165,27 @@
        </div>
   @else
   <!--FORM NO VALUE -->
-  <img id="thumb" src="{{asset('images/image-upload.png')}}" class="previewImage img-fluid w-25 h-25"/>
-    <form action="{{url('/insert-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data">
+    <form action="{{url('/insert-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data" class="card px-5 py-3">
+      <img id="thumb" src="{{asset('images/image-upload.png')}}" class="previewImage img-fluid w-50 h-50 mx-auto"/>
           @csrf        
-              <label>Proof Image</label>
-              <input name = "image" type="file" class="form-control w-25" id="" aria-describedby="emailHelp"  onchange="preview()">
+              <label class="h5 text-uppercase">Proof Image</label>
+              <input name = "image" type="file" class=" w-25" id="" aria-describedby="emailHelp"  onchange="preview()" >
               <span style="color: red">@error('image'){{$message}}@enderror</span><br>
         
               <span style="color: red; display:none" id="notImageupload" class="text-center font-weight-bold h3">The file is not an Image</span><br>
               <div class="d-flex">
-                  <div class="py-4 px-1">
+                  <div class="py-2 px-1">
                     <div>
-                      <label for="" class="text-secondary">Date Delivered</label>
+                      <label for="" class="h5 text-uppercase">Date Delivered</label>
                     </div>
                     <input type="date" 
               
                     name="date_delivered"
                     > 
                   </div>
-                  <div class="py-4 px-1">
+                  <div class="py-2 px-1">
                     <div>
-                      <label for="" class="text-secondary">Time Delivered</label>
+                      <label for="" class="h5 text-uppercase">Time Delivered</label>
                     </div>
                     <input type="time" 
                 
@@ -188,7 +193,7 @@
                     > 
                   </div>
               </div>
-          <input type="submit" name="" value="Submit"  class="upload btn btn-outline-primary">
+          <button type="submit" name="" value="Submit"  class="py-2 w-50 text-uppercase font-weight-bold my-5 mx-auto">Submit</button>
           
         
       </form>
@@ -200,7 +205,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Process Order</h5>
+        <h5 class="modal-title" id="exampleModalLabel">Deliver Order</h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -231,7 +236,7 @@
 
       <form action="{{url('/update-proof/'.$details['id'])}}" method="post" enctype="multipart/form-data" class="w-100">
           @csrf        
-              <label>Proof Image</label>
+              <label for="formFile" class="form-label">Proof Image</label>
               <input name = "editimage" type="file" class="form-control w-100" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{$details['proof']}}"  onchange="editpreview()">
               <span style="color: red">@error('image'){{$message}}@enderror</span><br>
               <div class="d-flex">
@@ -255,7 +260,7 @@
                   </div>
               </div>
       
-          <input type="submit" name="update" id=""  value="Update"  class="editbtn btn btn-outline-primary">
+          <button type="submit" name="update" id=""  value="Update"  class="py-2 px-5 text-uppercase  ">Update </button>
           
           
       </form>

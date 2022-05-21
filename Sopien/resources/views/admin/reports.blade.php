@@ -75,10 +75,14 @@
 
 <h1>Users</h1>
 
-<div>
+<div class="d-flex">
     <form action="{{url('/user-list/pdf')}}" method="post">
     @csrf
         <button type="submit" class="btn btn-primary"> Generate List</button>
+    </form>
+    <form action="{{url('/view-user-list/pdf')}}" method="post">
+    @csrf
+        <button type="submit" class="btn btn-primary"> View List Report</button>
     </form>
 </div>
 <table class="table table-bordered">

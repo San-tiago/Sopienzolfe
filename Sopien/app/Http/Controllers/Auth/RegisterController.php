@@ -57,13 +57,28 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'lastname' => ['required', 'string', 'max:255'],
+            'middlename' => ['required', 'string', 'max:255'],
             'street' => ['required', 'string', 'max:255'],
             'barangay' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:255'],
             'contactnumber' => ['required', 'string','unique:users','min:13','max:13'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:10','max:12', 'confirmed'],
-        ]);
+            'password_confirmation' => ['required', 'string', 'min:10','max:12', 'confirmed'],
+        ],
+        [
+            'name.required' => 'First Name field is required.',
+            'lastname.required' => 'Last Name field is required.',
+            'middlename.required' => 'Middle Name field is required.',
+            'street.required' => 'Street field is required.',
+            'barangay.required' => 'Barangay field is required.',
+            'city.required' => 'City field is required.',
+            'contactnumber.required' => 'Contact number field is required.',
+            'password.required' => 'Password field is required.',
+            'password_confirmation.required' => 'Confirm password field is required.',
+        ]
+    
+    );
     }
 
     /**

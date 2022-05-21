@@ -82,8 +82,8 @@
                        </div>
                    </div>
                 </div>
-          <div class="gallery-box-order-detail ">
-                <div class="container">
+          <div class=" w-100">
+                <div class="w-100">
                     <div class="row">
                         <div class="col-lg-12">
                             <div class="heading-title text-center">
@@ -91,30 +91,35 @@
                             </div>
                         </div>
                     </div>
-                    <div class="tz-gallery">
-                        <div class="row mb-5 orders">
+                    <div class="w-100">
+                        <div class=" px-4 w-md-50 order-items">
                         
                         @foreach($orders as $order)
-                            <div class="col-sm-12 col-md-4 col-lg-4 mb-5"> 
-                                <a class="lightbox">
-                                    <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images">
-                                </a>
-                                <input type="hidden" value=" {{$order->id}}" name="rowid[]">
-                                <strong><p class="h5">{{$order->menu_name}}</p></strong>
-                                <label>Price: P</label><span>{{$order->menu_price}}</span>
-                                <div class="d-flex justify-content-around">
-                                    <div class="d-flex justify-content-center align-items-center pr-2">
-                                        <p class="">Quantity: </p>
-                                    </div>
-                                    <div>
-                                        <input type="number" class="iquantity" value="{{$order->quantity}}" min="1" name="quantity[]" onchange='subTotal()'>
-                                    </div>
+                            <div class=" w-100 h-50"> 
+                                <div class="w-100" style="  width: 400px;
+        height: 200px;">
+                                    <img class="img-fluid" src="{{asset('images/'.$order->menu_image)}}" alt="Gallery Images" style=" object-fit: cover !important;
+        object-position:  !important;
+        height:100% !important;
+        width: 100% !important;">
                                 </div>
-                                <div class="d-flex font-weight-bold"><p>Sub Total: P</p> <p class="card-text  itotal">{{$order->menu_price}}</p></div>
-                                <input type="hidden" class="isubtotal" name="menu_price[]" value="{{$order->menu_price}}">
-                                <a href="{{url('order/delete/'.$order->id )}}"><button type="button" class="btn btn-danger">Remove</button></a>
-                            <!--     <div class="btn btn-danger" data-toggle="modal" data-target="#removeModal">Remove</div> -->
-                                <input type="hidden" class="iprice" value="{{$order->menu_price}}">
+                                <input type="hidden" value=" {{$order->id}}" name="rowid[]">
+                                <div class="w-100 py-3">
+                                    <strong><p class="h2">{{$order->menu_name}}</p></strong>
+                                    <div class="w-100 d-md-flex align-items-center">
+                                        <div class="w-100">
+                                            <p class="h5">Quantity: </p>
+                                        </div>
+                                        <div class="w-100">
+                                            <input type="number" class="iquantity" value="{{$order->quantity}}" min="1" name="quantity[]" onchange='subTotal()'>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex font-weight-bold py-4"><p class="h5">Sub Total: P</p> <p class="card-text h5 itotal">{{$order->menu_price}}</p></div>
+
+                                    <input type="hidden" class="isubtotal" name="menu_price[]" value="{{$order->menu_price}}">
+                                    <a href="{{url('order/delete/'.$order->id )}}"><button type="button" class="btn btn-danger">Remove</button></a>
+                                    <input type="hidden" class="iprice" value="{{$order->menu_price}}">
+                                    </div>
                             </div>
                         
                         @endforeach
@@ -126,10 +131,6 @@
             </div>
             <!-- End Gallery -->
 
-
-
-                                      
-                                        
                                          <!-- Modal -->
                                 <div class="modal fade" id="removeModal" tabindex="-1" role="dialog" aria-labelledby="removeModalLabel" aria-hidden="true">
                                     <div class="modal-dialog" role="document">

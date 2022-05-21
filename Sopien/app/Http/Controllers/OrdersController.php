@@ -45,6 +45,8 @@ class OrdersController extends Controller
         
         $request->request->add(['menu_price'=>$total]);
         Order::create($request->all());
+        $request->session()->flash('added_cart','Menu added to cart successfully!.');
+
         return back();
     }
 

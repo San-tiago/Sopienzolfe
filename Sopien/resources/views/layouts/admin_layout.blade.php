@@ -30,7 +30,60 @@ The above copyright notice and this permission notice shall be included in all c
   <link href=" {{url('/')}}/assets/demo/demo.css" rel="stylesheet" />
   
 </head>
+<style>
+  th{
+    font-weight: bold !important;
+    text-transform: uppercase !important;
+    color:  #f6993f;
+    text-align:center;
+  }
+  td{
+    text-align:center;
+  }
+  li.active>a{
+    background-color: #f6993f !important;
+  }
+  button{
+    background-color: #f6993f !important;
+    border:white !important;
+    color: white !important;
+  }
+  button:hover{
+    box-shadow: white !important;
+  }
+  .secondaryBtn{
+    border: #f6993f solid 1px !important;
+    background-color: white !important;
+    color: #f6993f !important;
+    padding: 8px 20px;
+    outline:none !important;
+    font-weight: 400 !important;
 
+  }
+  .card-header-new{
+    background-color:  #f6993f !important;
+    color:white;
+    text-transform: uppercase;
+    text-align:center;
+    font-weight: bold;
+  }
+   .card-header h4{
+  font-weight: bold;
+  font-size: 1.3rem;
+  color:white;
+  }
+  h4{
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  }
+  .search-container{
+    border: #f6993f solid 1px !important;
+  }
+  .text-number{
+    text-align: right;
+  }
+</style>
 <body class="">
   <div class="wrapper ">
     <div class="sidebar" data-color="purple" data-background-color="white" data-image=" {{url('/')}}/assets/img/sidebar-1.jpg">
@@ -154,7 +207,7 @@ The above copyright notice and this permission notice shall be included in all c
               @else
               <span class="badge badge-danger mr-3">{{$approved_count ?? ''}}</span>
               @endif
-              Approved Orders</p>
+              Accepted Orders</p>
             </a>
           </li>
         @else
@@ -167,7 +220,7 @@ The above copyright notice and this permission notice shall be included in all c
                 @else
                 <span class="badge badge-danger mr-3">{{$approved_count ?? ''}}</span>
                 @endif
-                Approved Orders</p>
+                Accepted Orders</p>
               </a>
             </li>
         @endif
