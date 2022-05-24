@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +19,14 @@
     box-sizing: border-box;
     font-size: 14px;
 }
+th{
 
+    text-transform: uppercase;
+}
+td, th{
+    white-space: nowrap;
+    
+}
 img {
     max-width: 100%;
 }
@@ -29,11 +37,11 @@ body {
     width: 100% !important;
     height: 100%;
     line-height: 1.6;
+    padding: 0 2rem;
 }
 
 /* Let's make sure all tables have defaults */
 table td {
-    vertical-align: top;
 }
 
 /* -------------------------------------
@@ -93,7 +101,7 @@ body {
 .footer a {
     color: #999;
 }
-.footer p, .footer a, .footer unsubscribe, .footer td {
+.footer p, .footer a, .footer unsubscribe, .footer  {
     font-size: 12px;
 }
 
@@ -228,10 +236,10 @@ a {
 .invoice .invoice-items {
     width: 100%;
 }
-.invoice .invoice-items td {
+.invoice .invoice-items  {
     border-top: #eee 1px solid;
 }
-.invoice .invoice-items .total td {
+.invoice .invoice-items .total  {
     border-top: 2px solid #333;
     border-bottom: 2px solid #333;
     font-weight: 700;
@@ -244,8 +252,8 @@ a {
 }
 .info{
     padding-top: 90px;
-    padding-left: 100px;
-    padding-left: 100px;
+    padding-left: 37px;
+    padding-left: 37px;
 }
 .info img{
 margin: 0px;
@@ -259,11 +267,27 @@ margin: 0px;
 .title{
     margin-top: 30px;
     width: 100%;
-  text-align: center;
+    padding-left: 37px;
 }
 /* -------------------------------------
     RESPONSIVE AND MOBILE FRIENDLY STYLES
 ------------------------------------- */
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  padding: 1rem 3rem;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: center;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
 @media only screen and (max-width: 640px) {
     h1, h2, h3, h4 {
         font-weight: 600 !important;
@@ -307,85 +331,85 @@ margin: 0px;
     </div>
 </div>
 <div class="title">
-    <h2>Order Receipt</h2>
+    <h2>Order Details</h2>
 </div>
-<table class="body-wrap">
-        <tbody><tr>
-            <td></td>
-            <td class="container" width="600">
-                <div class="content">
-                    <table class="main" width="100%" cellpadding="0" cellspacing="0">
-                        <tbody><tr>
-                            <td class="content-wrap aligncenter">
-                                <table width="100%" cellpadding="0" cellspacing="0">
-                                    <tbody>
-                                    <tr width="200">
-                                        <td class="">
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="content-block">
-                                            <table class="invoice">
-                                                <tbody>
-                                                <tr>
-                                                    <td>
-                                                        From: {{$user}}<br>
-                                                    @foreach($details as $detail)
-            
-                                                        Order Number: {{$detail->order_number}}<br>
-                                                        Receiver Name: {{$detail->receivername}}<br>
-                                                        Delivery Address: {{$detail->province}},{{$detail->receiveraddress}}
-                                                        <br>
-                                                        Payment Type: {{$detail->payment_type}}
-                                                    @endforeach
-                                                    <br>
-                                                        Delivery Date: {{date('m/d/Y h:i a', strtotime($detail->delivery_date))}}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <table class="invoice-items" cellpadding="0" cellspacing="0">
-                                                            <tbody>
-                                                        @foreach($filtered_pendingorders as  $filtered_pendingorder)
-                                                            <tr>
-                                                                <td>{{$filtered_pendingorder->menu_name}}</td>
-                                                                <td class="alignright">P {{{$filtered_pendingorder->menu_price}}}</td>
-                                                            </tr>
-                                                        @endforeach
-                                                            <tr>
-                                                                <td>Shipping Fee</td>
-                                                                <td class="alignright">P 150</td>
-                                                            </tr>
-                                                            
-                                                            
-                                                            <tr class="total">
-                                                                <td class="alignright" width="80%">Total</td>
-                                                                <td class="alignright">P {{$total_filtered_pendingorders+150}}</td>
-                                                            </tr>
-                                                        </tbody></table>
-                                                    </td>
-                                                </tr>
-                                            </tbody></table>
-                                        </td>
-                                    </tr>
-                                   
-                                   
-                                </tbody>
-                            </table>
-                            </td>
-                        </tr>
-                    </tbody></table>
-                    <div class="footer">
-                        <table width="100%">
-                            <tbody><tr>
-                               
-                            </tr>
-                        </tbody></table>
-                    </div></div>
-            </td>
-            <td></td>
-        </tr>
-    </tbody>
+
+
+<table class="table text-truncate">
+  <tr class="table text-truncate">
+    <th class="">Order Number</th>
+    <th>Received By</th>
+    <th>Payment Type</th>   
+    <th>Address</th>   
+
+  </tr>
+  <tr>
+    @foreach($details as $detail)
+        <td>{{$detail->order_number}}</td>
+        <td>{{$detail->receivername}}</td>
+        <td>{{$detail->payment_type}}</td>
+        <td>{{$detail->receiveraddress}}</td>
+
+
+    @endforeach
+  </tr>
+
 </table>
 
+<table class="table text-truncate">
+  <tr class="table text-truncate ">
+
+    <th class="text-center">Delivery Date</th>   
+    <th>Delivery Time</th>   
+
+  </tr>
+  <tr>
+    @foreach($details as $detail)
+
+        <td>{{date('d-m-Y', strtotime($detail->delivery_date))}}</td>
+        <td>{{date('h:i a', strtotime($detail->delivery_date))}}</td>
+
+    @endforeach
+  </tr>
+
+</table>
+<div class="title">
+    <h2>Food Item(s)</h2>
+</div>
+<table>
+
+    <tr>
+        <th>Food Name</th>
+        <th>Quantity</th>
+        <th>Item Cost</th>
+    </tr>
+   
+    @foreach($filtered_pendingorders as  $filtered_pendingorder)
+    <tr>
+        <td>{{$filtered_pendingorder->menu_name}}</td>
+        <td >{{$filtered_pendingorder->quantity}}</td>
+        <td class="">P {{{$filtered_pendingorder->menu_price}}}.00</td>
+    </tr>
+    @endforeach
+</table>
+<table>
+    <tr>
+        <th>Shipping Fee</th>
+        <th class="text-uppercase">Total</th>
+    </tr>
+    <tr>
+        <td>P 150.00</td>
+        <td class="">P {{{$total_filtered_pendingorders+150}}}.00</td>
+    </tr>
+</table>
+
+
+
+<hr class="mt-5">
+<div class="d-flex justify-content-center w-100 py-5">
+    <h4 style="text-align:center">Nothing follows</h4>
+</div>
+</body>
+</html>
 </body>
 </html>

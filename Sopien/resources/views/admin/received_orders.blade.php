@@ -31,8 +31,8 @@
               <div class="card">
                 
                 <div class="card-body">
-                  <div class="table-responsive">
-                    <table class="table">
+                  <div class="table-responsive ">
+                    <table class="table text-truncate">
                       <thead class=" text-primary">
                         <th>
                           First Name

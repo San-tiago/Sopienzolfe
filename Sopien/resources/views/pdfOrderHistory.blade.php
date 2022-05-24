@@ -336,9 +336,7 @@ tr:nth-child(even) {
     <th>Payment Type</th>
     <th>Addess</th>
     <th>Contact Number</th>
-    <th>Delivery Date</th>
-    <th>Food Item(s)</th>
-    <th>Total</th>
+  
   </tr>
 
     <tr>
@@ -357,18 +355,28 @@ tr:nth-child(even) {
         <td>
             {{$history->receivercontactnumber}}
         </td>
+
+    </tr>
+    </table>
+
+    <table id="customers">
+  <tr>
+
+    <th>Delivery Date</th>
+    <th>Delivery Time</th>
+    <th>Total</th>
+  </tr>
+
+    <tr>
+    
         <td>
-            {{date('m/d/Y h:i a', strtotime($history->delivery_date ))}}
+            {{date('m/d/Y', strtotime($history->delivery_date ))}}
         </td>
+    
         <td>
-        @foreach($filtered_receivedorders as $menu) 
-                                @if($history->id === $menu->order_id)
-                                    {{ $menu->menu_name}} ({{$menu->quantity}}),
-                                
-                                @endif
-                                
-                            @endforeach
+            {{date('h:i a', strtotime($history->delivery_date ))}}
         </td>
+   
         <td>
         @php
                                 $total= App\Order::where([
@@ -381,6 +389,27 @@ tr:nth-child(even) {
         </td>
     </tr>
     </table>
+
+    <div class="title">
+    <h2>Food Item(s)</h2>
+</div>
+<table>
+  
+    <tr>
+        <th>Food Name</th>
+        <th>Quantity</th>
+        <th>Item Cost</th>
+    </tr>
+        @foreach($filtered_receivedorders as $menu)
+                @if($history->id === $menu->order_id)
+                <tr>
+                <td>{{ $menu->menu_name}} </td>
+                <td>{{ $menu->quantity}} </td>
+                <td><strong> P{{ $menu->menu_price}}</strong></td>
+                </tr>
+                @endif
+        @endforeach
+</table>
 @endforeach
 
 <hr class="mt-3">

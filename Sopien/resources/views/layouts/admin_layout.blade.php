@@ -34,7 +34,7 @@ The above copyright notice and this permission notice shall be included in all c
   th{
     font-weight: bold !important;
     text-transform: uppercase !important;
-    color:  #f6993f;
+    color:  #505252;
     text-align:center;
   }
   td{
@@ -47,6 +47,22 @@ The above copyright notice and this permission notice shall be included in all c
     background-color: #f6993f !important;
     border:white !important;
     color: white !important;
+  }
+  .deactivate{
+    background-color: white;
+    border: 1px solid #f6993f ;
+    color: #505252;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 12px 10px;
+    border-radius: 5px;
+  }
+  .deactivate:hover {
+    font-weight: bold;
+    color: white;
+    background-color: #f6993f;
+
+    
   }
   button:hover{
     box-shadow: white !important;

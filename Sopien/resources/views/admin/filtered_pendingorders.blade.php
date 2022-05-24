@@ -36,6 +36,30 @@
                         <th>
                           Address
                         </th>
+                     
+                      </thead>
+                      <tbody>
+                        <tr>
+                        <td>{{$details['order_number']}}</td>
+                        <td>{{$details['fromemail']}}</td>
+                        <td >{{$details['receivername']}}</td>
+                        <td >{{$details['payment_type']}}</td>
+                        <td >{{$details['receiveraddress']}}</td>
+                      
+                        </tr>
+                       
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <div class="card">
+              <table class="table text-truncate">
+                      <thead class=" text-primary">
+                       
                         <th>
                         Municipality/City
                         </th>
@@ -54,11 +78,7 @@
                       </thead>
                       <tbody>
                         <tr>
-                        <td>{{$details['order_number']}}</td>
-                        <td>{{$details['fromemail']}}</td>
-                        <td >{{$details['receivername']}}</td>
-                        <td >{{$details['payment_type']}}</td>
-                        <td >{{$details['receiveraddress']}}</td>
+                      
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
@@ -68,11 +88,8 @@
                        
                       </tbody>
                     </table>
-                  </div>
-                </div>
               </div>
             </div>
-
             <div class="col-md-12">
               <div class="card">
                 

@@ -30,7 +30,7 @@
 									<div class="col-md-12">
                   <label class="text-secondary">RECEIVER NAME</label>
 										<div class="form-group">
-											<input name = "receivername" type="text" id="input_time" value="{{old('receivername')}}" class="time form-control picker__input" required data-error="Please enter time" placeholder="Receiver Name">
+											<input name = "receivername" type="text" id="input_time" value="{{old('receivername')}}" class="time form-control picker__input" required data-error="Please enter time" >
 											<div class="help-block with-errors"> <span style="color: red">@error('receivername'){{$message}}@enderror </span></div>
 										</div>                                 
 									</div>
@@ -69,14 +69,14 @@
 									<div class="col-md-12">
                   <label class="text-secondary">DELIVERY ADDRESS</label>
 										<div class="form-group">
-											<input type="text" value="{{old('receiveraddress')}}" placeholder="Address" class="form-control" id="name" name="receiveraddress" placeholder="Address" required data-error="Please enter your address">
+											<input type="text" value="{{old('receiveraddress')}}" class="form-control" id="name" name="receiveraddress"  required data-error="Please enter your address">
 											<div class="help-block with-errors"><span style="color: red">@error('receiveraddress'){{$message}}@enderror</span></div>
 										</div>                                 
 									</div>
 									<div class="col-md-12">
                   <label class="text-secondary">CONTACT NUMBER</label>
 										<div class="form-group">
-											<input type="text" placeholder="Contact Number" value="{{old('receivercontactnumber')}}" id="contactnumber" class="form-control" name="receivercontactnumber"  required data-error="Please enter your number" maxLength="13">
+											<input type="text"  value="{{old('receivercontactnumber')}}" id="contactnumber" class="form-control" name="receivercontactnumber"  required data-error="Please enter your number" maxLength="13">
 											<div class="help-block with-errors"><span style="color: red">@error('receivercontactnumber'){{$message}}@enderror</span></div>
 										</div> 
 									</div>

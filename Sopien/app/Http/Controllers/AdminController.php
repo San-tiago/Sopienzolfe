@@ -31,7 +31,7 @@ class AdminController extends Controller
     public function reports(){
         $uri = request()->segment(2);
 
-        $users = DB::table('users')->where('is_admin','==',0)->get();
+        $users = DB::table('users')->where('is_admin','==',0)->paginate(10);
         $receipts = DB::table('receipts')->paginate(7);
     
         $approved_count = DB::table('notifications')
@@ -120,9 +120,9 @@ class AdminController extends Controller
             'transac_status' => 'Cancelled'
             ])
         ->count();
-         $pendingorder_count = DB::table('receiver_details')
+         $pendingorder_count = DB::table('users')
         ->where([
-            'transac_status' => 'Pending'
+            'Order_Status' => 'Pending'
             ])
         ->count();
          $user_count = DB::table('users')

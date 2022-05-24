@@ -64,7 +64,6 @@ class RegisterController extends Controller
             'contactnumber' => ['required', 'string','unique:users','min:13','max:13'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:10','max:12', 'confirmed'],
-            'password_confirmation' => ['required', 'string', 'min:10','max:12', 'confirmed'],
         ],
         [
             'name.required' => 'First Name field is required.',

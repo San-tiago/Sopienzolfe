@@ -11,7 +11,7 @@
     </form>
     <form action="{{url('/view-user-details/pdf/'.$detail->id)}}" method="post">
     @csrf
-        <button type="submit" class="btn btn-primary">View Details</button>
+        <button type="submit" class="btn btn-primary">Preview Print Report</button>
     </form>
 </div>
 <div class="w-100 d-flex justify-content-center">

@@ -7,7 +7,7 @@
             <div class="col-md-12">
               <div class="card">
                 <div class="card-header">
-                  <h4 class=" ">Orders Details</h4>
+                  <h4 class="text-center text-secondary">Orders Details</h4>
                 </div>
                 <div class="card-body">
                   <div class="table-responsive">
@@ -25,6 +25,29 @@
                         <th>
                           Address
                         </th>
+                     
+                      </thead>
+                      <tbody>
+                        <tr>
+                        <td>{{$details['fromemail']}}</td>
+                        <td >{{$details['receivername']}}</td>
+                        <td >{{$details['payment_type']}}</td>
+                        <td >{{$details['receiveraddress']}}</td>
+
+                        </tr>
+                       
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <div class="card">
+              <table class="table text-truncate">
+                      <thead class=" text-primary">
+                       
                         <th>
                         Municipality/City
                         </th>
@@ -43,10 +66,7 @@
                       </thead>
                       <tbody>
                         <tr>
-                        <td>{{$details['fromemail']}}</td>
-                        <td >{{$details['receivername']}}</td>
-                        <td >{{$details['payment_type']}}</td>
-                        <td >{{$details['receiveraddress']}}</td>
+                      
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
@@ -56,14 +76,10 @@
                        
                       </tbody>
                     </table>
-                  </div>
-                </div>
               </div>
             </div>
-
             <div class="col-md-12">
               <div class="card">
-                
                 <div class="card-body">
                   <div class="table-responsive">
                     <table class="table text-truncate">
@@ -81,12 +97,8 @@
                         <th>
                          Sub Total
                         </th>
-                        <th>
-                        Shipping Fee
-                        </th>
-                        <th>
-                          Total
-                        </th>
+                        
+                     
                         
                       </thead>
                       <tbody>
@@ -96,8 +108,7 @@
                             <td >{{$filtered_approveorder->menu_category}}</td>
                             <td>{{$filtered_approveorder->quantity}}</td>
                             <td>P{{$filtered_approveorder->menu_price}}.00</td>  
-                            <td>P150.00</td>
-                            <td>P {{$total_filtered_approveorders + 150}}.00</td>
+                           
 
                         </tr>
                         @endforeach
@@ -143,7 +154,33 @@
                     
                     @endif
               </div>
-              
+            </div>
+            
+            <div class="col-md-12 w-50">
+              <div class="card w-100">
+                
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table text-truncate">
+                      <thead class=" text-primary">
+                        <th>
+                          Shipping Fee
+                        </th> 
+                        <th>
+                          Total
+                        </th>
+                        
+                      </thead>
+                      <tbody>
+                        <tr>
+                            <td>P 150.00</td>
+                            <td >P {{$total_filtered_approveorders + 150}}.00</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -221,6 +258,7 @@
     </div>
   </div>
 </div>
+
 
 <div class="modal fade" id="editestimateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">

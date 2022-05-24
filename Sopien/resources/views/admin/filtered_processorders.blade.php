@@ -8,7 +8,7 @@
             <div class="col-md-12">
               <div class="card">
                 <div class="card-header">
-                  <h4 class=" ">Orders Details</h4>
+                  <h4 class="text-center text-secondary">Order Details</h4>
                 </div>
                 <div class="card-body">
                   <div class="table-responsive">
@@ -26,6 +26,30 @@
                         <th>
                           Address
                         </th>
+                       
+                      </thead>
+                      <tbody>
+                        <tr>
+                        <td>{{$details['fromemail']}}</td>
+                        <td >{{$details['receivername']}}</td>
+                        <td >{{$details['payment_type']}}</td>
+                        <td >{{$details['receiveraddress']}}</td>
+                        
+
+                        </tr>
+                       
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <div class="card">
+              <table class="table text-truncate">
+                      <thead class=" text-primary">
+                       
                         <th>
                         Municipality/City
                         </th>
@@ -44,22 +68,16 @@
                       </thead>
                       <tbody>
                         <tr>
-                        <td>{{$details['fromemail']}}</td>
-                        <td >{{$details['receivername']}}</td>
-                        <td >{{$details['payment_type']}}</td>
-                        <td >{{$details['receiveraddress']}}</td>
+                      
                         <td >{{$details['municipality/city']}}</td>
                         <td >{{$details['province']}}</td>
                         <td >{{$details['receivercontactnumber']}}</td>  
                         <td >{{date('m/d/Y', strtotime($details['delivery_date']))}}</td>  
                         <td >{{date('h:i a', strtotime($details['delivery_date']))}}</td>  
-
                         </tr>
                        
                       </tbody>
                     </table>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -83,12 +101,7 @@
                         <th>
                          Sub Total
                         </th>
-                        <th>
-                        Shipping Fee
-                        </th>
-                        <th>
-                          Total
-                        </th>
+                    
                       </thead>
                       <tbody>
                       @foreach($filtered_processorders as $filtered_processorder)
@@ -97,13 +110,41 @@
                             <td >{{$filtered_processorder->menu_category}}</td>
                             <td>{{$filtered_processorder->quantity}}</td>
                             <td>P {{$filtered_processorder->menu_price}}.00</td>  
-                            <td>P150.00</td>
-                            <td>P {{$total_filtered_processorders +150}}</td>
+                           
 
                         </tr>
                         @endforeach
             
                        
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            
+            <div class="col-md-12 w-25">
+              <div class="card w-50">
+                
+                <div class="card-body">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead class=" text-primary">
+                        <th>
+                          Shipping Fee
+                        </th> 
+                        <th>
+                          Total
+                        </th>
+                        
+                      </thead>
+                      <tbody>
+                        <tr>
+                            <td>P 150.00</td>
+                            <td >P {{$total_filtered_processorders + 150}}.00</td>
+                        </tr>
                       </tbody>
                     </table>
                   </div>

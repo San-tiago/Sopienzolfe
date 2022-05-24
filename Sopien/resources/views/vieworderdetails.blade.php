@@ -244,7 +244,7 @@ a {
     object-fit: cover;
 }
 .info{
-    padding-top: 90px;
+    padding-top: 40px;
     padding-left: 37px;
     padding-left: 37px;
 }
@@ -270,12 +270,17 @@ table {
   border-collapse: collapse;
   width: 100%;
   padding: 1rem 3rem;
+  text
 }
 
 td, th {
   border: 1px solid #dddddd;
-  text-align: left;
+  text-align: center;
   padding: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  max-width: 0;
 }
 
 tr:nth-child(even) {
@@ -284,7 +289,7 @@ tr:nth-child(even) {
 @media only screen and (max-width: 640px) {
     h1, h2, h3, h4 {
         font-weight: 600 !important;
-        margin: 20px 0 5px !important;
+        margin: 10px 0 5px !important;
     }
 
     h1 {
@@ -327,14 +332,13 @@ tr:nth-child(even) {
     <h2>Order Details</h2>
 </div>
 
-<table>
+<table class="text-trancuate">
   <tr>
     <th>Order Number</th>
     <th>Received By</th>
     <th>Payment Type</th>   
     <th>Address</th>   
-    <th>Delivery Date</th>   
-    <th>Total</th>   
+
   </tr>
   <tr>
     @foreach($order_history as $orderhistory)
@@ -342,10 +346,22 @@ tr:nth-child(even) {
         <td>{{$orderhistory->receivername}}</td>
         <td>{{$orderhistory->payment_type}}</td>
         <td>{{$orderhistory->receiveraddress}}</td>
-        <td>{{date('d-m-Y h:i a', strtotime($orderhistory->delivery_date))}}</td>
       
-        <td><strong>P{{$total + 150}}</strong> </td>
     @endforeach
+  </tr>
+
+</table>
+<table class="text-trancuate">
+  <tr>
+  
+    <th>Delivery Date</th>   
+    <th>Delivery Time</th>   
+  </tr>
+  <tr>
+    
+        <td>{{date('d-m-Y', strtotime($orderhistory->delivery_date))}}</td>
+        <td>{{date('h:i a', strtotime($orderhistory->delivery_date))}}</td>
+      
   </tr>
 
 </table>
@@ -370,6 +386,13 @@ tr:nth-child(even) {
                 @endif
             @endforeach
         @endforeach
+</table>
+<table class="">
+  <tr>
+        
+    <td style="font-weight: bold; text-transform: uppercase;">Total</td>   
+    <td ><strong>P{{$total + 150}}</strong> </td>
+  </tr>
 </table>
 
 

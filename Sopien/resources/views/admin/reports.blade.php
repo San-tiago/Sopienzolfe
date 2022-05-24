@@ -2,8 +2,8 @@
 @extends('layouts.admin_layout')
 
 @section('dashboard')
-<h1 class = "pending-order-h1">Order History</h1>
-<!-- <div class="main-section">
+<!-- <h1 class = "pending-order-h1 text-uppercase text-center">Order History</h1>
+ --><!-- <div class="main-section">
     
     <div class="btn-group">
   <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -20,10 +20,23 @@
 
 </div> -->
 
-<div>
+<!-- <div class="w-100 bg-primary">
           <form action="/search-received">
           <input type="text" placeholder="Search ... " name="received_search" class="py-1 px-2">
           <span><button type="submit" class="btn btn-primary ">Search</button></span>
+          </form>
+</div> -->
+<h1 class="h1 text-uppercase font-weight-bold text-center">Order History report</h1>
+      <div class="w-75 mx-auto py-2 ">
+          <form action="/search-received" class="container">
+              <div class="row">
+                <div class="col-8 p-2 ">
+                  <input type="text" placeholder="Search ... " name="pending_search" class="w-100 p-2 rounded search-container">
+                </div>
+                <div class="col-4 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary ">Search</button>
+                </div>
+              </div>
           </form>
       </div>
 <div class="col-md-12">
@@ -33,6 +46,9 @@
                   <div class="table-responsive">
                     <table class="table">
                       <thead class=" text-primary">
+                        <th>
+                          #
+                        </th>
                         <th>
                           First Name
                         </th>
@@ -54,7 +70,8 @@
               
                         @foreach($users as $user)
                            <tr>
-                           <td>{{$user->name}}</td>
+                            <td>{{$loop->iteration}}</td>
+                            <td>{{$user->name}}</td>
                             <td>{{$user->middlename}}</td>
                             <td>{{$user->lastname}}</td>
                             <td>{{$user->email}}</td>
@@ -63,7 +80,9 @@
                         @endforeach
                       </tbody>
                     </table>
-                  
+                    <div class="w-100 d-flex justify-content-center">
+                    {{ $users->links() }}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -73,22 +92,25 @@
 
 
 
-<h1>Users</h1>
+            <h1 class="h1 text-uppercase font-weight-bold text-center">User REPORT</h1>
 
-<div class="d-flex">
-    <form action="{{url('/user-list/pdf')}}" method="post">
+
+<div class="d-flex w-50 mx-auto justify-content-center">
+    <form action="{{url('/user-list/pdf')}}" method="post" class="px-2">
     @csrf
         <button type="submit" class="btn btn-primary"> Generate List</button>
     </form>
-    <form action="{{url('/view-user-list/pdf')}}" method="post">
+    <form action="{{url('/view-user-list/pdf')}}" method="post" class="px-2">
     @csrf
-        <button type="submit" class="btn btn-primary"> View List Report</button>
+        <button type="submit" class="btn btn-primary"> Preview Print Report</button>
     </form>
 </div>
-<table class="table table-bordered">
+<div class="card">
+<table class="table  ">
         <thead>
          <tr>
 
+            <th scope="col" class="text-center"> #</th>
             <th scope="col" class="text-center"> Status</th>
             <th scope="col" class="text-center"> First Name</th>
             <th scope="col" class="text-center"> Middle Name</th>
@@ -106,6 +128,7 @@
               @continue
             @endif
      <tr>
+     <td>{{$loop->iteration}}</td>
         <td class="text-center">
              @if($user->isOnline())
              <span class="text-success">Online</span>
@@ -130,7 +153,7 @@
 
 
         @if($user->Account_Status === 'Active')
-            <td class="text-center"><a href="{{url('/admin/deactivate_account/'.$user->id)}}"><button class="btn btn-danger">Deactivate</button></a></td>
+            <td class="text-center"><a href="{{url('/admin/deactivate_account/'.$user->id)}}" class="deactivate">Deactivate</a></td>
 
         @else
             <td class="text-center"><a href="{{url('/admin/activate_account/'.$user->id)}}"><button class="btn btn-success ">Activate</button></a></td>
@@ -147,4 +170,6 @@
 <div class="w-100 d-flex justify-content-center">
                                             {{ $userlist->links() }}
                                     </div>
+</div>
+
 @endsection
